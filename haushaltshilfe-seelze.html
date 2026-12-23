@@ -45,39 +45,41 @@
     .check-item svg { flex-shrink:0; margin-top:2px; }
   </style>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
       </a>
       <div class="hidden lg:flex items-center gap-8">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="leistungen" class="nav-dropdown-item">Alle Leistungen</a>
             <a href="fensterputzservice" class="nav-dropdown-item">Fensterputzservice</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
@@ -87,13 +89,13 @@
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
           </div>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
         <a href="/#kontakt" class="btn-gold text-sm py-2.5 px-5">Kostenlos anfragen</a>
       </div>
       <button id="menu-toggle" class="lg:hidden text-white p-2 -mr-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menü öffnen" aria-expanded="false">
@@ -103,26 +105,26 @@
     </div>
     <div id="mobile-menu" class="lg:hidden border-t border-white/10 py-4">
       <div class="flex flex-col gap-1">
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
           <a href="/#kontakt" class="btn-gold text-sm py-3 text-center">Kostenlos anfragen</a>
         </div>
       </div>
@@ -131,23 +133,30 @@
 </nav>
 
 <!-- Hero -->
-<section class="bg-[#1b4332] pt-[70px]">
+<section class="grund-dunkel seitenkopf welle-unten bg-[#1b4332] pt-[70px]" style="--danach:#fff;">
   <div class="max-w-7xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] text-sm font-600 mb-8 hover:text-white transition-colors">
+    <a href="/" class="zurueck items-center gap-2 text-[#95d5b2] text-base font-semibold mb-8 hover:text-white transition-colors">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
+    <div class="hero-raster">
+      <div>
     <span class="section-label" style="color:#95d5b2;">Seelze · PLZ 30926</span>
-    <h1 class="section-headline text-white mt-2 mb-5" style="color:#fff;">Haushaltshilfe &amp; Alltagshilfe<br>in Seelze</h1>
-    <p class="text-[#95d5b2] text-lg leading-relaxed max-w-2xl mb-8">Letter, Velber, Harenberg, Almhorst, Dedensen, Gümmer, Lohnde: In allen Ortsteilen von Seelze übernehmen wir Hausarbeit, Einkauf und Alltagsbegleitung.</p>
+    <h1 class="seiten-titel mt-2 mb-5">Haushaltshilfe &amp; Alltagshilfe<br>in Seelze</h1>
+    <p class="text-[#95d5b2] text-[20px] leading-relaxed max-w-2xl mb-8">Letter, Velber, Harenberg, Almhorst, Dedensen, Gümmer, Lohnde: In allen Ortsteilen von Seelze übernehmen wir Hausarbeit, Einkauf und Alltagsbegleitung.</p>
     <div class="flex flex-wrap gap-4">
       <a href="tel:+4951092638603" class="btn-gold">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         Jetzt anrufen
       </a>
-      <a href="/#kontakt" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;transition:background 0.2s ease;border:1px solid rgba(255,255,255,0.25);">
+      <a href="/#kontakt" class="btn-hell">
         Kostenlos anfragen
       </a>
+    </div>
+      </div>
+      <div class="bild bild-tropfen">
+        <img src="Fotos/web/haushaltshilfe-hannover-einkaufen-1200.webp" alt="Haushaltshilfe in Seelze: Einkauf im Supermarkt" style="object-position:60% 55%;" srcset="Fotos/web/haushaltshilfe-hannover-einkaufen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-einkaufen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-einkaufen-1200.webp 1200w" sizes="(min-width:1024px) 647px, 376px" width="1200" height="798" fetchpriority="high">
+      </div>
     </div>
   </div>
 </section>
@@ -160,98 +169,98 @@
 
     <h2 class="section-headline mb-6">Haushaltshilfe in Seelze – wir kommen in jeden Ortsteil</h2>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Seelze liegt westlich von Hannover am Mittellandkanal und hat rund 36.000 Einwohnerinnen und Einwohner. Die Stadt besteht aus mehreren Ortsteilen mit sehr unterschiedlichem Charakter: Letter ist der größte und am dichtesten bebaute Teil und wächst praktisch mit Hannover-Ahlem zusammen, Velber und Harenberg sind ruhige Wohnorte, Almhorst, Dedensen, Gümmer, Lohnde, Kirchwehren und Lathwehren sind dörflich geprägt.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Seelze liegt westlich von Hannover am Mittellandkanal und hat rund 36.000 Einwohnerinnen und Einwohner. Die Stadt besteht aus mehreren Ortsteilen mit sehr unterschiedlichem Charakter: Letter ist der größte und am dichtesten bebaute Teil und wächst praktisch mit <span class="ganz">Hannover-Ahlem</span> zusammen, Velber und Harenberg sind ruhige Wohnorte, Almhorst, Dedensen, Gümmer, Lohnde, Kirchwehren und Lathwehren sind dörflich geprägt.</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Industriestandort und Dorfgemeinschaft zugleich</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Industriestandort und Dorfgemeinschaft zugleich</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Seelze ist historisch durch den Rangierbahnhof und die Industrie am Kanal gewachsen. Viele Menschen, die wir hier betreuen, haben jahrzehntelang in diesen Betrieben gearbeitet und wohnen noch im selben Haus. Sie sind es gewohnt, Dinge selbst zu regeln – und tun sich oft schwer damit, Hilfe anzunehmen. Unsere Erfahrung: Wenn klar ist, dass es um Hausarbeit geht und nicht um Bevormundung, fällt der Einstieg leichter.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Seelze ist historisch durch den Rangierbahnhof und die Industrie am Kanal gewachsen. Viele Menschen, die wir hier betreuen, haben jahrzehntelang in diesen Betrieben gearbeitet und wohnen noch im selben Haus. Sie sind es gewohnt, Dinge selbst zu regeln – und tun sich oft schwer damit, Hilfe anzunehmen. Unsere Erfahrung: Wenn klar ist, dass es um Hausarbeit geht und nicht um Bevormundung, fällt der Einstieg leichter.</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Leistungen, die wir in Seelze erbringen</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Leistungen, die wir in Seelze erbringen</h3>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Hausarbeit:</strong> Boden, Bad, Küche, Staub, Müll – im vereinbarten Umfang und Rhythmus.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Hausarbeit:</strong> Boden, Bad, Küche, Staub, Müll – im vereinbarten Umfang und Rhythmus.</p>
     </div>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Wäsche:</strong> Waschen, Trocknen, Bügeln, Einsortieren.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Wäsche:</strong> Waschen, Trocknen, Bügeln, Einsortieren.</p>
     </div>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Einkaufen:</strong> In Letter, Seelze-Mitte oder im Ortsteilladen; Apotheke und Post inklusive.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Einkaufen:</strong> In Letter, <span class="ganz">Seelze-Mitte</span> oder im Ortsteilladen; Apotheke und Post inklusive.</p>
     </div>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Kochen:</strong> Warme Mahlzeiten, Vorräte im Blick, Kühlschrank sauber halten.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Kochen:</strong> Warme Mahlzeiten, Vorräte im Blick, Kühlschrank sauber halten.</p>
     </div>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Begleitung:</strong> Zum Arzt, zur Therapie, zum Einkaufen, zum Spaziergang am Kanal.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Begleitung:</strong> Zum Arzt, zur Therapie, zum Einkaufen, zum Spaziergang am Kanal.</p>
     </div>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Fenster:</strong> Auf Wunsch gesondert als <a href="fensterputzservice" class="text-[#40916c] font-700 underline hover:text-[#1b4332] transition-colors">Fensterputzservice</a> – Glas, Rahmen und Fensterbänke.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Fenster:</strong> Auf Wunsch gesondert als <a href="fensterputzservice" class="text-[#40916c] font-bold underline hover:text-[#1b4332] transition-colors">Fensterputzservice</a> – Glas, Rahmen und Fensterbänke.</p>
     </div>
 
     <div class="check-item">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="12" fill="#d1fae5"/><polyline points="7 12 10.5 15.5 17 9" stroke="#1b4332" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <p class="text-[#2d4a3e] text-[16px] leading-relaxed"><strong>Vertretung der Familie:</strong> Wenn pflegende Angehörige ausfallen, übernehmen wir befristet.</p>
+      <p class="text-[#2d4a3e] text-[18px] leading-relaxed"><strong>Vertretung der Familie:</strong> Wenn pflegende Angehörige ausfallen, übernehmen wir befristet.</p>
     </div>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Pflegekasse zahlt, wir rechnen ab</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Pflegekasse zahlt, wir rechnen ab</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Ihr Anspruch: bis zu 393&nbsp;€ pro Quartal über den <a href="entlastungsbetrag" class="text-[#40916c] font-700 underline hover:text-[#1b4332] transition-colors">Entlastungsbetrag</a>, ab Pflegegrad 2 und unabhängig vom Einkommen. Als anerkannter Anbieter nach §45b SGB XI stellen wir direkt bei Ihrer Pflegekasse in Rechnung. Für Sie bedeutet das: kein Vorschuss, keine Formulare, keine Nachweise. Eine ausführliche Erklärung steht auf unserer Seite zum <a href="entlastungsbetrag" class="text-[#40916c] font-700 underline hover:text-[#1b4332] transition-colors">Entlastungsbetrag nach §45b SGB XI</a>. Bestand Ihr Pflegegrad&nbsp;1 schon Ende 2026, gilt der Anspruch auf den Entlastungsbetrag übergangsweise bis zum 30.&nbsp;Juni 2028.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Ihr Anspruch: bis zu 393&nbsp;€ pro Quartal über den <a href="entlastungsbetrag" class="text-[#40916c] font-bold underline hover:text-[#1b4332] transition-colors">Entlastungsbetrag</a>, ab Pflegegrad 2 und unabhängig vom Einkommen. Als anerkannter Anbieter nach §45b SGB XI stellen wir direkt bei Ihrer Pflegekasse in Rechnung. Für Sie bedeutet das: kein Vorschuss, keine Formulare, keine Nachweise. Eine ausführliche Erklärung steht auf unserer Seite zum <a href="entlastungsbetrag" class="text-[#40916c] font-bold underline hover:text-[#1b4332] transition-colors">Entlastungsbetrag nach §45b SGB XI</a>. Bestand Ihr Pflegegrad&nbsp;1 schon Ende 2026, gilt der Anspruch auf den Entlastungsbetrag übergangsweise bis zum 30.&nbsp;Juni 2028.</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Anfahrt und Terminplanung</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Anfahrt und Terminplanung</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Von unserem Büro in der Wilhelm-Busch-Straße 6 in 30167 Hannover erreichen wir Letter in wenigen Minuten, die westlichen Ortsteile in etwa zwanzig. Dadurch sind feste Wochentermine auch in Gümmer oder Dedensen gut planbar. Haushaltspartner ist ein Angebot der Alltagshilfe Hannover UG (haftungsbeschränkt).</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Von unserem Büro in der <span class="ganz">Wilhelm-Busch-Straße</span> 6 in 30167 Hannover erreichen wir Letter in wenigen Minuten, die westlichen Ortsteile in etwa zwanzig. Dadurch sind feste Wochentermine auch in Gümmer oder Dedensen gut planbar. Haushaltspartner ist ein Angebot der Alltagshilfe Hannover UG (haftungsbeschränkt).</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Der erste Schritt</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Der erste Schritt</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Rufen Sie uns an oder nutzen Sie das Kontaktformular. Wir kommen zu einem kostenlosen Gespräch vorbei und schlagen vor, mit welchem Umfang man sinnvoll startet – meist weniger, als die Angehörigen zunächst annehmen.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Rufen Sie uns an oder nutzen Sie das Kontaktformular. Wir kommen zu einem kostenlosen Gespräch vorbei und schlagen vor, mit welchem Umfang man sinnvoll startet – meist weniger, als die Angehörigen zunächst annehmen.</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">So kommt die Haushaltshilfe nach Seelze</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">So kommt die Haushaltshilfe nach Seelze</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Der erste Schritt ist ein kurzes Telefonat, in dem wir den Ortsteil und den Bedarf erfassen. Danach kommen wir zu einem kostenlosen Hausbesuch – in Letter oft schon in derselben Woche, in den westlichen Ortsteilen abhängig von der Tourenplanung. Beim Besuch legen wir fest, welche Arbeiten regelmäßig anfallen und welche nur gelegentlich.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Der erste Schritt ist ein kurzes Telefonat, in dem wir den Ortsteil und den Bedarf erfassen. Danach kommen wir zu einem kostenlosen Hausbesuch – in Letter oft schon in derselben Woche, in den westlichen Ortsteilen abhängig von der Tourenplanung. Beim Besuch legen wir fest, welche Arbeiten regelmäßig anfallen und welche nur gelegentlich.</p>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Anschließend melden wir die Leistung bei Ihrer Pflegekasse an. Für Sie entsteht danach kein Verwaltungsaufwand mehr: keine Rechnung, keine Belege, keine monatlichen Anträge. Sie erhalten lediglich eine Übersicht über die geleisteten Stunden.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Anschließend melden wir die Leistung bei Ihrer Pflegekasse an. Für Sie entsteht danach kein Verwaltungsaufwand mehr: keine Rechnung, keine Belege, keine monatlichen Anträge. Sie erhalten lediglich eine Übersicht über die geleisteten Stunden.</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Fragen, die in Seelze oft kommen</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Fragen, die in Seelze oft kommen</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]"><strong>Ich will eigentlich keine fremde Person in der Wohnung. Was nun?</strong> Dieses Gefühl ist völlig normal und bei uns der häufigste Grund für Zögern. Deshalb starten wir klein und mit einer festen Person. Nach drei, vier Terminen ist es für die meisten selbstverständlich.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]"><strong>Ich will eigentlich keine fremde Person in der Wohnung. Was nun?</strong> Dieses Gefühl ist völlig normal und bei uns der häufigste Grund für Zögern. Deshalb starten wir klein und mit einer festen Person. Nach drei, vier Terminen ist es für die meisten selbstverständlich.</p>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]"><strong>Wird auch gebügelt?</strong> Ja, Bügeln gehört zur Wäscheversorgung und wird regelmäßig übernommen.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]"><strong>Wird auch gebügelt?</strong> Ja, Bügeln gehört zur Wäscheversorgung und wird regelmäßig übernommen.</p>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]"><strong>Mein Mann und ich haben beide einen Pflegegrad. Verdoppelt sich das Budget?</strong> Ja, jede Person ab Pflegegrad&nbsp;2 hat einen eigenen Anspruch von bis zu 393&nbsp;€ pro Quartal. Beide Budgets lassen sich für den gemeinsamen Haushalt einsetzen.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]"><strong>Mein Mann und ich haben beide einen Pflegegrad. Verdoppelt sich das Budget?</strong> Ja, jede Person ab Pflegegrad&nbsp;2 hat einen eigenen Anspruch von bis zu 393&nbsp;€ pro Quartal. Beide Budgets lassen sich für den gemeinsamen Haushalt einsetzen.</p>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]"><strong>Was ist, wenn ich mehr brauche?</strong> Ab Pflegegrad 2 kommt die <a href="verhinderungspflege" class="text-[#40916c] font-700 underline hover:text-[#1b4332] transition-colors">Verhinderungspflege</a> mit jährlich maximal 1.100 bis 3.000&nbsp;€ (je nach Pflegegrad) hinzu, etwa wenn die pflegende Person Urlaub braucht.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]"><strong>Was ist, wenn ich mehr brauche?</strong> Ab Pflegegrad 2 kommt die <a href="verhinderungspflege" class="text-[#40916c] font-bold underline hover:text-[#1b4332] transition-colors">Verhinderungspflege</a> mit jährlich maximal 1.100 bis 3.000&nbsp;€ (je nach Pflegegrad) hinzu, etwa wenn die pflegende Person Urlaub braucht.</p>
 
-    <h3 class="text-[#1b4332] font-800 text-[22px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Wenn die Pflegeperson selbst ausfällt</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[25px] mt-10 mb-4" style="font-weight:800;letter-spacing:-0.02em;">Wenn die Pflegeperson selbst ausfällt</h3>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">In Seelze übernehmen häufig Ehepartner die Versorgung – und sind dabei selbst siebzig oder älter. Fällt diese Person aus, weil sie ins Krankenhaus muss oder einfach erschöpft ist, entsteht von einem Tag auf den anderen eine Lücke. Für genau diesen Fall ist die <a href="verhinderungspflege" class="text-[#40916c] font-700 underline hover:text-[#1b4332] transition-colors">Verhinderungspflege</a> gedacht: ab Pflegegrad 2 jährlich maximal 1.100 bis 3.000&nbsp;€ (je nach Pflegegrad).</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">In Seelze übernehmen häufig Ehepartner die Versorgung – und sind dabei selbst siebzig oder älter. Fällt diese Person aus, weil sie ins Krankenhaus muss oder einfach erschöpft ist, entsteht von einem Tag auf den anderen eine Lücke. Für genau diesen Fall ist die <a href="verhinderungspflege" class="text-[#40916c] font-bold underline hover:text-[#1b4332] transition-colors">Verhinderungspflege</a> gedacht: ab Pflegegrad 2 jährlich maximal 1.100 bis 3.000&nbsp;€ (je nach Pflegegrad).</p>
 
-    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[17px]">Sinnvoll ist, das vorher zu klären statt im Notfall. Wir notieren beim Erstgespräch, wer im Haushalt was übernimmt, und können dann im Bedarfsfall schneller aufstocken – tageweise oder über mehrere Wochen.</p>
+    <p class="text-[#2d4a3e] leading-relaxed mb-5 text-[18px]">Sinnvoll ist, das vorher zu klären statt im Notfall. Wir notieren beim Erstgespräch, wer im Haushalt was übernimmt, und können dann im Bedarfsfall schneller aufstocken – tageweise oder über mehrere Wochen.</p>
 
   </div>
 </section>
 
 <!-- CTA Section -->
-<section class="bg-[#1b4332] py-16">
+<section class="grund-dunkel welle-oben bg-[#1b4332] py-16" style="--davor:#fff;">
   <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
     <span class="section-label" style="color:#95d5b2;">Jetzt Kontakt aufnehmen</span>
     <h2 class="section-headline mb-4" style="color:#fff;">Haushaltshilfe in Seelze anfragen</h2>
-    <p class="text-[#95d5b2] text-lg mb-8 leading-relaxed">Nennen Sie uns Ihren Ortsteil und Ihren Wunschtermin – wir melden uns zeitnah zurück.</p>
+    <p class="text-[#95d5b2] text-[20px] mb-8 leading-relaxed">Nennen Sie uns Ihren Ortsteil und Ihren Wunschtermin – wir melden uns zeitnah zurück.</p>
     <div class="flex flex-wrap justify-center gap-4">
       <a href="tel:+4951092638603" class="btn-gold">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         05109 2638603
       </a>
-      <a href="/#kontakt" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;transition:background 0.2s ease;border:1px solid rgba(255,255,255,0.25);">
+      <a href="/#kontakt" class="btn-hell">
         Kontaktformular
       </a>
     </div>
@@ -259,25 +268,25 @@
 </section>
 
 <!-- Related Cities -->
-<section class="bg-[#f0faf4] py-16">
+<section class="grund-mint bg-[#f0faf4] py-16">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
-    <h3 class="text-[#1b4332] font-800 text-[20px] mb-8 text-center" style="font-weight:800;">Auch in diesen Städten &amp; Gemeinden aktiv</h3>
+    <h3 class="text-[#1b4332] font-extrabold text-[22px] mb-8 text-center" style="font-weight:800;">Auch in diesen Städten &amp; Gemeinden aktiv</h3>
     <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
       <a href="haushaltshilfe-garbsen" class="bg-white rounded-xl p-5 text-center shadow-sm hover:shadow-md transition-shadow border border-[#d1fae5]">
-        <p class="text-[#1b4332] font-700 text-[15px]">Garbsen</p>
-        <p class="text-[#40916c] text-[13px] mt-1">PLZ 30823–30827</p>
+        <p class="text-[#1b4332] font-bold text-[17px]">Garbsen</p>
+        <p class="text-[#2d6a4f] text-[15px] mt-1">PLZ <span class="ganz">30823–30827</span></p>
       </a>
       <a href="haushaltshilfe-wunstorf" class="bg-white rounded-xl p-5 text-center shadow-sm hover:shadow-md transition-shadow border border-[#d1fae5]">
-        <p class="text-[#1b4332] font-700 text-[15px]">Wunstorf</p>
-        <p class="text-[#40916c] text-[13px] mt-1">PLZ 31515</p>
+        <p class="text-[#1b4332] font-bold text-[17px]">Wunstorf</p>
+        <p class="text-[#2d6a4f] text-[15px] mt-1">PLZ 31515</p>
       </a>
       <a href="haushaltshilfe-ronnenberg" class="bg-white rounded-xl p-5 text-center shadow-sm hover:shadow-md transition-shadow border border-[#d1fae5]">
-        <p class="text-[#1b4332] font-700 text-[15px]">Ronnenberg</p>
-        <p class="text-[#40916c] text-[13px] mt-1">PLZ 30952</p>
+        <p class="text-[#1b4332] font-bold text-[17px]">Ronnenberg</p>
+        <p class="text-[#2d6a4f] text-[15px] mt-1">PLZ 30952</p>
       </a>
       <a href="haushaltshilfe-neustadt-am-ruebenberge" class="bg-white rounded-xl p-5 text-center shadow-sm hover:shadow-md transition-shadow border border-[#d1fae5]">
-        <p class="text-[#1b4332] font-700 text-[15px]">Neustadt am Rübenberge</p>
-        <p class="text-[#40916c] text-[13px] mt-1">PLZ 31535</p>
+        <p class="text-[#1b4332] font-bold text-[17px]">Neustadt am Rübenberge</p>
+        <p class="text-[#2d6a4f] text-[15px] mt-1">PLZ 31535</p>
       </a>
     </div>
   </div>
@@ -287,12 +296,12 @@
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
       <div>
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
-        <p class="text-[14px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -302,15 +311,15 @@
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a></li>
           <li><a href="mailto:info@haushaltspartner.de" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@haushaltspartner.de</a></li>
-          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wilhelm-Busch-Straße 6, 30167 Hannover</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -322,7 +331,7 @@
 </footer>
 <script>
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); });
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('menu-icon-open');

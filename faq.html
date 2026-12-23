@@ -16,6 +16,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {"@type":"Question","name":"Kommt immer die gleiche Person?","acceptedAnswer":{"@type":"Answer","text":"Ja, wir sorgen dafür, dass hauptsächlich immer die gleiche Person zu Ihnen kommt. So entsteht Vertrauen, und Sie müssen nicht jedes Mal alles neu erklären. Nur im Krankheitsfall oder bei Urlaub lernen Sie eine Ersatzperson kennen."}},
       {
         "@type": "Question",
         "name": "Was ist der Entlastungsbetrag nach §45b SGB XI?",
@@ -140,39 +141,41 @@
     .faq-item.active .faq-chevron { transform:rotate(180deg); }
   </style>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
       </a>
       <div class="hidden lg:flex items-center gap-8">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="leistungen" class="nav-dropdown-item">Alle Leistungen</a>
             <a href="fensterputzservice" class="nav-dropdown-item">Fensterputzservice</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
@@ -182,13 +185,13 @@
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
           </div>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
         <a href="/#kontakt" class="btn-gold text-sm py-2.5 px-5">Kostenlos anfragen</a>
       </div>
       <button id="menu-toggle" class="lg:hidden text-white p-2 -mr-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menü öffnen" aria-expanded="false">
@@ -198,26 +201,26 @@
     </div>
     <div id="mobile-menu" class="lg:hidden border-t border-white/10 py-4">
       <div class="flex flex-col gap-1">
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
           <a href="/#kontakt" class="btn-gold text-sm py-3 text-center">Kostenlos anfragen</a>
         </div>
       </div>
@@ -227,16 +230,14 @@
 
 
 <!-- HERO -->
-<section class="bg-[#1b4332] pt-[70px] overflow-hidden">
+<section class="grund-dunkel seitenkopf welle-unten bg-[#1b4332] pt-[70px] overflow-hidden" style="--danach:#f0faf2;">
   <div class="max-w-3xl mx-auto px-5 lg:px-8 py-16 lg:py-24">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] text-sm font-600 mb-8 hover:text-white transition-colors">
+    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] text-base font-semibold mb-8 hover:text-white transition-colors">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
-    <h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.08;letter-spacing:-0.04em;color:#fff;" class="mb-5">
-      Häufige Fragen
-    </h1>
-    <p class="text-[#b7e4c7] text-lg leading-relaxed">
+    <h1 class="seiten-titel mb-5">Häufige Fragen zu Haushaltshilfe &amp; Alltagshilfe</h1>
+    <p class="text-[#b7e4c7] text-[20px] leading-relaxed">
       Alles Wichtige rund um Haushaltshilfe, Alltagshilfe, §45b Entlastungsbetrag und Pflegegrad auf einen Blick.
     </p>
   </div>
@@ -244,197 +245,122 @@
 
 
 <!-- FAQ CONTENT -->
-<section class="bg-white py-16 lg:py-24">
+<section class="bg-[#f0faf2] grund-mint py-16 lg:py-24">
   <div class="max-w-3xl mx-auto px-5 lg:px-8">
 
     <!-- Kategorie 1 -->
-    <h2 style="font-size:clamp(20px,2.5vw,28px);font-weight:800;letter-spacing:-0.03em;color:#1b4332;margin-bottom:8px;margin-top:0;">Entlastungsbetrag & §45b</h2>
-    <div style="border-top:2px solid #d1fae5;margin-bottom:40px;">
+    <h2 class="section-headline mb-6" style="font-size:clamp(25px,3vw,34px);">Entlastungsbetrag & §45b</h2>
+    <div class="faq-liste" style="margin-bottom:64px;">
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was ist der Entlastungsbetrag nach §45b SGB XI?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu <strong class="text-[#1b4332]">393&nbsp;€ pro Quartal</strong>, umgerechnet 131&nbsp;€ im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was ist der Entlastungsbetrag nach §45b SGB XI?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu <strong class="text-[#1b4332]">393&nbsp;€ pro Quartal</strong>, umgerechnet 131&nbsp;€ im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Ab welchem Pflegegrad habe ich Anspruch?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Ab welchem Pflegegrad habe ich Anspruch?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was kann ich mit dem Entlastungsbetrag bezahlen?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Betrag kann für haushaltsnahe Unterstützung genutzt werden: Reinigung der Wohnung, Wäschepflege, Einkäufe, Mahlzeiten, Begleitung zu Terminen sowie allgemeine Alltagsbegleitung. Medizinische Pflegeleistungen sind nicht förderfähig.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was kann ich mit dem Entlastungsbetrag bezahlen?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Der Betrag kann für haushaltsnahe Unterstützung genutzt werden: Reinigung der Wohnung, Wäschepflege, Einkäufe, Mahlzeiten, Begleitung zu Terminen sowie allgemeine Alltagsbegleitung. Medizinische Pflegeleistungen sind nicht förderfähig.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was passiert, wenn ich den Betrag in einem Monat nicht aufbrauche?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag gilt ab 2027 jeweils für ein Quartal. Innerhalb des Quartals können Sie ihn frei einteilen, danach verfällt der Rest. Guthaben aus 2026 ist noch bis zum 30. Juni 2027 nutzbar – es lohnt sich also, das Budget regelmäßig zu nutzen.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was passiert, wenn ich den Betrag in einem Monat nicht aufbrauche?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Der Entlastungsbetrag gilt ab 2027 jeweils für ein Quartal. Innerhalb des Quartals können Sie ihn frei einteilen, danach verfällt der Rest. Guthaben aus 2026 ist noch bis zum 30. Juni 2027 nutzbar – es lohnt sich also, das Budget regelmäßig zu nutzen.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Bei welchen Pflegekassen kann der Entlastungsbetrag genutzt werden?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag gilt bei allen gesetzlichen Pflegekassen – <strong class="text-[#1b4332]">AOK, TK, BARMER, Knappschaft, IKK classic, BKK, mhplus</strong> und allen weiteren. Wir rechnen mit allen Kassen direkt ab.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Bei welchen Pflegekassen kann der Entlastungsbetrag genutzt werden?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Der Entlastungsbetrag gilt bei allen gesetzlichen Pflegekassen – <strong class="text-[#1b4332]">AOK, TK, BARMER, Knappschaft, IKK classic, BKK, mhplus</strong> und allen weiteren. Wir rechnen mit allen Kassen direkt ab.</p></div></div>
       </div>
 
     </div>
 
     <!-- Kategorie 2 -->
-    <h2 style="font-size:clamp(20px,2.5vw,28px);font-weight:800;letter-spacing:-0.03em;color:#1b4332;margin-bottom:8px;margin-top:0;">Abrechnung & Ablauf</h2>
-    <div style="border-top:2px solid #d1fae5;margin-bottom:40px;">
+    <h2 class="section-headline mb-6" style="font-size:clamp(25px,3vw,34px);">Ablauf & Abrechnung</h2>
+    <div class="faq-liste" style="margin-bottom:64px;">
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Rechnet Haushaltspartner direkt mit der Pflegekasse ab?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Ja. Als anerkannter §45b-Anbieter rechnen wir <strong class="text-[#1b4332]">direkt mit Ihrer Pflegekasse</strong> ab. Sie müssen nichts vorstrecken – dafür unterzeichnen Sie lediglich eine Abtretungserklärung und wir übernehmen die gesamte Abrechnung.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Kommt immer die gleiche Person?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja, wir sorgen dafür, dass hauptsächlich immer die gleiche Person zu Ihnen kommt. So entsteht Vertrauen, und Sie müssen nicht jedes Mal alles neu erklären. Nur im Krankheitsfall oder bei Urlaub lernen Sie eine Ersatzperson kennen.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Wie schnell kann der erste Einsatz stattfinden?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Nach einem ersten Telefonat und der Klärung Ihrer Situation können wir in der Regel <strong class="text-[#1b4332]">sehr kurzfristig starten</strong>. Rufen Sie uns an unter <a href="tel:+4951092638603" class="text-[#40916c] font-700 underline">05109 2638603</a> – wir melden uns schnell zurück.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Rechnet Haushaltspartner direkt mit der Pflegekasse ab?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja. Als anerkannter <span class="ganz">§45b-Anbieter</span> rechnen wir <strong class="text-[#1b4332]">direkt mit Ihrer Pflegekasse</strong> ab. Sie müssen nichts vorstrecken – dafür unterzeichnen Sie lediglich eine Abtretungserklärung und wir übernehmen die gesamte Abrechnung.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Kann ich einen festen wöchentlichen Termin buchen?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Ja, feste und regelmäßige Einsätze sind möglich – unabhängig vom Pflegestatus. Sprechen Sie uns an, damit wir gemeinsam einen Rhythmus finden, der zu Ihrem Alltag passt.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Wie schnell kann der erste Einsatz stattfinden?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Nach einem ersten Telefonat und der Klärung Ihrer Situation können wir in der Regel <strong class="text-[#1b4332]">sehr kurzfristig starten</strong>. Rufen Sie uns an unter <a href="tel:+4951092638603" class="text-[#40916c] font-bold underline">05109 2638603</a> – wir melden uns schnell zurück.</p></div></div>
+      </div>
+
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Kann ich einen festen wöchentlichen Termin buchen?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja, feste und regelmäßige Einsätze sind möglich – unabhängig vom Pflegestatus. Sprechen Sie uns an, damit wir gemeinsam einen Rhythmus finden, der zu Ihrem Alltag passt.</p></div></div>
       </div>
 
     </div>
 
     <!-- Kategorie 3 -->
-    <h2 style="font-size:clamp(20px,2.5vw,28px);font-weight:800;letter-spacing:-0.03em;color:#1b4332;margin-bottom:8px;margin-top:0;">Leistungen & Einsatzgebiet</h2>
-    <div style="border-top:2px solid #d1fae5;margin-bottom:40px;">
+    <h2 class="section-headline mb-6" style="font-size:clamp(25px,3vw,34px);">Leistungen & Einsatzgebiet</h2>
+    <div class="faq-liste" style="margin-bottom:64px;">
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Welche Leistungen bietet Haushaltspartner konkret an?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Wir übernehmen <strong class="text-[#1b4332]">Reinigungsarbeiten, Wäschepflege, Einkäufe, Mahlzeitenzubereitung, Begleitung zu Arztterminen</strong> und Behördengängen sowie allgemeine Alltagsbegleitung. Der Einsatz richtet sich nach Ihrem individuellen Bedarf. <a href="leistungen" class="text-[#40916c] font-700 underline">Alle Leistungen ansehen →</a></p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Welche Leistungen bietet Haushaltspartner konkret an?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Wir übernehmen <strong class="text-[#1b4332]">Reinigungsarbeiten, Wäschepflege, Einkäufe, Mahlzeitenzubereitung, Begleitung zu Arztterminen</strong> und Behördengängen sowie allgemeine Alltagsbegleitung. Der Einsatz richtet sich nach Ihrem individuellen Bedarf. <a href="leistungen" class="text-[#40916c] font-bold underline">Alle Leistungen ansehen →</a></p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Ich habe noch keinen Pflegegrad – kann ich trotzdem Hilfe bekommen?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Ja, unsere Leistungen können auch <strong class="text-[#1b4332]">ohne Pflegegrad</strong> gebucht werden. Wenn Sie möglicherweise Anspruch auf einen Pflegegrad haben, beraten wir Sie gern und unterstützen beim Antragsprozess – damit Sie Ihre Leistungen zukünftig über die Pflegekasse finanzieren können.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Ich habe noch keinen Pflegegrad – kann ich trotzdem Hilfe bekommen?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja, unsere Leistungen können auch <strong class="text-[#1b4332]">ohne Pflegegrad</strong> gebucht werden. Wenn Sie möglicherweise Anspruch auf einen Pflegegrad haben, beraten wir Sie gern und unterstützen beim Antragsprozess – damit Sie Ihre Leistungen zukünftig über die Pflegekasse finanzieren können.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          In welchen Gebieten in und um Hannover sind Sie tätig?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Wir sind in der <strong class="text-[#1b4332]">Stadt Hannover und der gesamten Region Hannover</strong> tätig – in allen 20 Umlandgemeinden wie Garbsen, Langenhagen, Ronnenberg, Burgdorf, Wunstorf und vielen mehr. <a href="einsatzgebiet" class="text-[#40916c] font-700 underline">Alle Orte ansehen →</a></p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">In welchen Gebieten in und um Hannover sind Sie tätig?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Wir sind in der <strong class="text-[#1b4332]">Stadt Hannover und der gesamten Region Hannover</strong> tätig – in allen 20 Umlandgemeinden wie Garbsen, Langenhagen, Ronnenberg, Burgdorf, Wunstorf und vielen mehr. <a href="einsatzgebiet" class="text-[#40916c] font-bold underline">Alle Orte ansehen →</a></p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was unterscheidet Alltagshilfe von professioneller Pflege?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Alltagshilfe ergänzt die professionelle Pflege – sie übernimmt keine medizinischen Tätigkeiten, sondern entlastet im Alltag: Haushalt, Einkauf, Begleitung, Gesellschaft. Pflegekassen fördern beide Bereiche, jedoch über unterschiedliche Leistungstöpfe.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was unterscheidet Alltagshilfe von professioneller Pflege?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Alltagshilfe ergänzt die professionelle Pflege – sie übernimmt keine medizinischen Tätigkeiten, sondern entlastet im Alltag: Haushalt, Einkauf, Begleitung, Gesellschaft. Pflegekassen fördern beide Bereiche, jedoch über unterschiedliche Leistungstöpfe.</p></div></div>
       </div>
 
     </div>
 
     <!-- Kategorie 4 -->
-    <h2 style="font-size:clamp(20px,2.5vw,28px);font-weight:800;letter-spacing:-0.03em;color:#1b4332;margin-bottom:8px;margin-top:0;">Verhinderungspflege</h2>
-    <div style="border-top:2px solid #d1fae5;margin-bottom:40px;">
+    <h2 class="section-headline mb-6" style="font-size:clamp(25px,3vw,34px);">Verhinderungspflege</h2>
+    <div class="faq-liste" style="margin-bottom:64px;">
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was ist Verhinderungspflege?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Verhinderungspflege ist eine gesetzliche Leistung für pflegende Angehörige, die sich eine Auszeit gönnen möchten – etwa wegen Urlaub, Krankheit oder Beruf. Die Pflegekasse übernimmt die Kosten für eine Ersatzpflegekraft. <a href="verhinderungspflege" class="text-[#40916c] font-700 underline">Mehr zur Verhinderungspflege →</a></p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was ist Verhinderungspflege?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Verhinderungspflege ist eine gesetzliche Leistung für pflegende Angehörige, die sich eine Auszeit gönnen möchten – etwa wegen Urlaub, Krankheit oder Beruf. Die Pflegekasse übernimmt die Kosten für eine Ersatzpflegekraft. <a href="verhinderungspflege" class="text-[#40916c] font-bold underline">Mehr zur Verhinderungspflege →</a></p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Wie viel Budget steht für Verhinderungspflege zur Verfügung?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Verhinderungs- und Kurzzeitpflege teilen sich ein Jahresbudget von bis zu <strong class="text-[#1b4332]">3.539&nbsp;€</strong>. Für die Verhinderungspflege sind davon ab 2027 je nach Pflegegrad höchstens 1.100&nbsp;€ (Pflegegrad&nbsp;2), 1.650&nbsp;€ (3), 2.375&nbsp;€ (4) oder 3.000&nbsp;€ (5) nutzbar. Für die Kurzzeitpflege steht der volle Betrag bereit. Voraussetzung ist Pflegegrad 2 bis 5.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Wie viel Budget steht für Verhinderungspflege zur Verfügung?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Verhinderungs- und Kurzzeitpflege teilen sich ein Jahresbudget von bis zu <strong class="text-[#1b4332]">3.539&nbsp;€</strong>. Für die Verhinderungspflege sind davon ab 2027 je nach Pflegegrad höchstens 1.100&nbsp;€ (Pflegegrad&nbsp;2), 1.650&nbsp;€ (3), 2.375&nbsp;€ (4) oder 3.000&nbsp;€ (5) nutzbar. Für die Kurzzeitpflege steht der volle Betrag bereit. Voraussetzung ist Pflegegrad 2 bis 5.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Kann Verhinderungspflege mit dem Entlastungsbetrag kombiniert werden?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Ja – Verhinderungspflege und der <a href="entlastungsbetrag" class="text-[#40916c] font-700 underline">Entlastungsbetrag (§45b)</a> sind zwei getrennte Leistungstöpfe und können gleichzeitig genutzt werden. So lässt sich der jährliche Gesamtbetrag deutlich erhöhen.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Kann Verhinderungspflege mit dem Entlastungsbetrag kombiniert werden?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja – Verhinderungspflege und der <a href="entlastungsbetrag" class="text-[#40916c] font-bold underline">Entlastungsbetrag (§45b)</a> sind zwei getrennte Leistungstöpfe und können gleichzeitig genutzt werden. So lässt sich der jährliche Gesamtbetrag deutlich erhöhen.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Gibt es eine Mindestlaufzeit oder einen festen Vertrag?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Nein – es gibt <strong class="text-[#1b4332]">keine Mindestlaufzeit</strong>. Sie können unsere Leistungen flexibel nutzen: einmalig, regelmäßig oder nach Bedarf. Wir setzen auf Verlässlichkeit, aber nicht auf starre Vertragsbindungen.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Gibt es eine Mindestlaufzeit oder einen festen Vertrag?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Nein – es gibt <strong class="text-[#1b4332]">keine Mindestlaufzeit</strong>. Sie können unsere Leistungen flexibel nutzen: einmalig, regelmäßig oder nach Bedarf. Wir setzen auf Verlässlichkeit, aber nicht auf starre Vertragsbindungen.</p></div></div>
       </div>
 
     </div>
 
     <!-- CTA -->
     <div style="background:#f0faf2;border-radius:16px;padding:32px;text-align:center;border:1px solid #d1fae5;">
-      <p class="text-[#1b4332] font-700 text-[18px] mb-2" style="font-weight:800;">Ihre Frage ist nicht dabei?</p>
-      <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-6">Rufen Sie uns einfach an – wir beraten Sie kostenlos und unverbindlich.</p>
+      <p class="text-[#1b4332] font-bold text-[20px] mb-2" style="font-weight:800;">Ihre Frage ist nicht dabei?</p>
+      <p class="text-[#3b5748] text-[18px] leading-relaxed mb-6">Rufen Sie uns einfach an – wir beraten Sie kostenlos und unverbindlich.</p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="tel:+4951092638603" class="btn-gold">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
@@ -452,12 +378,12 @@
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
       <div>
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
-        <p class="text-[14px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -467,15 +393,15 @@
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a></li>
           <li><a href="mailto:info@haushaltspartner.de" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@haushaltspartner.de</a></li>
-          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wilhelm-Busch-Straße 6, 30167 Hannover</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -488,7 +414,7 @@
 
 <script>
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); });
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('menu-icon-open');
@@ -524,17 +450,9 @@
     btn.addEventListener('click', function() {
       const item = this.closest('.faq-item');
       const answer = item.querySelector('.faq-answer');
-      const isOpen = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(i => {
-        i.classList.remove('active');
-        i.querySelector('.faq-answer').classList.remove('open');
-        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-      });
-      if (!isOpen) {
-        item.classList.add('active');
-        answer.classList.add('open');
-        this.setAttribute('aria-expanded', 'true');
-      }
+      const offen = item.classList.toggle('active');
+      answer.classList.toggle('open', offen);
+      this.setAttribute('aria-expanded', String(offen));
     });
   });
 </script>

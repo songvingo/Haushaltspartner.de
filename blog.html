@@ -102,36 +102,38 @@
   }
   </script>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner" class="w-auto" style="height:44px;">
       </a>
             <!-- Desktop Nav Links -->
       <div class="hidden lg:flex items-center gap-8">
 
         <!-- Leistungen Dropdown -->
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
             Leistungen
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -143,7 +145,7 @@
 
         <!-- Pflegekasse Dropdown -->
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
             Pflegekasse
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -157,13 +159,13 @@
           </div>
         </div>
 
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Einsatzgebiet</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Einsatzgebiet</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors">
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
           05109 2638603
         </a>
@@ -179,35 +181,35 @@
       <div class="flex flex-col gap-1">
 
         <!-- Leistungen Akkordeon -->
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
           Leistungen
           <svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
 
         <!-- Pflegekasse Akkordeon -->
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
           Pflegekasse
           <svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
 
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Einsatzgebiet</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Einsatzgebiet</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm">
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             05109 2638603
           </a>
@@ -219,23 +221,28 @@
 </nav>
 
 <!-- PAGE HERO -->
-<section class="bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="position:relative;">
+<section class="grund-dunkel seitenkopf welle-unten bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="--danach:#fff;position:relative;">
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <div style="position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(64,145,108,0.15) 0%,transparent 70%);"></div>
   </div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-sm font-600 transition-colors mb-8">
+    <a href="/" class="zurueck items-center gap-2 text-[#95d5b2] hover:text-white text-base font-semibold transition-colors mb-8">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
-    <div class="max-w-3xl">
+    <div class="hero-raster">
+      <div>
       <span class="section-label" style="color:#95d5b2;">Ratgeber &amp; Tipps</span>
-      <h1 style="font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.08;letter-spacing:-0.04em;color:#fff;" class="mt-2 mb-5">
+      <h1 class="seiten-titel mt-2 mb-5">
         Blog – Tipps &amp; Infos zur<br><span style="color:#74c69d;">Haushaltshilfe in Hannover</span>
       </h1>
-      <p class="text-[#b7e4c7] text-lg leading-relaxed mb-0 max-w-2xl">
+      <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-0 max-w-2xl">
         Nützliche Ratgeber rund um Haushaltshilfe, Alltagshilfe, Pflegekasse und Entlastungsbetrag – verständlich erklärt für Betroffene und Angehörige in Hannover.
       </p>
+    </div>
+      <div class="bild bild-kiesel">
+        <img src="Fotos/web/haushaltshilfe-hannover-gesellschaft-1200.webp" alt="Alltagshilfe in Hannover: Gespräch auf dem Sofa" style="object-position:62% 35%;" srcset="Fotos/web/haushaltshilfe-hannover-gesellschaft-480.webp 480w, Fotos/web/haushaltshilfe-hannover-gesellschaft-800.webp 800w, Fotos/web/haushaltshilfe-hannover-gesellschaft-1200.webp 1200w" sizes="(min-width:1024px) 576px, 335px" width="1200" height="800" fetchpriority="high">
+      </div>
     </div>
   </div>
 </section>
@@ -247,8 +254,8 @@
 
     <div class="text-center mb-14">
       <span class="section-label">Alle Artikel</span>
-      <h2 class="section-headline mt-1">Aktuelles aus dem Haushaltspartner-Blog</h2>
-      <p class="text-[#4a7c63] text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+      <h2 class="section-headline mt-1">Aktuelles aus dem <span class="ganz">Haushaltspartner-Blog</span></h2>
+      <p class="text-[#3b5748] text-[20px] mt-4 max-w-2xl mx-auto leading-relaxed">
         Hier finden Sie Informationen und Tipps zu Haushaltshilfe, Pflegekasse und allem, was den Alltag in Hannover leichter macht.
       </p>
     </div>
@@ -259,16 +266,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#1b4332 0%,#40916c 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegereform 2027: Was sich wirklich ändert</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegereform 2027: Was sich wirklich ändert</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Das Sozialraumbudget von 175 € kommt nicht. Dafür wird der Entlastungsbetrag zum Quartalsbudget und die Verhinderungspflege bekommt neue Höchstbeträge. Alle Änderungen ab Januar 2027 verständlich erklärt.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">Dezember 2026 · 8 min Lesezeit</span>
-            <a href="blog/pflegereform-2027" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">Dezember 2026 · 8 min Lesezeit</span>
+            <a href="blog/pflegereform-2027" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -280,16 +287,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#1b4332 0%,#40916c 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Ratgeber</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegegrad beantragen: Schritt für Schritt</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Ratgeber</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegegrad beantragen: Schritt für Schritt</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Der Weg zum Pflegegrad wirkt kompliziert – ist er aber nicht. Vom formlosen Antrag über die Vorbereitung mit dem Pflegetagebuch bis zur Begutachtung: Wir zeigen jeden einzelnen Schritt und worauf es beim Gutachtertermin wirklich ankommt.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">August 2026 · 7 min Lesezeit</span>
-            <a href="blog/pflegegrad-beantragen" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">August 2026 · 7 min Lesezeit</span>
+            <a href="blog/pflegegrad-beantragen" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -301,16 +308,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#2d6a4f 0%,#52b788 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegehilfsmittel: 42 € ab 2027 nur noch bis 25 Jahre</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegehilfsmittel: 42 € ab 2027 nur noch bis 25 Jahre</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Handschuhe, Desinfektion, Bettschutz: Die monatliche Pauschale für Verbrauchsmaterial gibt es ab 2027 nur noch bis zum 25. Geburtstag. Für wen sie bleibt und was alle anderen jetzt wissen sollten.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">August 2026 · 5 min Lesezeit</span>
-            <a href="blog/pflegehilfsmittel-42-euro" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">August 2026 · 5 min Lesezeit</span>
+            <a href="blog/pflegehilfsmittel-42-euro" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -322,16 +329,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Ratgeber</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegegrad zu niedrig? So legen Sie Widerspruch ein</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Ratgeber</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Pflegegrad zu niedrig? So legen Sie Widerspruch ein</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Der Bescheid fällt niedriger aus als erwartet – das kommt häufiger vor, als viele denken. Ein Widerspruch kostet nichts und hat gute Aussichten, wenn er richtig begründet ist. Frist, Gutachten und Begründung Schritt für Schritt.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">August 2026 · 6 min Lesezeit</span>
-            <a href="blog/pflegegrad-widerspruch" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">August 2026 · 6 min Lesezeit</span>
+            <a href="blog/pflegegrad-widerspruch" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -343,16 +350,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#40916c 0%,#52b788 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Haushaltshilfe über die Pflegekasse: Wer hat Anspruch?</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Haushaltshilfe über die Pflegekasse: Wer hat Anspruch?</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             „Muss ich das selbst bezahlen?“ ist die Frage, die uns am häufigsten gestellt wird. In sehr vielen Fällen lautet die Antwort nein. Welche Leistungen infrage kommen, was ab welchem Pflegegrad möglich ist und wie die Abrechnung praktisch läuft.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">August 2026 · 6 min Lesezeit</span>
-            <a href="blog/haushaltshilfe-anspruch" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">August 2026 · 6 min Lesezeit</span>
+            <a href="blog/haushaltshilfe-anspruch" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -364,16 +371,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#2d6a4f 0%,#40916c 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Kurzzeitpflege: Hilfe für die Übergangszeit</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Kurzzeitpflege: Hilfe für die Übergangszeit</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Nach einem Krankenhausaufenthalt oder wenn es zu Hause vorübergehend nicht geht, springt die Kurzzeitpflege ein. Wem sie zusteht, welche Kosten die Pflegekasse übernimmt – und wie der Übergang zurück nach Hause gelingt.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">August 2026 · 6 min Lesezeit</span>
-            <a href="blog/kurzzeitpflege" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">August 2026 · 6 min Lesezeit</span>
+            <a href="blog/kurzzeitpflege" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -385,16 +392,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#1b4332 0%,#52b788 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Alltag</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Demenz zu Hause begleiten: Sicherheit durch feste Abläufe</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Alltag</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Demenz zu Hause begleiten: Sicherheit durch feste Abläufe</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Ein vertrautes Zuhause und wiederkehrende Routinen geben Menschen mit Demenz Halt. Was sich im Alltag bewährt, wie Gespräche gelingen und welche Leistungen pflegende Angehörige spürbar entlasten.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">August 2026 · 7 min Lesezeit</span>
-            <a href="blog/demenz-zu-hause-begleiten" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">August 2026 · 7 min Lesezeit</span>
+            <a href="blog/demenz-zu-hause-begleiten" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -406,16 +413,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#1b4332 0%,#2d6a4f 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#95d5b2;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Entlastungsbetrag 2027: 393 € pro Quartal richtig nutzen</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#95d5b2;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Entlastungsbetrag 2027: 393 € pro Quartal richtig nutzen</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
-            Der Entlastungsbetrag nach §&nbsp;45b SGB&nbsp;XI beträgt ab 2027 bis zu 393&nbsp;€ pro Quartal und steht Menschen mit Pflegegrad 2–5 zu. Viele nutzen ihn noch immer nicht, dabei verfällt der Rest jetzt am Ende jedes Quartals. In diesem Artikel erklären wir, wie Sie Ihren Anspruch einfach nutzen.
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
+            Der Entlastungsbetrag nach §&nbsp;45b SGB&nbsp;XI beträgt ab 2027 bis zu 393&nbsp;€ pro Quartal und steht Menschen mit Pflegegrad <span class="ganz">2–5</span> zu. Viele nutzen ihn noch immer nicht, dabei verfällt der Rest jetzt am Ende jedes Quartals. In diesem Artikel erklären wir, wie Sie Ihren Anspruch einfach nutzen.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">Mai 2026 · 4 min Lesezeit</span>
-            <a href="blog/entlastungsbetrag-2026" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">Mai 2026 · 4 min Lesezeit</span>
+            <a href="blog/entlastungsbetrag-2026" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -427,16 +434,16 @@
       <article class="blog-card">
         <div style="background:linear-gradient(135deg,#2d6a4f 0%,#40916c 100%);padding:32px 28px 28px;position:relative;overflow:hidden;">
           <div style="position:absolute;top:0;right:0;width:120px;height:120px;background:rgba(116,198,157,0.1);border-radius:50%;transform:translate(30px,-30px);"></div>
-          <span style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
-          <h2 style="font-size:20px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Verhinderungspflege – So nutzen Sie Ihren Anspruch richtig</h2>
+          <span style="display:inline-block;font-size:14px;font-weight:700;color:#d8f3dc;margin-bottom:12px;background:rgba(255,255,255,0.1);padding:4px 10px;border-radius:4px;">Pflegekasse</span>
+          <h2 style="font-size:22px;font-weight:800;color:#fff;line-height:1.3;letter-spacing:-0.02em;">Verhinderungspflege – So nutzen Sie Ihren Anspruch richtig</h2>
         </div>
         <div style="padding:24px 28px 28px;">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Wenn die Hauptpflegeperson krank ist oder in den Urlaub fährt, greift die Verhinderungspflege nach §&nbsp;39b SGB&nbsp;XI. Ab 2027 zahlt die Pflegekasse je nach Pflegegrad 1.100 bis 3.000&nbsp;€ pro Jahr, für bis zu 8 Wochen Ersatzpflege. Wir erklären, wer Anspruch hat und wie die Beantragung funktioniert.
           </p>
           <div class="flex items-center justify-between">
-            <span style="font-size:12px;color:#40916c;font-weight:600;">Mai 2026 · 5 min Lesezeit</span>
-            <a href="blog/verhinderungspflege-ratgeber" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:14px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
+            <span style="font-size:15px;color:#40916c;font-weight:600;">Mai 2026 · 5 min Lesezeit</span>
+            <a href="blog/verhinderungspflege-ratgeber" style="display:inline-flex;align-items:center;gap:6px;color:#1b4332;font-weight:700;font-size:16px;text-decoration:none;" class="hover:text-[#40916c] transition-colors">
               Weiterlesen
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
             </a>
@@ -451,8 +458,8 @@
       <div class="w-12 h-12 rounded-xl bg-[#1b4332] flex items-center justify-center mx-auto mb-4">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#74c69d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </div>
-      <h3 style="font-size:20px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:10px;">Ihre Frage ist nicht dabei?</h3>
-      <p class="text-[#4a7c63] text-[15px] leading-relaxed max-w-xl mx-auto">
+      <h3 style="font-size:22px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:10px;">Ihre Frage ist nicht dabei?</h3>
+      <p class="text-[#3b5748] text-[17px] leading-relaxed max-w-xl mx-auto">
         Wir erweitern unsere Ratgeber laufend. Wenn Sie etwas vermissen oder eine Frage zu Pflegegrad, Pflegekasse oder Alltagshilfe haben: Rufen Sie uns einfach an – wir erklären es Ihnen in Ruhe und ohne Fachchinesisch.
       </p>
       <a href="/#kontakt" class="btn-gold mt-6 mx-auto justify-center" style="display:inline-flex;">Jetzt kostenlos beraten lassen</a>
@@ -463,18 +470,18 @@
 
 
 <!-- CTA SECTION -->
-<section class="bg-[#1b4332] py-16 lg:py-20">
+<section class="grund-dunkel welle-oben bg-[#1b4332] py-16 lg:py-20" style="--davor:#fff;">
   <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
     <span class="section-label" style="color:#95d5b2;">Persönliche Beratung</span>
-    <h2 style="font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#fff;" class="mt-2 mb-4">
+    <h2 class="section-headline mt-2 mb-4" style="color:#fff;">
       Fragen zur Haushaltshilfe<br>in Hannover?
     </h2>
-    <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8">
+    <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-8">
       Wir beraten Sie kostenlos und persönlich – zu allen Fragen rund um Haushaltshilfe, Entlastungsbetrag und Pflegekasse. Melden Sie sich einfach.
     </p>
     <div class="flex flex-col sm:flex-row gap-3 justify-center">
       <a href="/#kontakt" class="btn-gold justify-center">Jetzt kostenlos anfragen</a>
-      <a href="tel:+4951092638603" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);transition:background 0.2s;justify-content:center;">
+      <a href="tel:+4951092638603" class="btn-hell">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         05109 2638603
       </a>
@@ -489,22 +496,22 @@
     <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
 
       <div>
-        <img
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp"
           src="Brand_Assets/haushaltspartner-logo-hell.png"
           alt="Haushaltspartner Logo"
           class="w-auto mb-4"
           style="height:44px;"
           loading="lazy"
         >
-        <p class="text-[14px] leading-relaxed text-[#52b788]">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">
           Professionelle Haushaltshilfe &amp; Alltagshilfe<br>
           in Hannover &amp; Region Hannover.
         </p>
       </div>
 
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -515,8 +522,8 @@
       </div>
 
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li>
             <a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
@@ -530,14 +537,12 @@
             </a>
           </li>
           <li class="flex items-center gap-2">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Wilhelm-Busch-Straße 6, 30167 Hannover
-          </li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
 
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -551,7 +556,7 @@
 <script>
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
   });
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');

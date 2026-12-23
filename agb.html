@@ -29,13 +29,13 @@
     #mobile-menu.open { display: block; }
 
     .legal-section { margin-bottom: 2.5rem; }
-    .legal-section h2 { font-size: 1.1rem; font-weight: 700; color: #1b4332; margin-bottom: 0.75rem; letter-spacing: -0.02em; border-bottom: 2px solid #d8f3dc; padding-bottom: 0.5rem; }
-    .legal-section p { font-size: 0.9375rem; line-height: 1.75; color: #3a5c47; }
-    .legal-section ul { font-size: 0.9375rem; line-height: 1.75; color: #3a5c47; list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem; }
+    .legal-section h2 { font-size: 1.5rem; font-weight: 700; color: #1b4332; margin-bottom: 0.75rem; letter-spacing: -0.02em; border-bottom: 2px solid #d8f3dc; padding-bottom: 0.5rem; }
+    .legal-section p { font-size: 1.0625rem; line-height: 1.75; color: #3a5c47; }
+    .legal-section ul { font-size: 1.0625rem; line-height: 1.75; color: #3a5c47; list-style: disc; padding-left: 1.5rem; margin-top: 0.5rem; }
     .legal-section ul li { margin-bottom: 0.25rem; }
     .legal-section a { color: #2d6a4f; text-decoration: underline; }
     .legal-section a:hover { color: #1b4332; }
-    .legal-note { background: #f0faf2; border-left: 3px solid #40916c; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 2rem; font-size: 0.875rem; color: #3a5c47; line-height: 1.6; }
+    .legal-note { background: #f0faf2; border-left: 3px solid #40916c; padding: 12px 16px; border-radius: 0 8px 8px 0; margin-bottom: 2rem; font-size: 1.0625rem; color: #3a5c47; line-height: 1.6; }
       /* ── Nav Dropdown ── */
     .nav-dropdown { position: relative; }
     .nav-dropdown-menu {
@@ -67,36 +67,38 @@
     .nav-dropdown-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
   </style>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner" class="w-auto" style="height:44px;">
       </a>
             <!-- Desktop Nav Links -->
       <div class="hidden lg:flex items-center gap-8">
 
         <!-- Leistungen Dropdown -->
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
             Leistungen
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -108,7 +110,7 @@
 
         <!-- Pflegekasse Dropdown -->
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
             Pflegekasse
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -122,13 +124,13 @@
           </div>
         </div>
 
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Einsatzgebiet</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Einsatzgebiet</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors">
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
           05109 2638603
         </a>
@@ -144,35 +146,35 @@
       <div class="flex flex-col gap-1">
 
         <!-- Leistungen Akkordeon -->
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
           Leistungen
           <svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
 
         <!-- Pflegekasse Akkordeon -->
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
           Pflegekasse
           <svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
 
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Einsatzgebiet</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="einsatzgebiet" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Einsatzgebiet</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm">
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             05109 2638603
           </a>
@@ -186,13 +188,13 @@
 <!-- PAGE HEADER -->
 <div class="bg-[#1b4332] pt-[70px]">
   <div class="max-w-7xl mx-auto px-5 lg:px-8 py-12 lg:py-16">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-sm font-600 transition-colors mb-8">
+    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-base font-semibold transition-colors mb-8">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
     <div>
-      <h1 style="font-size:clamp(28px,4vw,48px);font-weight:900;line-height:1.1;letter-spacing:-0.03em;color:#fff;">Allgemeine Geschäftsbedingungen</h1>
-      <p class="text-[#95d5b2] mt-2 text-[15px]">Haushaltspartner.de – Stand: März 2026</p>
+      <h1 class="seiten-titel">Allgemeine Geschäftsbedingungen</h1>
+      <p class="text-[#95d5b2] mt-2 text-[17px]">Haushaltspartner.de – Stand: März 2026</p>
     </div>
   </div>
 </div>
@@ -213,7 +215,7 @@
   <div class="legal-section">
     <h2>§ 2 Vertragsschluss</h2>
     <p>
-      Ein Vertrag kommt zustande durch schriftliche oder mündliche Vereinbarung zwischen Auftraggeber und Auftragnehmer. Die Beauftragung per Telefon, E-Mail oder Kontaktformular gilt als Angebot des Auftraggebers. Der Auftragnehmer nimmt dieses Angebot durch ausdrückliche Bestätigung oder Aufnahme der Leistungserbringung an.
+      Ein Vertrag kommt zustande durch schriftliche oder mündliche Vereinbarung zwischen Auftraggeber und Auftragnehmer. Die Beauftragung per Telefon, <span class="ganz">E-Mail</span> oder Kontaktformular gilt als Angebot des Auftraggebers. Der Auftragnehmer nimmt dieses Angebot durch ausdrückliche Bestätigung oder Aufnahme der Leistungserbringung an.
     </p>
     <p class="mt-3">
       Für wiederkehrende Leistungen wird ein separater Dienstleistungsvertrag geschlossen, der Art, Umfang, Häufigkeit und Vergütung der Leistungen regelt.
@@ -270,7 +272,7 @@
       Einmalige Aufträge können bis 24 Stunden vor Leistungsbeginn kostenfrei storniert werden.
     </p>
     <p class="mt-3">
-      Laufende Dienstleistungsverträge können von beiden Seiten mit einer Frist von <strong>14 Tagen zum Monatsende</strong> schriftlich (per Brief oder E-Mail) gekündigt werden, sofern im individuellen Vertrag nichts anderes vereinbart wurde.
+      Laufende Dienstleistungsverträge können von beiden Seiten mit einer Frist von <strong>14 Tagen zum Monatsende</strong> schriftlich (per Brief oder <span class="ganz">E-Mail</span>) gekündigt werden, sofern im individuellen Vertrag nichts anderes vereinbart wurde.
     </p>
     <p class="mt-3">
       Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt. Ein wichtiger Grund liegt insbesondere vor bei wiederholtem Zahlungsverzug, grob ungebührlichem Verhalten gegenüber dem eingesetzten Personal oder wesentlicher Änderung der Leistungsanforderungen.
@@ -319,18 +321,18 @@
   <div class="legal-section">
     <h2>§ 11 Änderungen der AGB</h2>
     <p>
-      Der Auftragnehmer behält sich vor, diese AGB mit angemessener Vorankündigung (mindestens 4 Wochen) zu ändern. Bestandskunden werden über wesentliche Änderungen schriftlich oder per E-Mail informiert. Änderungen werden nur wirksam, wenn der Auftraggeber diesen ausdrücklich zustimmt.
+      Der Auftragnehmer behält sich vor, diese AGB mit angemessener Vorankündigung (mindestens 4 Wochen) zu ändern. Bestandskunden werden über wesentliche Änderungen schriftlich oder per <span class="ganz">E-Mail</span> informiert. Änderungen werden nur wirksam, wenn der Auftraggeber diesen ausdrücklich zustimmt.
     </p>
   </div>
 
   <div class="legal-section">
     <h2>§ 12 Widerrufsrecht</h2>
     <p>
-      Verbraucher haben bei Verträgen, die über Fernkommunikationsmittel (z.&nbsp;B. Telefon, E-Mail, Kontaktformular) abgeschlossen werden, ein gesetzliches Widerrufsrecht gemäß §&nbsp;312g BGB.
+      Verbraucher haben bei Verträgen, die über Fernkommunikationsmittel (z.&nbsp;B. Telefon, <span class="ganz">E-Mail</span>, Kontaktformular) abgeschlossen werden, ein gesetzliches Widerrufsrecht gemäß §&nbsp;312g BGB.
     </p>
     <p class="mt-3"><strong>Widerrufsbelehrung:</strong></p>
     <p class="mt-2">
-      Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertragsschlusses. Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Haushaltspartner.de, Telefon: 05109 2638603, E-Mail: info@haushaltspartner.de) mittels einer eindeutigen Erklärung (z.&nbsp;B. per E-Mail oder Brief) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren.
+      Sie haben das Recht, binnen 14 Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt 14 Tage ab dem Tag des Vertragsschlusses. Um Ihr Widerrufsrecht auszuüben, müssen Sie uns (Haushaltspartner.de, Telefon: 05109 2638603, <span class="ganz">E-Mail:</span> info@haushaltspartner.de) mittels einer eindeutigen Erklärung (z.&nbsp;B. per <span class="ganz">E-Mail</span> oder Brief) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren.
     </p>
     <p class="mt-2">
       Haben Sie verlangt, dass die Dienstleistung während der Widerrufsfrist beginnen soll, so haben Sie uns einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie uns von der Ausübung des Widerrufsrechts unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.
@@ -340,7 +342,7 @@
   <div class="legal-section">
     <h2>§ 13 Streitschlichtung</h2>
     <p>
-      Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit, die Sie unter <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a> finden.
+      Die Europäische Kommission stellt eine Plattform zur <span class="ganz">Online-Streitbeilegung</span> (OS) bereit, die Sie unter <a href="https://ec.europa.eu/consumers/odr" target="_blank" rel="noopener noreferrer">https://ec.europa.eu/consumers/odr</a> finden.
     </p>
     <p class="mt-3">
       Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen (§&nbsp;36 VSBG).
@@ -365,7 +367,7 @@
 
 <!-- FOOTER -->
 <footer class="bg-[#0d2318] text-[#74c69d] py-10">
-  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
     <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
     <div class="flex gap-6">
       <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -388,7 +390,7 @@
   });
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 10);
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
   }, { passive: true });
   // ── Nav Dropdowns ──
   document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {

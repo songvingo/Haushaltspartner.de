@@ -24,7 +24,7 @@
     .btn-outline-green:hover { background:#f0faf2;transform:translateY(-1px); }
     .section-label { display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#40916c;margin-bottom:12px; }
     .section-headline { font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#1b4332; }
-    .form-input { width:100%;padding:14px 16px;border:2px solid #e8f5ec;border-radius:8px;font-size:15px;font-family:inherit;color:#1a2e23;background:#fff;transition:border-color 0.2s,box-shadow 0.2s;outline:none; }
+    .form-input { width:100%;padding:14px 16px;border:2px solid #e8f5ec;border-radius:8px;font-size:17px;font-family:inherit;color:#1a2e23;background:#fff;transition:border-color 0.2s,box-shadow 0.2s;outline:none; }
     .form-input:focus { border-color:#40916c;box-shadow:0 0 0 3px rgba(64,145,108,0.12); }
     .form-input::placeholder { color:#9cafa4; }
     textarea.form-input { resize:vertical;min-height:120px; }
@@ -85,40 +85,42 @@
   }
   </script>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
       </a>
       <div class="hidden lg:flex items-center gap-8">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="leistungen" class="nav-dropdown-item">Alle Leistungen</a>
             <a href="fensterputzservice" class="nav-dropdown-item">Fensterputzservice</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
@@ -128,13 +130,13 @@
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
           </div>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
         <a href="/#kontakt" class="btn-gold text-sm py-2.5 px-5">Kostenlos anfragen</a>
       </div>
       <button id="menu-toggle" class="lg:hidden text-white p-2 -mr-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menü öffnen" aria-expanded="false">
@@ -144,26 +146,26 @@
     </div>
     <div id="mobile-menu" class="lg:hidden border-t border-white/10 py-4">
       <div class="flex flex-col gap-1">
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
           <a href="/#kontakt" class="btn-gold text-sm py-3 text-center">Kostenlos anfragen</a>
         </div>
       </div>
@@ -173,34 +175,34 @@
 
 
 <!-- HERO -->
-<section class="relative bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden">
+<section class="grund-dunkel seitenkopf welle-unten relative bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="--danach:#fff;">
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <div style="position:absolute;top:0;right:0;width:60%;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(64,145,108,0.18) 0%,transparent 70%);"></div>
   </div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-sm font-600 transition-colors mb-8">
+    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-base font-semibold transition-colors mb-8">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
     <div class="grid lg:grid-cols-2 gap-10 items-center">
       <div>
         <span class="section-label" style="color:#95d5b2;">Werde Teil des Teams</span>
-        <h1 style="font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.08;letter-spacing:-0.04em;color:#fff;" class="mt-2 mb-5">
+        <h1 class="seiten-titel mt-2 mb-5">
           Jobs bei<br><span style="color:#74c69d;">Haushaltspartner</span><br>in Hannover
         </h1>
-        <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8 max-w-lg">
+        <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-8 max-w-lg">
           Du möchtest Menschen wirklich helfen und suchst eine sinnvolle Arbeit in Hannover? Bei Haushaltspartner arbeitest du mit Herz – in der Haushaltshilfe und Alltagshilfe für Menschen, die Unterstützung brauchen.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="#stellen" class="btn-gold justify-center sm:justify-start">Offene Stellen ansehen</a>
-          <a href="#bewerben" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);justify-content:center;">
+          <a href="#bewerben" class="btn-hell">
             Initiativ bewerben
           </a>
         </div>
       </div>
-      <div class="hidden lg:block">
-        <div style="border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.35);aspect-ratio:4/3;">
-          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Karriere.webp" alt="Team Haushaltspartner – Jobs in der Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="eager">
+      <div>
+        <div class="bild bild-blatt">
+          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Karriere.webp" alt="Team Haushaltspartner – Jobs in der Haushaltshilfe Hannover" style="object-position:center center;" loading="eager" srcset="Fotos/web/alltagshilfe-hannover-karriere-480.webp 480w, Fotos/web/alltagshilfe-hannover-karriere-800.webp 800w, Fotos/web/alltagshilfe-hannover-karriere-1200.webp 1200w" sizes="(min-width:1024px) 652px, (min-width:640px) 731px, 281px" width="1200" height="800" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -214,7 +216,7 @@
     <div class="text-center mb-14">
       <span class="section-label">Deine Vorteile</span>
       <h2 class="section-headline mt-1">Warum bei Haushaltspartner arbeiten?</h2>
-      <p class="text-[#4a7c63] text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#3b5748] text-[20px] mt-4 max-w-2xl mx-auto leading-relaxed">
         Wir sind ein junges, wachsendes Unternehmen aus Ronnenberg mit einem echten Teamgeist – und einer Mission, die Sinn macht.
       </p>
     </div>
@@ -226,8 +228,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-1" style="letter-spacing:-0.02em;">Sinnvolle Arbeit</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Du hilfst echten Menschen in Hannover im Alltag – das macht jeden Tag bedeutsam.</p>
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-1" style="letter-spacing:-0.02em;">Sinnvolle Arbeit</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Du hilfst echten Menschen in Hannover im Alltag – das macht jeden Tag bedeutsam.</p>
         </div>
       </div>
 
@@ -236,8 +238,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-1" style="letter-spacing:-0.02em;">Flexible Arbeitszeiten</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Minijob, Teilzeit oder Vollzeit – wir finden gemeinsam ein Modell, das zu deinem Leben passt.</p>
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-1" style="letter-spacing:-0.02em;">Flexible Arbeitszeiten</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Minijob, Teilzeit oder Vollzeit – wir finden gemeinsam ein Modell, das zu deinem Leben passt.</p>
         </div>
       </div>
 
@@ -246,8 +248,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-1" style="letter-spacing:-0.02em;">Tolles Team</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Wir sind ein engagiertes, wertschätzendes Team – mit flachen Hierarchien und echter Teamkultur.</p>
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-1" style="letter-spacing:-0.02em;">Tolles Team</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Wir sind ein engagiertes, wertschätzendes Team – mit flachen Hierarchien und echter Teamkultur.</p>
         </div>
       </div>
 
@@ -256,8 +258,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-1" style="letter-spacing:-0.02em;">Einsatz vor Ort</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Du arbeitest in Hannover, Ronnenberg und der Region – in deiner Nähe, ohne lange Anfahrten.</p>
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-1" style="letter-spacing:-0.02em;">Einsatz vor Ort</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Du arbeitest in Hannover, Ronnenberg und der Region – in deiner Nähe, ohne lange Anfahrten.</p>
         </div>
       </div>
 
@@ -266,8 +268,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-1" style="letter-spacing:-0.02em;">Faire Vergütung</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Wir zahlen faire Löhne und schätzen deine Arbeit – pünktliche Bezahlung ist selbstverständlich.</p>
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-1" style="letter-spacing:-0.02em;">Faire Vergütung</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Wir zahlen faire Löhne und schätzen deine Arbeit – pünktliche Bezahlung ist selbstverständlich.</p>
         </div>
       </div>
 
@@ -276,8 +278,8 @@
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-1" style="letter-spacing:-0.02em;">Einarbeitung &amp; Support</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Wir lassen dich nicht allein. Eine strukturierte Einarbeitung und feste Ansprechpartner sind garantiert.</p>
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-1" style="letter-spacing:-0.02em;">Einarbeitung &amp; Support</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Wir lassen dich nicht allein. Eine strukturierte Einarbeitung und feste Ansprechpartner sind garantiert.</p>
         </div>
       </div>
 
@@ -287,7 +289,7 @@
 
 
 <!-- OFFENE STELLEN -->
-<section id="stellen" class="bg-[#f7fdf9] py-20 lg:py-28">
+<section id="stellen" class="grund-mint bg-[#f7fdf9] py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="text-center mb-14">
       <span class="section-label">Jetzt bewerben</span>
@@ -299,99 +301,95 @@
       <!-- Stelle 1: Minijob -->
       <div class="job-card">
         <div style="background:#1b4332;padding:24px 28px;">
-          <span style="display:inline-block;background:#8739f4;color:#fff;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:12px;">Minijob</span>
-          <h3 class="text-white font-800 text-xl" style="letter-spacing:-0.02em;">Haushaltshilfe &amp; Alltagshilfe</h3>
-          <p class="text-[#95d5b2] text-[14px] mt-1">Hannover &amp; Region</p>
+          <span style="display:inline-block;background:#8739f4;color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:12px;">Minijob</span>
+          <h3 class="text-white font-extrabold text-2xl" style="letter-spacing:-0.02em;">Haushaltshilfe &amp; Alltagshilfe</h3>
+          <p class="text-[#95d5b2] text-[16px] mt-1">Hannover &amp; Region</p>
         </div>
         <div class="p-7">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Ideal als Nebenverdienst – du unterstützt unsere Kunden stundenweise im Haushalt und Alltag. Kein Vorerfahrung nötig, wichtiger ist dein Herz.
           </p>
           <ul class="space-y-2 mb-6">
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Flexible Stunden nach Absprache
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Keine Pflegeausbildung erforderlich
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Einarbeitung inklusive
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Kostenlose Weiterbildungen
             </li>
           </ul>
-          <a href="#bewerben" class="btn-gold w-full justify-center" style="font-size:15px;">Jetzt bewerben</a>
+          <a href="#bewerben" class="btn-gold w-full justify-center" style="font-size:17px;">Jetzt bewerben</a>
         </div>
       </div>
 
       <!-- Stelle 2: Teilzeit -->
       <div class="job-card">
         <div style="background:#2d6a4f;padding:24px 28px;">
-          <span style="display:inline-block;background:#8739f4;color:#fff;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:12px;">Teilzeit</span>
-          <h3 class="text-white font-800 text-xl" style="letter-spacing:-0.02em;">Haushaltshilfe &amp; Alltagshilfe</h3>
-          <p class="text-[#95d5b2] text-[14px] mt-1">Hannover &amp; Region</p>
+          <span style="display:inline-block;background:#8739f4;color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:12px;">Teilzeit</span>
+          <h3 class="text-white font-extrabold text-2xl" style="letter-spacing:-0.02em;">Haushaltshilfe &amp; Alltagshilfe</h3>
+          <p class="text-[#95d5b2] text-[16px] mt-1">Hannover &amp; Region</p>
         </div>
         <div class="p-7">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
-            Du begleitest Senioren mit Pflegegrad 1–5 regelmäßig im Alltag – mit festen Kunden und planbaren Routen in Hannover und der Region.
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
+            Du begleitest Senioren mit Pflegegrad <span class="ganz">1–5</span> regelmäßig im Alltag – mit festen Kunden und planbaren Routen in Hannover und der Region.
           </p>
           <ul class="space-y-2 mb-6">
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              10–30 Stunden pro Woche
-            </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span><span class="ganz">10–30</span> Stunden pro Woche</span></li>
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Feste Kunden und Routen
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Einarbeitung inklusive
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Kostenlose Weiterbildungen
             </li>
           </ul>
-          <a href="#bewerben" class="btn-gold w-full justify-center" style="font-size:15px;">Jetzt bewerben</a>
+          <a href="#bewerben" class="btn-gold w-full justify-center" style="font-size:17px;">Jetzt bewerben</a>
         </div>
       </div>
 
       <!-- Stelle 3: Vollzeit Teamleitung -->
       <div class="job-card">
         <div style="background:#1b4332;padding:24px 28px;">
-          <span style="display:inline-block;background:#8739f4;color:#fff;font-size:11px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;padding:4px 10px;border-radius:100px;margin-bottom:12px;">Vollzeit</span>
-          <h3 class="text-white font-800 text-xl" style="letter-spacing:-0.02em;">Teamleitung</h3>
-          <p class="text-[#95d5b2] text-[14px] mt-1">Hannover &amp; Region</p>
+          <span style="display:inline-block;background:#8739f4;color:#fff;font-size:14px;font-weight:700;padding:4px 10px;border-radius:100px;margin-bottom:12px;">Vollzeit</span>
+          <h3 class="text-white font-extrabold text-2xl" style="letter-spacing:-0.02em;">Teamleitung</h3>
+          <p class="text-[#95d5b2] text-[16px] mt-1">Hannover &amp; Region</p>
         </div>
         <div class="p-7">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed mb-5">
+          <p class="text-[#3b5748] text-[17px] leading-relaxed mb-5">
             Du koordinierst unser Team, betreust Kunden und bist Ansprechpartner für Mitarbeitende. Erfahrung in der Pflege oder im sozialen Bereich ist von Vorteil.
           </p>
           <ul class="space-y-2 mb-6">
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Vollzeit (35–40 Std./Woche)
-            </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>Vollzeit <span class="ganz">(35–40</span> Std./Woche)</span></li>
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Führungsverantwortung &amp; Gestaltungsspielraum
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Firmenwagen möglich
             </li>
-            <li class="flex items-center gap-3 text-[#4a7c63] text-[14px]">
+            <li class="flex items-center gap-3 text-[#3b5748] text-[16px]">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Entwicklungsmöglichkeiten
             </li>
           </ul>
-          <a href="#bewerben" class="btn-gold w-full justify-center" style="font-size:15px;">Jetzt bewerben</a>
+          <a href="#bewerben" class="btn-gold w-full justify-center" style="font-size:17px;">Jetzt bewerben</a>
         </div>
       </div>
 
@@ -401,7 +399,7 @@
     <div class="mt-10 text-center">
       <div style="display:inline-flex;align-items:center;gap:12px;background:#fff;border:1px solid #e8f5ec;border-radius:12px;padding:16px 24px;box-shadow:0 2px 12px rgba(27,67,50,0.06);">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
-        <p class="text-[#4a7c63] text-[15px]">Keine passende Stelle dabei? Wir freuen uns auch über <strong class="text-[#1b4332]">Initiativbewerbungen</strong>.</p>
+        <p class="text-[#3b5748] text-[17px]">Keine passende Stelle dabei? Wir freuen uns auch über <strong class="text-[#1b4332]">Initiativbewerbungen</strong>.</p>
       </div>
     </div>
   </div>
@@ -415,7 +413,7 @@
     <div class="text-center mb-12">
       <span class="section-label">Bewerbung</span>
       <h2 class="section-headline mt-1">Jetzt bewerben</h2>
-      <p class="text-[#4a7c63] text-lg mt-4 leading-relaxed">
+      <p class="text-[#3b5748] text-[20px] mt-4 leading-relaxed">
         Füll das Formular aus und wir melden uns innerhalb von <strong class="text-[#1b4332]">2 Werktagen</strong> bei dir.
       </p>
     </div>
@@ -433,27 +431,27 @@
 
       <div class="grid sm:grid-cols-2 gap-4 mb-4">
         <div>
-          <label for="vorname" class="block text-[#2d6a4f] text-[13px] font-700 mb-1.5 uppercase tracking-widest">Vorname *</label>
+          <label for="vorname" class="block text-[#2d6a4f] text-[15px] font-bold mb-1.5">Vorname *</label>
           <input type="text" id="vorname" name="vorname" class="form-input" placeholder="Max" required autocomplete="given-name">
         </div>
         <div>
-          <label for="nachname" class="block text-[#2d6a4f] text-[13px] font-700 mb-1.5 uppercase tracking-widest">Nachname *</label>
+          <label for="nachname" class="block text-[#2d6a4f] text-[15px] font-bold mb-1.5">Nachname *</label>
           <input type="text" id="nachname" name="nachname" class="form-input" placeholder="Mustermann" required autocomplete="family-name">
         </div>
       </div>
 
       <div class="mb-4">
-        <label for="email" class="block text-[#2d6a4f] text-[13px] font-700 mb-1.5 uppercase tracking-widest">E-Mail *</label>
+        <label for="email" class="block text-[#2d6a4f] text-[15px] font-bold mb-1.5"><span class="ganz">E-Mail</span> *</label>
         <input type="email" id="email" name="email" class="form-input" placeholder="max@email.de" required autocomplete="email">
       </div>
 
       <div class="mb-4">
-        <label for="telefon" class="block text-[#2d6a4f] text-[13px] font-700 mb-1.5 uppercase tracking-widest">Telefon</label>
+        <label for="telefon" class="block text-[#2d6a4f] text-[15px] font-bold mb-1.5">Telefon</label>
         <input type="tel" id="telefon" name="telefon" class="form-input" placeholder="0511 000 000" autocomplete="tel">
       </div>
 
       <div class="mb-4">
-        <label for="stelle" class="block text-[#2d6a4f] text-[13px] font-700 mb-1.5 uppercase tracking-widest">Gewünschte Stelle *</label>
+        <label for="stelle" class="block text-[#2d6a4f] text-[15px] font-bold mb-1.5">Gewünschte Stelle *</label>
         <select id="stelle" name="stelle" class="form-input" style="appearance:none;-webkit-appearance:none;cursor:pointer;" required>
           <option value="">Bitte wählen...</option>
           <option>Minijob – Haushaltshilfe & Alltagshilfe</option>
@@ -464,15 +462,15 @@
       </div>
 
       <div class="mb-6">
-        <label for="nachricht" class="block text-[#2d6a4f] text-[13px] font-700 mb-1.5 uppercase tracking-widest">Kurze Vorstellung *</label>
+        <label for="nachricht" class="block text-[#2d6a4f] text-[15px] font-bold mb-1.5">Kurze Vorstellung *</label>
         <textarea id="nachricht" name="nachricht" class="form-input" placeholder="Erzähl uns kurz von dir – warum möchtest du bei Haushaltspartner arbeiten?" required></textarea>
       </div>
 
       <div class="mb-6">
         <div style="display:flex;align-items:flex-start;gap:12px;border:1px solid #b7e4c7;border-radius:8px;padding:16px 20px;background:#f7fdf9;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:1px;" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-          <p style="color:#4a7c63;font-size:15px;line-height:1.6;margin:0;">
-            <strong style="color:#1b4332;">Lebenslauf?</strong> Schick ihn uns gern per E-Mail an
+          <p style="color:#3b5748;font-size:17px;line-height:1.6;margin:0;">
+            <strong style="color:#1b4332;">Lebenslauf?</strong> Schick ihn uns gern per <span class="ganz">E-Mail</span> an
             <a href="mailto:info@haushaltspartner.de?subject=Bewerbung%20Lebenslauf" style="color:#2d6a4f;font-weight:700;text-decoration:underline;">info@haushaltspartner.de</a>.
             Das Formular kannst du ohne Anhang abschicken &ndash; wir melden uns auch so bei dir.
           </p>
@@ -482,14 +480,14 @@
       <div class="mb-5">
         <label for="datenschutz" class="privacy-check-wrap" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:border-color 0.2s,background-color 0.2s;">
           <input type="checkbox" id="datenschutz" name="datenschutz" required style="margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:#8739f4;cursor:pointer;">
-          <span class="text-[#4a7c63] text-[13px] leading-relaxed">
+          <span class="text-[#3b5748] text-[15px] leading-relaxed">
             Ich habe die <a href="datenschutz" class="text-[#2d6a4f] underline hover:text-[#1b4332]">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden. *
           </span>
         </label>
-        <p id="datenschutz-error" style="display:none;color:#e03131;font-size:12px;margin-top:5px;padding-left:12px;">Bitte stimme der Datenschutzerklärung zu, um fortzufahren.</p>
+        <p id="datenschutz-error" style="display:none;color:#e03131;font-size:15px;margin-top:5px;padding-left:12px;">Bitte stimme der Datenschutzerklärung zu, um fortzufahren.</p>
       </div>
 
-      <button type="submit" class="btn-gold w-full justify-center" style="font-size:16px;padding:16px;border:none;cursor:pointer;font-family:inherit;">
+      <button type="submit" class="btn-gold w-full justify-center" style="font-size:18px;padding:16px;border:none;cursor:pointer;font-family:inherit;">
         Bewerbung absenden
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
       </button>
@@ -503,12 +501,12 @@
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
       <div>
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
-        <p class="text-[14px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -518,15 +516,15 @@
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a></li>
           <li><a href="mailto:info@haushaltspartner.de" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@haushaltspartner.de</a></li>
-          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wilhelm-Busch-Straße 6, 30167 Hannover</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -539,7 +537,7 @@
 
 <script>
   const navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 20); });
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 60); });
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');
   const iconOpen = document.getElementById('menu-icon-open');

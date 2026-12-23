@@ -111,7 +111,7 @@
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
   <!-- Preload hero image -->
-  <link rel="preload" as="image" href="Fotos/Haushaltshilfe-Haushaltspartner-Alltagshilfe-Hannover-Mitarbeiter%20Kunde.webp">
+  <link rel="preload" as="image" imagesrcset="Fotos/web/haushaltshilfe-hannover-begleitung-480.webp 480w, Fotos/web/haushaltshilfe-hannover-begleitung-800.webp 800w, Fotos/web/haushaltshilfe-hannover-begleitung-1200.webp 1200w" imagesizes="(min-width:1024px) 907px, (min-width:640px) 1016px, 391px" type="image/webp" fetchpriority="high">
 
   <!-- Tailwind CSS (compiled) -->
   <link rel="stylesheet" href="tailwind.css">
@@ -120,6 +120,7 @@
     "@context": "https://schema.org",
     "@type": "FAQPage",
     "mainEntity": [
+      {"@type":"Question","name":"Kommt immer die gleiche Person?","acceptedAnswer":{"@type":"Answer","text":"Ja, wir sorgen dafür, dass hauptsächlich immer die gleiche Person zu Ihnen kommt. So entsteht Vertrauen, und Sie müssen nicht jedes Mal alles neu erklären. Nur im Krankheitsfall oder bei Urlaub lernen Sie eine Ersatzperson kennen."}},
       {"@type":"Question","name":"Was ist der Entlastungsbetrag nach §45b SGB XI?","acceptedAnswer":{"@type":"Answer","text":"Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu 393 Euro pro Quartal, umgerechnet 131 Euro im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen."}},
       {"@type":"Question","name":"Ab welchem Pflegegrad habe ich Anspruch auf den Entlastungsbetrag?","acceptedAnswer":{"@type":"Answer","text":"Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne."}},
       {"@type":"Question","name":"Rechnet Haushaltspartner direkt mit der Pflegekasse ab?","acceptedAnswer":{"@type":"Answer","text":"Ja. Haushaltspartner rechnet als anerkannter §45b-Anbieter direkt mit Ihrer Pflegekasse ab – ob AOK, TK, BARMER, Knappschaft oder eine andere Kasse. Sie müssen nichts vorstrecken und wir übernehmen die gesamte Abrechnung."}},
@@ -304,7 +305,7 @@
       padding: 12px 8px;
       text-align: center;
       font-weight: 700;
-      font-size: 14px;
+      font-size: 16px;
       transition: background 0.2s;
       display: flex;
       flex-direction: column;
@@ -441,7 +442,7 @@
       padding: 14px 16px;
       border: 2px solid #e8f5ec;
       border-radius: 8px;
-      font-size: 15px;
+      font-size: 17px;
       font-family: inherit;
       color: #1a2e23;
       background: #fff;
@@ -504,7 +505,7 @@
       align-items: center;
       gap: 6px;
       color: #95d5b2;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -521,7 +522,7 @@
     .form-progress.is-ready .form-progress-check { opacity: 1; transform: scale(1); }
     .form-progress-percent {
       color: #74c69d;
-      font-size: 12px;
+      font-size: 15px;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       transition: color 0.3s ease;
@@ -683,16 +684,18 @@
   }
   </style>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
@@ -701,7 +704,7 @@
 ═══════════════════════════════════════════════ -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
@@ -709,7 +712,7 @@
 
       <!-- Logo -->
       <a href="#" aria-label="Haushaltspartner – Startseite">
-        <img
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp"
           src="Brand_Assets/haushaltspartner-logo-hell.png"
           alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover"
           class="w-auto"
@@ -722,7 +725,7 @@
 
         <!-- Leistungen Dropdown -->
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
             Leistungen
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -734,7 +737,7 @@
 
         <!-- Pflegekasse Dropdown -->
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">
             Pflegekasse
             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg>
           </button>
@@ -748,15 +751,15 @@
           </div>
         </div>
 
-        <a href="#vorteile" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="#vorteile" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
 
       <!-- Desktop CTA -->
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors">
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
           </svg>
@@ -786,36 +789,36 @@
       <div class="flex flex-col gap-1">
 
         <!-- Leistungen Akkordeon -->
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
           Leistungen
           <svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
 
         <!-- Pflegekasse Akkordeon -->
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">
           Pflegekasse
           <svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
 
-        <a href="#vorteile" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="#vorteile" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
 
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm">
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             05109 2638603
           </a>
@@ -832,20 +835,15 @@
 ═══════════════════════════════════════════════ -->
 <section
   id="hero"
-  class="relative bg-white overflow-hidden pt-[70px]"
+  class="start-hero welle-unten relative overflow-hidden pt-[70px]"
   aria-label="Willkommen bei Haushaltspartner"
 >
-  <!-- Background subtle radial gradient -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <div style="position:absolute;top:-20%;left:-10%;width:700px;height:700px;background:radial-gradient(circle,rgba(64,145,108,0.07) 0%,transparent 70%);"></div>
-    <div style="position:absolute;bottom:-10%;right:-5%;width:500px;height:500px;background:radial-gradient(circle,rgba(82,183,136,0.05) 0%,transparent 70%);"></div>
-  </div>
 
-  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 py-20 lg:py-28" style="padding-bottom:40px;">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-14 lg:pt-20">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
       <!-- Left: Text -->
-      <div class="fade-up">
+      <div>
         <span class="section-label">Hannover &amp; Region Hannover</span>
 
         <h1 class="hero-headline mt-2 mb-6" style="color:#1b4332;">
@@ -854,7 +852,7 @@
           in Hannover
         </h1>
 
-        <p class="text-[#4a7c63] text-lg leading-relaxed mb-8 max-w-[520px]">
+        <p class="text-[#3b5748] text-[20px] leading-relaxed mb-8 max-w-[520px]">
           Professionelle <strong class="text-[#1b4332]">Haushaltshilfe</strong>,
           <strong class="text-[#1b4332]">Alltagshilfe</strong> und
           <strong class="text-[#1b4332]">Seniorenhilfe</strong> für Menschen mit
@@ -876,51 +874,36 @@
 
         <!-- Trust row -->
         <div class="flex flex-wrap gap-x-6 gap-y-3">
-          <div class="flex items-center gap-2 text-[#4a7c63] text-sm font-500">
+          <div class="flex items-center gap-2 text-[#3b5748] text-base font-medium">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             Abrechnung direkt mit der Pflegekasse
           </div>
-          <div class="flex items-center gap-2 text-[#4a7c63] text-sm font-500">
+          <div class="flex items-center gap-2 text-[#3b5748] text-base font-medium">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             Zertifiziert vom Land Niedersachsen
           </div>
-          <div class="flex items-center gap-2 text-[#4a7c63] text-sm font-500">
+          <div class="flex items-center gap-2 text-[#3b5748] text-base font-medium">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-            Immer die selbe Hilfsperson
+            Feste Bezugsperson
           </div>
         </div>
       </div>
 
       <!-- Right: Image -->
-      <div class="fade-up fade-up-delay-2 mt-8 lg:mt-0">
-        <div class="relative">
-          <div style="border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);aspect-ratio:4/3;transform:translateZ(0);">
-            <img
-              src="Fotos/Haushaltshilfe-Haushaltspartner-Alltagshilfe-Hannover-Mitarbeiter%20Kunde.webp"
-              alt="Professionelle Haushaltshilfe und Alltagshilfe in Hannover"
-              style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;border-radius:16px;"
-              loading="eager"
-              fetchpriority="high"
-            >
-            <!-- Overlay -->
-            <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(27,67,50,0.5) 0%,transparent 50%);pointer-events:none;border-radius:16px;"></div>
-
-            <!-- Schwebender Hinweis: Abrechnung über die Pflegekasse -->
-            <div class="hero-badge-kasse">
-              <span class="hbk-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <polyline points="9 12 11 14 15 10"/>
-                </svg>
-              </span>
-              <span class="hbk-text">Direkt über die<br>Pflegekasse</span>
-            </div>
+      <div class="mt-8 lg:mt-0">
+        <div class="bild bild-bogen start-bild">
+          <img
+            src="Fotos/Haushaltshilfe-Haushaltspartner-Alltagshilfe-Hannover-Mitarbeiter%20Kunde.webp"
+            alt="Professionelle Haushaltshilfe und Alltagshilfe in Hannover"
+            style="object-position:47% 40%;"
+            loading="eager" srcset="Fotos/web/haushaltshilfe-hannover-begleitung-480.webp 480w, Fotos/web/haushaltshilfe-hannover-begleitung-800.webp 800w, Fotos/web/haushaltshilfe-hannover-begleitung-1200.webp 1200w" sizes="(min-width:1024px) 907px, (min-width:640px) 1016px, 391px" width="1200" height="799" fetchpriority="high">
+          <div class="hero-badge-kasse">
+            <span class="hbk-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </span>
+            <span class="hbk-text">Direkt über die<br>Pflegekasse</span>
           </div>
-          <!-- Floating badge -->
-          <div style="position:absolute;bottom:-20px;left:-20px;background:#8739f4;color:#fff;padding:16px 22px;border-radius:12px;box-shadow:0 8px 28px rgba(135,57,244,0.4);">
-            <p style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;opacity:0.85;margin:0 0 2px;">Verfügbar in</p>
-            <p style="font-size:16px;font-weight:800;margin:0;white-space:nowrap;">Hannover &amp; Umgebung</p>
-          </div>
+          <p class="start-ort">Hannover &amp; Umgebung</p>
         </div>
       </div>
     </div>
@@ -930,9 +913,9 @@
 <!-- ═══════════════════════════════════════════════
      KRANKENKASSEN LEISTE
 ═══════════════════════════════════════════════ -->
-<section class="bg-white border-y border-[#e8f5ec] py-10">
+<section class="bg-white pt-4 pb-16">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
-    <h2 style="font-size:clamp(22px,3vw,32px);font-weight:800;color:#1b4332;text-align:center;margin-bottom:24px;letter-spacing:-0.02em;">Wir arbeiten mit allen Krankenkassen</h2>
+    <h2 class="section-headline text-center mb-8" style="font-size:clamp(25px,3.2vw,36px);">Wir arbeiten mit allen Krankenkassen</h2>
     <div style="overflow:hidden;position:relative;border-radius:4px;">
       <div class="kk-grad-l" style="position:absolute;left:0;top:0;bottom:0;width:80px;background:linear-gradient(to right,#fff,transparent);z-index:2;pointer-events:none;"></div>
       <div class="kk-grad-r" style="position:absolute;right:0;top:0;bottom:0;width:80px;background:linear-gradient(to left,#fff,transparent);z-index:2;pointer-events:none;"></div>
@@ -999,94 +982,47 @@
 <!-- ═══════════════════════════════════════════════
      IN 3 SCHRITTEN
 ═══════════════════════════════════════════════ -->
-<section id="drei-schritte" class="bg-[#f7fdf9] py-16 lg:py-20">
+<section id="drei-schritte" class="grund-mint bg-[#f0faf2] py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="schritte-raster">
 
-    <div class="text-center mb-12">
-      <span class="section-label">So einfach geht's</span>
-      <h2 class="section-headline mt-1">In 3 Schritten zur Haushaltshilfe</h2>
-    </div>
+      <div class="bild bild-blatt">
+        <img
+          src="Fotos/Haushaltshilfe%20Haushaltspartner%20Alltagshilfe%201.webp"
+          alt="Haushaltshilfe und Alltagshilfe – persönliche Betreuung in Hannover"
+          style="object-position:52% 30%;"
+          loading="lazy"
+          decoding="async" srcset="Fotos/web/alltagshilfe-hannover-umarmung-480.webp 480w, Fotos/web/alltagshilfe-hannover-umarmung-800.webp 800w, Fotos/web/alltagshilfe-hannover-umarmung-1200.webp 1200w" sizes="(min-width:1024px) 652px, (min-width:640px) 731px, 281px" width="1200" height="800">
+      </div>
 
-    <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-stretch">
-
-      <!-- Steps -->
       <div>
-        <!-- Step connectors visible only on md+ -->
-        <div class="hidden md:flex items-center mb-2 px-8">
-          <div class="w-12 h-12 rounded-full bg-[#1b4332] flex items-center justify-center flex-shrink-0">
-            <span class="text-white font-900 text-lg">1</span>
-          </div>
-          <div class="step-connector self-center"></div>
-          <div class="w-12 h-12 rounded-full bg-[#1b4332] flex items-center justify-center flex-shrink-0">
-            <span class="text-white font-900 text-lg">2</span>
-          </div>
-          <div class="step-connector self-center"></div>
-          <div class="w-12 h-12 rounded-full bg-[#8739f4] flex items-center justify-center flex-shrink-0">
-            <span class="text-white font-900 text-lg">3</span>
-          </div>
-        </div>
-
-        <div class="flex flex-col gap-6 mt-4">
-
-          <!-- Step 1 -->
-          <div class="flex gap-5 items-start bg-white rounded-xl p-5 border border-[#e8f5ec] shadow-sm">
-            <div class="w-11 h-11 rounded-full bg-[#1b4332] flex items-center justify-center flex-shrink-0 md:hidden">
-              <span class="text-white font-900">1</span>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-[#f0faf2] flex items-center justify-center flex-shrink-0 hidden md:flex">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-            </div>
+        <h2 class="section-headline">In 3 Schritten zu Ihrer Haushaltshilfe</h2>
+        <ol class="schritte">
+          <li>
+            <span class="schritt-zahl" aria-hidden="true">1</span>
             <div>
-              <h3 class="text-[#1b4332] font-800 text-[17px] mb-1" style="letter-spacing:-0.02em;">Kontaktaufnahme</h3>
-              <p class="text-[#4a7c63] text-[15px] leading-relaxed">Rufen Sie uns an oder schreiben Sie uns – wir prüfen kostenlos und unverbindlich Ihren Anspruch auf Haushaltshilfe & Alltagshilfe.</p>
+              <h3>Kontaktaufnahme</h3>
+              <p>Rufen Sie uns an oder schreiben Sie uns. Wir prüfen kostenlos und unverbindlich Ihren Anspruch auf Haushaltshilfe &amp; Alltagshilfe.</p>
             </div>
-          </div>
-
-          <!-- Step 2 -->
-          <div class="flex gap-5 items-start bg-white rounded-xl p-5 border border-[#e8f5ec] shadow-sm">
-            <div class="w-11 h-11 rounded-full bg-[#1b4332] flex items-center justify-center flex-shrink-0 md:hidden">
-              <span class="text-white font-900">2</span>
-            </div>
-            <div class="w-11 h-11 rounded-xl bg-[#f0faf2] flex items-center justify-center flex-shrink-0 hidden md:flex">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-            </div>
+          </li>
+          <li>
+            <span class="schritt-zahl" aria-hidden="true">2</span>
             <div>
-              <h3 class="text-[#1b4332] font-800 text-[17px] mb-1" style="letter-spacing:-0.02em;">Persönliches Beratungsgespräch</h3>
-              <p class="text-[#4a7c63] text-[15px] leading-relaxed">Wir beraten Sie zu Leistungen und Kosten und kümmern uns um die Abwicklung mit Ihrer Pflegekasse – ganz ohne Bürokratiestress.</p>
+              <h3>Persönliches Beratungsgespräch</h3>
+              <p>Wir beraten Sie zu Leistungen und Kosten und kümmern uns um die Abwicklung mit Ihrer Pflegekasse.</p>
             </div>
-          </div>
-
-          <!-- Step 3 -->
-          <div class="flex gap-5 items-start bg-white rounded-xl p-5 border border-[#8739f4]/30 shadow-sm" style="border-color:rgba(135,57,244,0.35);">
-            <div class="w-11 h-11 rounded-full bg-[#8739f4] flex items-center justify-center flex-shrink-0 md:hidden">
-              <span class="text-white font-900">3</span>
-            </div>
-            <div class="w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0 hidden md:flex" style="background:rgba(135,57,244,0.12);">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8739f4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-            </div>
+          </li>
+          <li>
+            <span class="schritt-zahl" aria-hidden="true">3</span>
             <div>
-              <h3 class="text-[#1b4332] font-800 text-[17px] mb-1" style="letter-spacing:-0.02em;">Haushaltshilfe &amp; Alltagshilfe vor Ort</h3>
-              <p class="text-[#4a7c63] text-[15px] leading-relaxed">Nach der Abwicklung aller Formalitäten beginnt Ihre persönliche Haushaltshilfe – verlässlich, herzlich und genau nach Ihren Wünschen.</p>
+              <h3>Haushaltshilfe &amp; Alltagshilfe vor Ort</h3>
+              <p>Ihre persönliche Haushaltshilfe kommt zu Ihnen nach Hause: verlässlich, herzlich und genau nach Ihren Wünschen.</p>
             </div>
-          </div>
-        </div>
-
-        <div class="mt-8">
-          <a href="#kontakt" class="btn-gold">Jetzt kostenlosen Erstkontakt anfragen</a>
-        </div>
+          </li>
+        </ol>
+        <a href="#kontakt" class="btn-gold">Kostenlosen Erstkontakt anfragen</a>
       </div>
 
-      <!-- Right: Lifestyle photo -->
-      <div class="hidden lg:block" style="min-height:320px;">
-        <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(27,67,50,0.15);height:100%;">
-          <img
-            src="Fotos/Haushaltshilfe%20Haushaltspartner%20Alltagshilfe%201.webp"
-            alt="Haushaltshilfe und Alltagshilfe – persönliche Betreuung in Hannover"
-            style="width:100%;height:100%;object-fit:cover;object-position:center 20%;display:block;"
-            loading="lazy"
-          >
-        </div>
-      </div>
     </div>
   </div>
 </section>
@@ -1099,92 +1035,71 @@
 <section id="leistungen" class="bg-white py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
-    <div class="text-center mb-14">
-      <span class="section-label">Unsere Leistungen</span>
-      <h2 class="section-headline mt-1">Was wir für Sie tun</h2>
-      <p class="text-[#4a7c63] text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+    <div class="text-center max-w-3xl mx-auto">
+      <h2 class="section-headline">Haushaltshilfe &amp; Alltagshilfe: Das übernehmen wir für Sie</h2>
+      <p class="vorspann mt-4">
         Wir bieten umfassende Unterstützung im Alltag – zuverlässig, individuell und mit echtem Engagement für Ihr Wohlbefinden.
       </p>
     </div>
 
-    <!-- Lifestyle photo banner -->
-    <div class="mt-4 rounded-2xl overflow-hidden" style="box-shadow:0 12px 40px rgba(27,67,50,0.1);height:clamp(180px,35vw,300px);">
-      <img
-        src="Fotos/Haushaltshilfe%20Haushaltspartner%20Alltagshilfe%20Hannover%20Mitarbeiter%20putzen.webp"
-        alt="Alltagshilfe und Haushaltshilfe – Unterstützung im Alltag in Hannover"
-        style="width:100%;height:100%;object-fit:cover;object-position:38% 35%;display:block;"
-        loading="lazy"
-      >
-    </div>
-
-    <!-- 6 specific services grid -->
-    <div class="mt-10">
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-6">
-
-        <div class="bg-[#f7fdf9] rounded-xl p-5 border border-[#e8f5ec] flex gap-4 items-start">
-          <div class="w-10 h-10 rounded-lg bg-[#f0faf2] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          </div>
-          <div>
-            <h4 class="text-[#1b4332] font-700 text-[15px] mb-1">Reinigung &amp; Hausarbeit</h4>
-            <p class="text-[#4a7c63] text-[13px] leading-relaxed">Sauberkeit innen und außen, Küche und Bad – während Sie entspannen.</p>
-          </div>
+    <ul class="leistungen-raster">
+      <li>
+        <div class="bild bild-bogen">
+          <img src="Fotos/web/haushaltshilfe-hannover-reinigung-480.webp" alt="Haushaltshilfe reinigt eine Kommode" style="object-position:42% 40%;" loading="lazy" decoding="async" srcset="Fotos/web/haushaltshilfe-hannover-reinigung-480.webp 480w, Fotos/web/haushaltshilfe-hannover-reinigung-800.webp 800w, Fotos/web/haushaltshilfe-hannover-reinigung-1200.webp 1200w" sizes="(min-width:640px) 345px, 156px" width="1200" height="800">
         </div>
-
-        <div class="bg-[#f7fdf9] rounded-xl p-5 border border-[#e8f5ec] flex gap-4 items-start">
-          <div class="w-10 h-10 rounded-lg bg-[#f0faf2] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </div>
-          <div>
-            <h4 class="text-[#1b4332] font-700 text-[15px] mb-1">Terminbegleitung</h4>
-            <p class="text-[#4a7c63] text-[13px] leading-relaxed">Begleitung zu Arzt, Behörde und Terminen – schnell und reibungslos.</p>
-          </div>
+        <div>
+          <h3>Reinigung &amp; Hausarbeit</h3>
+          <p>Sauberkeit innen und außen, Küche und Bad – während Sie entspannen.</p>
         </div>
-
-        <div class="bg-[#f7fdf9] rounded-xl p-5 border border-[#e8f5ec] flex gap-4 items-start">
-          <div class="w-10 h-10 rounded-lg bg-[#f0faf2] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-          </div>
-          <div>
-            <h4 class="text-[#1b4332] font-700 text-[15px] mb-1">Kochen &amp; Mahlzeiten</h4>
-            <p class="text-[#4a7c63] text-[13px] leading-relaxed">Gesunde Mahlzeiten planen und kochen – nach Ihren Wünschen.</p>
-          </div>
+      </li>
+      <li>
+        <div class="bild bild-tropfen">
+          <img src="Fotos/web/alltagshilfe-hannover-terminbegleitung-480.webp" alt="Alltagshelferin begleitet eine Seniorin im Rollstuhl" style="object-position:78% 40%;" loading="lazy" decoding="async" srcset="Fotos/web/alltagshilfe-hannover-terminbegleitung-480.webp 480w, Fotos/web/alltagshilfe-hannover-terminbegleitung-800.webp 800w, Fotos/web/alltagshilfe-hannover-terminbegleitung-1200.webp 1200w" sizes="(min-width:640px) 346px, 156px" width="1200" height="798">
         </div>
-
-        <div class="bg-[#f7fdf9] rounded-xl p-5 border border-[#e8f5ec] flex gap-4 items-start">
-          <div class="w-10 h-10 rounded-lg bg-[#f0faf2] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          </div>
-          <div>
-            <h4 class="text-[#1b4332] font-700 text-[15px] mb-1">Einkaufen &amp; Besorgungen</h4>
-            <p class="text-[#4a7c63] text-[13px] leading-relaxed">Wir unterstützen bei Einkäufen und alltäglichen Besorgungen.</p>
-          </div>
+        <div>
+          <h3>Terminbegleitung</h3>
+          <p>Begleitung zu Arzt, Behörde und Terminen – schnell und reibungslos.</p>
         </div>
-
-        <div class="bg-[#f7fdf9] rounded-xl p-5 border border-[#e8f5ec] flex gap-4 items-start">
-          <div class="w-10 h-10 rounded-lg bg-[#f0faf2] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div>
-            <h4 class="text-[#1b4332] font-700 text-[15px] mb-1">Gesellschaft &amp; Gespräche</h4>
-            <p class="text-[#4a7c63] text-[13px] leading-relaxed">Wir nehmen uns Zeit für gemeinsame Momente und echte Gespräche.</p>
-          </div>
+      </li>
+      <li>
+        <div class="bild bild-kreis">
+          <img src="Fotos/web/haushaltshilfe-hannover-kochen-480.webp" alt="Gemeinsam Mahlzeiten zubereiten" style="object-position:40% 50%;" loading="lazy" decoding="async" srcset="Fotos/web/haushaltshilfe-hannover-kochen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-kochen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-kochen-1200.webp 1200w" sizes="(min-width:640px) 346px, 156px" width="1200" height="798">
         </div>
-
-        <div class="bg-[#f7fdf9] rounded-xl p-5 border border-[#e8f5ec] flex gap-4 items-start">
-          <div class="w-10 h-10 rounded-lg bg-[#f0faf2] flex items-center justify-center flex-shrink-0">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-          </div>
-          <div>
-            <h4 class="text-[#1b4332] font-700 text-[15px] mb-1">Spaziergänge &amp; Aktivitäten</h4>
-            <p class="text-[#4a7c63] text-[13px] leading-relaxed">Bleiben Sie aktiv – wir begleiten Sie bei Spaziergängen in der Region Hannover.</p>
-          </div>
+        <div>
+          <h3>Kochen &amp; Mahlzeiten</h3>
+          <p>Gesunde Mahlzeiten planen und kochen – nach Ihren Wünschen.</p>
         </div>
+      </li>
+      <li>
+        <div class="bild bild-tropfen">
+          <img src="Fotos/web/haushaltshilfe-hannover-einkaufen-480.webp" alt="Einkauf im Supermarkt" style="object-position:75% 50%;" loading="lazy" decoding="async" srcset="Fotos/web/haushaltshilfe-hannover-einkaufen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-einkaufen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-einkaufen-1200.webp 1200w" sizes="(min-width:640px) 346px, 156px" width="1200" height="798">
+        </div>
+        <div>
+          <h3>Einkaufen &amp; Besorgungen</h3>
+          <p>Wir unterstützen bei Einkäufen und alltäglichen Besorgungen.</p>
+        </div>
+      </li>
+      <li>
+        <div class="bild bild-kreis">
+          <img src="Fotos/web/haushaltshilfe-hannover-gesellschaft-480.webp" alt="Gespräch zwischen Seniorin und Alltagshelferin" style="object-position:62% 40%;" loading="lazy" decoding="async" srcset="Fotos/web/haushaltshilfe-hannover-gesellschaft-480.webp 480w, Fotos/web/haushaltshilfe-hannover-gesellschaft-800.webp 800w, Fotos/web/haushaltshilfe-hannover-gesellschaft-1200.webp 1200w" sizes="(min-width:640px) 345px, 156px" width="1200" height="800">
+        </div>
+        <div>
+          <h3>Gesellschaft &amp; Gespräche</h3>
+          <p>Wir nehmen uns Zeit für gemeinsame Momente und echte Gespräche.</p>
+        </div>
+      </li>
+      <li>
+        <div class="bild bild-bogen">
+          <img src="Fotos/web/alltagshilfe-hannover-spaziergang-480.webp" alt="Spaziergang mit dem Rollator" style="object-position:60% 50%;" loading="lazy" decoding="async" srcset="Fotos/web/alltagshilfe-hannover-spaziergang-480.webp 480w, Fotos/web/alltagshilfe-hannover-spaziergang-800.webp 800w, Fotos/web/alltagshilfe-hannover-spaziergang-1200.webp 1200w" sizes="(min-width:640px) 346px, 156px" width="1200" height="798">
+        </div>
+        <div>
+          <h3>Spaziergänge &amp; Aktivitäten</h3>
+          <p>Bleiben Sie aktiv – wir begleiten Sie bei Spaziergängen in der Region Hannover.</p>
+        </div>
+      </li>
+    </ul>
 
-      </div>
-    </div>
-
-    <div class="text-center mt-12 flex flex-col sm:flex-row gap-3 justify-center">
+    <div class="text-center mt-14 flex flex-col sm:flex-row gap-3 justify-center">
       <a href="#kontakt" class="btn-gold justify-center">Jetzt kostenlos anfragen</a>
       <a href="leistungen" class="btn-outline-green justify-center">Alle Leistungen entdecken</a>
     </div>
@@ -1196,7 +1111,7 @@
 <!-- ═══════════════════════════════════════════════
      PFLEGEGRAD 1–5
 ═══════════════════════════════════════════════ -->
-<section id="pflegegrad" class="bg-[#f0faf2] py-20 lg:py-28">
+<section id="pflegegrad" class="grund-mint bg-[#f0faf2] py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
@@ -1206,7 +1121,7 @@
         <h2 class="section-headline mt-1 mb-6">
           Pflegegrad?<br>Wir rechnen direkt<br>mit der Pflegekasse ab.
         </h2>
-        <p class="text-[#4a7c63] leading-relaxed mb-8 text-[16px]">
+        <p class="text-[#3b5748] leading-relaxed mb-8 text-[18px]">
           Menschen mit Pflegegrad können unsere Leistungen über Pflegekassenleistungen finanzieren – darunter der <a href="entlastungsbetrag" class="nav-link-green">Entlastungsbetrag (393&nbsp;€/Quartal)</a>, Pflegegeld und <a href="verhinderungspflege" class="nav-link-green">Verhinderungspflege</a>. Der Entlastungsbetrag gilt je Quartal, Restbeträge verfallen danach. Wir übernehmen die komplette Abwicklung für Sie.
         </p>
         <a href="#kontakt" class="btn-gold">Jetzt beraten lassen</a>
@@ -1214,33 +1129,33 @@
 
       <!-- Right: Interactive Pflegegrad badges -->
       <div>
-        <p class="text-[#2d6a4f] font-700 text-sm mb-5 tracking-widest uppercase">Wählen Sie Ihren Pflegegrad:</p>
+        <p class="text-[#2d6a4f] font-bold text-base mb-5">Wählen Sie Ihren Pflegegrad:</p>
 
         <div class="grid grid-cols-5 gap-2 mb-6">
           <button class="pg-badge pg-active" data-grade="1" aria-pressed="true">
-            <span style="font-size:clamp(8px,1.8vw,11px);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.75;">Pflege-<br>grad</span>
-            <span style="font-size:clamp(20px,5vw,30px);font-weight:900;line-height:1.1;color:#74c69d;">1</span>
+            <span style="font-size:clamp(11px,2.8vw,15px);font-weight:700;line-height:1.15;opacity:0.85;">Pflege-<br>grad</span>
+            <span style="font-size:clamp(26px,6vw,38px);font-weight:850;line-height:1.1;color:#74c69d;">1</span>
           </button>
           <button class="pg-badge" data-grade="2" aria-pressed="false">
-            <span style="font-size:clamp(8px,1.8vw,11px);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.75;">Pflege-<br>grad</span>
-            <span style="font-size:clamp(20px,5vw,30px);font-weight:900;line-height:1.1;color:#74c69d;">2</span>
+            <span style="font-size:clamp(11px,2.8vw,15px);font-weight:700;line-height:1.15;opacity:0.85;">Pflege-<br>grad</span>
+            <span style="font-size:clamp(26px,6vw,38px);font-weight:850;line-height:1.1;color:#74c69d;">2</span>
           </button>
           <button class="pg-badge" data-grade="3" aria-pressed="false">
-            <span style="font-size:clamp(8px,1.8vw,11px);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.75;">Pflege-<br>grad</span>
-            <span style="font-size:clamp(20px,5vw,30px);font-weight:900;line-height:1.1;color:#74c69d;">3</span>
+            <span style="font-size:clamp(11px,2.8vw,15px);font-weight:700;line-height:1.15;opacity:0.85;">Pflege-<br>grad</span>
+            <span style="font-size:clamp(26px,6vw,38px);font-weight:850;line-height:1.1;color:#74c69d;">3</span>
           </button>
           <button class="pg-badge" data-grade="4" aria-pressed="false">
-            <span style="font-size:clamp(8px,1.8vw,11px);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.75;">Pflege-<br>grad</span>
-            <span style="font-size:clamp(20px,5vw,30px);font-weight:900;line-height:1.1;color:#74c69d;">4</span>
+            <span style="font-size:clamp(11px,2.8vw,15px);font-weight:700;line-height:1.15;opacity:0.85;">Pflege-<br>grad</span>
+            <span style="font-size:clamp(26px,6vw,38px);font-weight:850;line-height:1.1;color:#74c69d;">4</span>
           </button>
           <button class="pg-badge" data-grade="5" aria-pressed="false">
-            <span style="font-size:clamp(8px,1.8vw,11px);font-weight:700;letter-spacing:0.05em;text-transform:uppercase;opacity:0.75;">Pflege-<br>grad</span>
-            <span style="font-size:clamp(20px,5vw,30px);font-weight:900;line-height:1.1;color:#74c69d;">5</span>
+            <span style="font-size:clamp(11px,2.8vw,15px);font-weight:700;line-height:1.15;opacity:0.85;">Pflege-<br>grad</span>
+            <span style="font-size:clamp(26px,6vw,38px);font-weight:850;line-height:1.1;color:#74c69d;">5</span>
           </button>
         </div>
 
         <!-- Dynamic content box -->
-        <div id="pg-content" style="background:#fff;border-radius:12px;padding:24px 28px;border:1px solid #d8f3dc;box-shadow:0 2px 12px rgba(27,67,50,0.06);">
+        <div id="pg-content" style="background:#fff;border-radius:30px 30px 30px 6px;padding:clamp(22px,3vw,34px);border:0;box-shadow:0 2px 12px rgba(27,67,50,0.06);">
           <!-- filled by JS on load -->
         </div>
 
@@ -1249,9 +1164,9 @@
 
     <!-- Leistungsübersicht Tabelle -->
     <div style="margin-top:48px;">
-      <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#40916c;margin-bottom:16px;text-align:center;">Pflegekassenleistungen im Überblick · gültig ab 1. Januar 2027</p>
+      <p style="font-size:15px;font-weight:700;color:#40916c;margin-bottom:16px;text-align:center;">Pflegekassenleistungen im Überblick · gültig ab 1. Januar 2027</p>
       <div style="overflow-x:auto;-webkit-overflow-scrolling:touch;">
-        <table style="width:100%;border-collapse:collapse;font-size:14px;min-width:520px;">
+        <table style="width:100%;border-collapse:collapse;font-size:16px;min-width:520px;">
           <thead>
             <tr style="background:#1b4332;color:#fff;">
               <th style="padding:13px 16px;text-align:left;font-weight:700;border-radius:8px 0 0 0;white-space:nowrap;">Leistung</th>
@@ -1265,61 +1180,61 @@
           <tbody>
             <tr style="background:#fff;">
               <td style="padding:12px 16px;font-weight:600;color:#1b4332;border-bottom:1px solid #e8f5ec;">
-                <a href="entlastungsbetrag" class="nav-link-green">Entlastungsbetrag</a><br><span style="font-size:11px;color:#40916c;font-weight:500;">§ 45b SGB XI</span>
+                <a href="entlastungsbetrag" class="nav-link-green">Entlastungsbetrag</a><br><span style="font-size:14px;color:#2d6a4f;font-weight:500;">§ 45b SGB XI</span>
               </td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Quartal, nur Bestand bis 06/2028</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Quartal</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Quartal</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Quartal</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Quartal</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Quartal, nur Bestand bis 06/2028</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Quartal</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Quartal</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Quartal</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">393 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Quartal</span></td>
             </tr>
             <tr style="background:#f7fdf9;">
               <td style="padding:12px 16px;font-weight:600;color:#1b4332;border-bottom:1px solid #e8f5ec;">
-                Pflegegeld<br><span style="font-size:11px;color:#40916c;font-weight:500;">§ 37 SGB XI</span>
+                Pflegegeld<br><span style="font-size:14px;color:#2d6a4f;font-weight:500;">§ 37 SGB XI</span>
               </td>
-              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:18px;">–</td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">347 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Monat</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">599 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Monat</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">800 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Monat</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">990 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">/Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:20px;">–</td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">347 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">599 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">800 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">990 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">/Monat</span></td>
             </tr>
             <tr style="background:#fff;">
               <td style="padding:12px 16px;font-weight:600;color:#1b4332;border-bottom:1px solid #e8f5ec;">
-                <a href="umwandlungsrechner" class="nav-link-green">Umwandlung für Alltagshilfe</a><br><span style="font-size:11px;color:#40916c;font-weight:500;">§ 45a SGB XI · kürzt das Pflegegeld</span>
+                <a href="umwandlungsrechner" class="nav-link-green">Umwandlung für Alltagshilfe</a><br><span style="font-size:14px;color:#2d6a4f;font-weight:500;">§ 45a SGB XI · kürzt das Pflegegeld</span>
               </td>
-              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:18px;">–</td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">318,40 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Monat</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">598,80 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Monat</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">743,60 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Monat</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">919,60 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:20px;">–</td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">318,40 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">598,80 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">743,60 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Monat</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">919,60 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Monat</span></td>
             </tr>
             <tr style="background:#f7fdf9;">
               <td style="padding:12px 16px;font-weight:600;color:#1b4332;border-bottom:1px solid #e8f5ec;">
-                <a href="verhinderungspflege" class="nav-link-green">Verhinderungspflege</a><br><span style="font-size:11px;color:#40916c;font-weight:500;">§ 39b SGB XI</span>
+                <a href="verhinderungspflege" class="nav-link-green">Verhinderungspflege</a><br><span style="font-size:14px;color:#2d6a4f;font-weight:500;">§ 39b SGB XI</span>
               </td>
-              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:18px;">–</td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">1.100 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Jahr</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">1.650 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Jahr</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">2.375 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Jahr</span></td>
-              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">3.000 €<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">max./Jahr</span></td>
+              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:20px;">–</td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">1.100 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Jahr</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">1.650 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Jahr</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">2.375 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Jahr</span></td>
+              <td style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;white-space:nowrap;">3.000 €<br><span style="font-size:14px;font-weight:400;color:#3b5748;">max./Jahr</span></td>
             </tr>
             <tr style="background:#fff;">
               <td style="padding:12px 16px;font-weight:600;color:#1b4332;border-bottom:1px solid #e8f5ec;">
-                Kurzzeitpflege<br><span style="font-size:11px;color:#40916c;font-weight:500;">§§ 39, 42 SGB XI</span>
+                Kurzzeitpflege<br><span style="font-size:14px;color:#2d6a4f;font-weight:500;">§§ 39, 42 SGB XI</span>
               </td>
-              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:18px;">–</td>
-              <td colspan="4" style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">3.539 €/Jahr<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">Verhinderungspflege wird darauf angerechnet</span></td>
+              <td style="padding:12px 10px;text-align:center;color:#b0c9bb;border-bottom:1px solid #e8f5ec;font-size:20px;">–</td>
+              <td colspan="4" style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-bottom:1px solid #e8f5ec;">3.539 €/Jahr<br><span style="font-size:14px;font-weight:400;color:#3b5748;">Verhinderungspflege wird darauf angerechnet</span></td>
             </tr>
             <tr style="background:#f7fdf9;">
               <td style="padding:12px 16px;font-weight:600;color:#1b4332;border-radius:0 0 0 8px;">
-                Pflegehilfsmittel<br><span style="font-size:11px;color:#40916c;font-weight:500;">§ 40 Abs. 2 SGB XI</span>
+                Pflegehilfsmittel<br><span style="font-size:14px;color:#2d6a4f;font-weight:500;">§ 40 Abs. 2 SGB XI</span>
               </td>
-              <td colspan="5" style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-radius:0 0 8px 0;">42 €/Monat<br><span style="font-size:11px;font-weight:400;color:#4a7c63;">nur bis zum 25. Geburtstag · PG 1–5</span></td>
+              <td colspan="5" style="padding:12px 10px;text-align:center;font-weight:700;color:#1b4332;border-radius:0 0 8px 0;">42 €/Monat<br><span style="font-size:14px;font-weight:400;color:#3b5748;">nur bis zum 25. Geburtstag · PG <span class="ganz">1–5</span></span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:12px;color:#4a7c63;margin-top:12px;text-align:center;line-height:1.6;">Alle Beträge gemäß SGB XI, gültig ab 1. Januar 2027. Pflegegeld (§ 37) kann frei eingesetzt werden – auch für unsere Leistungen.<br>Wir helfen Ihnen kostenlos bei der Beantragung und Abwicklung aller Pflegekassenleistungen.</p>
+      <p style="font-size:15px;color:#3b5748;margin-top:12px;text-align:center;line-height:1.6;">Alle Beträge gemäß SGB XI, gültig ab 1. Januar 2027. Pflegegeld (§ 37) kann frei eingesetzt werden – auch für unsere Leistungen.<br>Wir helfen Ihnen kostenlos bei der Beantragung und Abwicklung aller Pflegekassenleistungen.</p>
     </div>
 
   </div>
@@ -1329,20 +1244,20 @@
 <!-- ═══════════════════════════════════════════════
      ZAHLEN / STATS
 ═══════════════════════════════════════════════ -->
-<section class="bg-[#2d6a4f] py-16 lg:py-20" aria-label="Unsere Kennzahlen">
+<section class="grund-mittel bg-[#2d6a4f] py-16 lg:py-20" aria-label="Unsere Kennzahlen">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:48px 80px;">
       <div class="text-center">
         <div class="stat-number">300<span style="color:#74c69d;">+</span></div>
-        <p class="text-[#95d5b2] text-sm font-600 mt-2 uppercase tracking-widest">Zufriedene Kunden</p>
+        <p class="text-[#95d5b2] text-base font-semibold mt-2">Zufriedene Kunden</p>
       </div>
       <div class="text-center">
         <div class="stat-number">5<span style="color:#74c69d;">★</span></div>
-        <p class="text-[#95d5b2] text-sm font-600 mt-2 uppercase tracking-widest">Kundenbewertung</p>
+        <p class="text-[#95d5b2] text-base font-semibold mt-2">Kundenbewertung</p>
       </div>
       <div class="text-center">
         <div class="stat-number">3<span style="color:#74c69d;">+</span></div>
-        <p class="text-[#95d5b2] text-sm font-600 mt-2 uppercase tracking-widest">Jahre Erfahrung</p>
+        <p class="text-[#95d5b2] text-base font-semibold mt-2">Jahre Erfahrung</p>
       </div>
     </div>
   </div>
@@ -1354,15 +1269,18 @@
 ═══════════════════════════════════════════════ -->
 <section id="vorteile" class="bg-white py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="vorteile-raster">
 
-    <div class="text-center mb-14">
-      <span class="section-label">Warum Haushaltspartner?</span>
-      <h2 class="section-headline mt-1">Was uns auszeichnet</h2>
-    </div>
+      <div>
+        <span class="section-label">Warum Haushaltspartner?</span>
+        <h2 class="section-headline mb-10">Was uns auszeichnet</h2>
+        <div class="bild bild-kiesel">
+          <img src="Fotos/web/alltagshilfe-hannover-haende-1200.webp" alt="Vertrauen und Fürsorge – Haushaltshilfe für Menschen mit Pflegegrad" style="object-position:52% 45%;" loading="lazy" decoding="async" srcset="Fotos/web/alltagshilfe-hannover-haende-480.webp 480w, Fotos/web/alltagshilfe-hannover-haende-800.webp 800w, Fotos/web/alltagshilfe-hannover-haende-1200.webp 1200w" sizes="(min-width:1024px) 792px, (min-width:640px) 888px, 342px" width="1200" height="784">
+        </div>
+      </div>
 
-    <!-- Benefits grid – full width -->
-    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
-
+      <div>
+        <div class="vorteile-liste">
       <div class="benefit-card">
         <div class="icon-circle">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1370,8 +1288,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Verlässlich &amp; pünktlich</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Verlässlich &amp; pünktlich</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Sie können sich auf uns verlassen. Wir kommen wie vereinbart – pünktlich und zuverlässig, damit Ihr Alltag planbar bleibt.
           </p>
         </div>
@@ -1384,8 +1302,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Persönliche Betreuung</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Persönliche Betreuung</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Kein ständiger Wechsel der Bezugsperson. Sie erhalten eine feste Ansprechpartnerin, die Ihre Bedürfnisse kennt und versteht.
           </p>
         </div>
@@ -1398,8 +1316,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Transparente Abrechnung</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Transparente Abrechnung</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Klare Preise, keine versteckten Kosten. Wir helfen bei der Abrechnung über die Pflegekasse und erklären Ihnen alle Möglichkeiten.
           </p>
         </div>
@@ -1412,8 +1330,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Lokal verwurzelt</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Lokal verwurzelt</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Wir sind aus der Region – für die Region. Als lokaler Anbieter in Hannover kennen wir die Gegend und sind schnell bei Ihnen.
           </p>
         </div>
@@ -1426,8 +1344,8 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Mit Herz dabei</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Mit Herz dabei</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Für uns ist es kein Job, sondern Berufung. Wir behandeln jeden Kunden mit Würde, Respekt und echtem Mitgefühl.
           </p>
         </div>
@@ -1440,29 +1358,20 @@
           </svg>
         </div>
         <div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Qualifiziert &amp; erfahren</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Qualifiziert &amp; erfahren</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Unser Team ist ausgebildet und erfahren im Umgang mit pflegebedürftigen Menschen. Qualität und Sorgfalt stehen für uns an erster Stelle.
           </p>
         </div>
       </div>
 
-    </div><!-- /benefits grid -->
+        </div>
+        <div class="mt-12">
+          <a href="ueber-uns" class="btn-outline-green justify-center">Mehr über uns erfahren</a>
+        </div>
+      </div>
 
-    <div class="text-center mt-12">
-      <a href="ueber-uns" class="btn-outline-green justify-center">Mehr über uns erfahren</a>
     </div>
-
-    <!-- Image below – full-width landscape -->
-    <div class="mt-14" style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(27,67,50,0.12);aspect-ratio:21/8;">
-      <img
-        src="Fotos/Haushaltshilfe%20Haushaltspartner%20H%C3%A4nde.webp"
-        alt="Vertrauen und Fürsorge – Haushaltshilfe für Menschen mit Pflegegrad"
-        style="width:100%;height:100%;object-fit:cover;object-position:center 40%;display:block;"
-        loading="lazy"
-      >
-    </div>
-
   </div>
 </section>
 
@@ -1470,12 +1379,7 @@
 <!-- ═══════════════════════════════════════════════
      SERVICEGEBIET (Region)
 ═══════════════════════════════════════════════ -->
-<section id="region" class="relative bg-[#f0faf2] pt-10 pb-28 lg:pt-12 lg:pb-36 overflow-hidden">
-  <!-- BG decor -->
-  <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
-    <div style="position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at 80% 50%, rgba(64,145,108,0.08) 0%,transparent 70%);"></div>
-  </div>
-
+<section id="region" class="grund-mint relative bg-[#f0faf2] pt-10 pb-28 lg:pt-12 lg:pb-36 overflow-hidden">
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
 
@@ -1485,17 +1389,17 @@
         <h2 class="section-headline mt-1 mb-6">
           Ihr Partner in<br>Hannover &amp; der Region
         </h2>
-        <p class="text-[#2d4a3e] leading-relaxed mb-8 text-[16px]">
+        <p class="text-[#2d4a3e] leading-relaxed mb-8 text-[18px]">
           Wir bieten <strong class="text-[#1b4332]">Haushaltshilfe und Alltagshilfe</strong> in Hannover und der gesamten Region Hannover – in allen Stadtteilen und Gemeinden. Schnelle Erreichbarkeit und kurze Wege garantieren zuverlässigen Service direkt bei Ihnen zu Hause.
         </p>
 
         <!-- Region list – klickbare Links zu Stadtteil-Seiten -->
         <div class="flex flex-wrap gap-2 mb-8">
           <a href="haushaltshilfe-hannover" class="region-chip" style="text-decoration:none;cursor:pointer;">Hannover (Stadt)</a>
-          <a href="haushaltshilfe-linden" class="region-chip" style="text-decoration:none;cursor:pointer;">Hannover-Linden</a>
-          <a href="haushaltshilfe-suedstadt" class="region-chip" style="text-decoration:none;cursor:pointer;">Hannover-Südstadt</a>
-          <a href="haushaltshilfe-bothfeld" class="region-chip" style="text-decoration:none;cursor:pointer;">Hannover-Bothfeld</a>
-          <a href="haushaltshilfe-kirchrode" class="region-chip" style="text-decoration:none;cursor:pointer;">Hannover-Kirchrode</a>
+          <a href="haushaltshilfe-linden" class="region-chip" style="text-decoration:none;cursor:pointer;"><span class="ganz">Hannover-Linden</span></a>
+          <a href="haushaltshilfe-suedstadt" class="region-chip" style="text-decoration:none;cursor:pointer;"><span class="ganz">Hannover-Südstadt</span></a>
+          <a href="haushaltshilfe-bothfeld" class="region-chip" style="text-decoration:none;cursor:pointer;"><span class="ganz">Hannover-Bothfeld</span></a>
+          <a href="haushaltshilfe-kirchrode" class="region-chip" style="text-decoration:none;cursor:pointer;"><span class="ganz">Hannover-Kirchrode</span></a>
           <a href="haushaltshilfe-garbsen" class="region-chip" style="text-decoration:none;cursor:pointer;">Garbsen</a>
           <a href="haushaltshilfe-langenhagen" class="region-chip" style="text-decoration:none;cursor:pointer;">Langenhagen</a>
           <a href="haushaltshilfe-ronnenberg" class="region-chip" style="text-decoration:none;cursor:pointer;">Ronnenberg</a>
@@ -1515,19 +1419,18 @@
 
         <div class="flex flex-wrap gap-3 mt-2">
           <a href="#kontakt" class="btn-gold">Verfügbarkeit anfragen</a>
-          <a href="einsatzgebiet" style="display:inline-flex;align-items:center;gap:8px;background:#fff;color:#1b4332;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid #b7e4c7;transition:background 0.2s,border-color 0.2s;letter-spacing:-0.01em;">Alle Orte ansehen</a>
+          <a href="einsatzgebiet" class="btn-outline-green">Alle Orte ansehen</a>
         </div>
       </div>
 
       <!-- Right: Map -->
       <div>
-        <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(27,67,50,0.15);border:2px solid #b7e4c7;aspect-ratio:4/3;background:#d1fae5;">
+        <div class="bild bild-tropfen">
           <img
             src="Fotos/Haushaltshilfe%20Hannover%20Alltagshilfe%20Maschpark%20Haushaltspartner.webp"
             alt="Haushaltshilfe und Alltagshilfe in Hannover – Maschpark"
-            style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;"
-            loading="lazy"
-          >
+            style="object-position:56% center;"
+            loading="lazy" srcset="Fotos/web/haushaltshilfe-hannover-maschpark-480.webp 480w, Fotos/web/haushaltshilfe-hannover-maschpark-800.webp 800w, Fotos/web/haushaltshilfe-hannover-maschpark-1200.webp 1200w" sizes="(min-width:1024px) 915px, (min-width:640px) 1025px, 394px" width="1200" height="761">
         </div>
       </div>
     </div>
@@ -1538,23 +1441,22 @@
 <!-- ═══════════════════════════════════════════════
      CEO QUOTE
 ═══════════════════════════════════════════════ -->
-<section id="geschaeftsfuehrer" class="bg-[#1b4332] py-20 lg:py-24 overflow-hidden" style="border-top:1px solid rgba(255,255,255,0.08);">
+<section id="geschaeftsfuehrer" class="grund-dunkel welle-oben bg-[#1b4332] py-20 lg:py-24 overflow-hidden" style="--davor:#f0faf2;">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-6 lg:gap-8 items-center">
 
       <!-- Left: Photo -->
       <div class="flex justify-center lg:justify-end">
-        <div style="position:relative;max-width:300px;width:100%;">
+        <div style="position:relative;max-width:360px;width:100%;">
           <div style="width:100%;aspect-ratio:1/1;border-radius:50%;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.4);border:4px solid rgba(255,255,255,0.15);">
             <img
               src="Fotos/Haushaltshilfe-Alltagshilfe-Hannover-Haushaltspartner-Gesch%C3%A4ftsf%C3%BChrer-Songvi-Ngo%20(1).webp"
               alt="Songvi Ngo – Kundenberater bei Haushaltspartner"
               style="width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block;"
-              loading="lazy"
-            >
+              loading="lazy" srcset="Fotos/web/haushaltspartner-songvi-ngo-480.webp 480w, Fotos/web/haushaltspartner-songvi-ngo-800.webp 800w, Fotos/web/haushaltspartner-songvi-ngo-1200.webp 1200w" sizes="(min-width:640px) 352px, 250px" width="1200" height="1500">
           </div>
           <div style="position:absolute;bottom:-10px;right:10px;background:#8739f4;color:#fff;padding:8px 14px;border-radius:10px;box-shadow:0 8px 24px rgba(135,57,244,0.4);">
-            <p style="font-size:14px;font-weight:800;margin:0;">Kundenberater</p>
+            <p style="font-size:16px;font-weight:800;margin:0;">Kundenberater</p>
           </div>
         </div>
       </div>
@@ -1563,10 +1465,7 @@
       <div>
         <span class="section-label section-label-light">Unser Antrieb</span>
         <div style="position:relative;margin-top:12px;margin-bottom:28px;">
-          <svg width="48" height="36" viewBox="0 0 48 36" fill="none" aria-hidden="true" style="position:absolute;top:-8px;left:-4px;opacity:0.2;">
-            <path d="M0 36V22.5C0 10.5 7.5 3 22.5 0L24 3.75C16.5 5.25 12.75 9.75 12 16.5H22.5V36H0ZM25.5 36V22.5C25.5 10.5 33 3 48 0L49.5 3.75C42 5.25 38.25 9.75 37.5 16.5H48V36H25.5Z" fill="#fff"/>
-          </svg>
-          <blockquote class="text-[#d8f3dc] text-[15px] lg:text-[18px] leading-relaxed" style="letter-spacing:-0.01em;padding-left:8px;">
+          <blockquote class="zitat">
             „Jeder Mensch verdient würdevolle Unterstützung in den eigenen vier Wänden – unabhängig von Alter oder Pflegegrad. Mit Haushaltspartner möchte ich Familien und pflegenden Angehörigen echte Entlastung bieten. Als junger Mensch sehe ich es als meine Aufgabe, mit gutem Beispiel voranzugehen: für eine Haushaltshilfe und Alltagshilfe, die wirklich von Herz kommt."
           </blockquote>
         </div>
@@ -1574,8 +1473,8 @@
         <div class="flex items-center gap-4">
           <div style="width:48px;height:2px;background:#8739f4;border-radius:2px;"></div>
           <div>
-            <p class="text-white font-800 text-[16px]" style="letter-spacing:-0.02em;">Songvi Ngo</p>
-            <p class="text-[#74c69d] text-[13px]">Kundenberater · Haushaltspartner</p>
+            <p class="text-white font-extrabold text-[18px]" style="letter-spacing:-0.02em;">Songvi Ngo</p>
+            <p class="text-[#74c69d] text-[15px]">Kundenberater · Haushaltspartner</p>
           </div>
         </div>
       </div>
@@ -1587,13 +1486,13 @@
 <!-- ═══════════════════════════════════════════════
      TESTIMONIALS (Carousel)
 ═══════════════════════════════════════════════ -->
-<section id="bewertungen" class="bg-[#f7fdf9] py-20 lg:py-28">
+<section id="bewertungen" class="grund-mint bg-[#f7fdf9] py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
     <div class="text-center mb-14">
       <span class="section-label">Kundenstimmen</span>
       <h2 class="section-headline mt-1">Das sagen unsere Kunden</h2>
-      <p class="text-[#4a7c63] mt-4 text-lg">Echte Erfahrungen von echten Menschen aus der Region</p>
+      <p class="text-[#3b5748] mt-4 text-[20px]">Echte Erfahrungen von echten Menschen aus der Region</p>
     </div>
 
     <!-- Carousel wrapper -->
@@ -1603,55 +1502,55 @@
 
           <article class="testimonial-card" aria-label="Bewertung von Helga M.">
             <div class="stars mb-3" aria-label="5 von 5 Sternen">★★★★★</div>
-            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[15px]">"Endlich habe ich jemanden, dem ich wirklich vertrauen kann. Meine Mutter (82) ist begeistert – die Haushaltspartnerin kommt immer pünktlich und macht ihre Arbeit mit so viel Herzlichkeit."</p></blockquote>
+            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[17px]">"Endlich habe ich jemanden, dem ich wirklich vertrauen kann. Meine Mutter (82) ist begeistert – die Haushaltspartnerin kommt immer pünktlich und macht ihre Arbeit mit so viel Herzlichkeit."</p></blockquote>
             <footer class="flex items-center gap-3">
-              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">H</div>
-              <div><p class="text-[#1b4332] font-700 text-[14px]">Helga M.</p><p class="text-[#4a7c63] text-[13px]">Hannover-Südstadt</p></div>
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">H</div>
+              <div><p class="text-[#1b4332] font-bold text-[16px]">Helga M.</p><p class="text-[#3b5748] text-[15px]"><span class="ganz">Hannover-Südstadt</span></p></div>
             </footer>
           </article>
 
           <article class="testimonial-card" style="border-top:3px solid #40916c;" aria-label="Bewertung von Klaus B.">
             <div class="stars mb-3" aria-label="5 von 5 Sternen">★★★★★</div>
-            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[15px]">"Mit Pflegegrad 2 hatte ich keine Ahnung, dass ich Anspruch auf Unterstützung habe. Haushaltspartner hat mir alles erklärt und die Abrechnung mit der Pflegekasse komplett übernommen."</p></blockquote>
+            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[17px]">"Mit Pflegegrad 2 hatte ich keine Ahnung, dass ich Anspruch auf Unterstützung habe. Haushaltspartner hat mir alles erklärt und die Abrechnung mit der Pflegekasse komplett übernommen."</p></blockquote>
             <footer class="flex items-center gap-3">
-              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">K</div>
-              <div><p class="text-[#1b4332] font-700 text-[14px]">Klaus B.</p><p class="text-[#4a7c63] text-[13px]">Ronnenberg</p></div>
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">K</div>
+              <div><p class="text-[#1b4332] font-bold text-[16px]">Klaus B.</p><p class="text-[#3b5748] text-[15px]">Ronnenberg</p></div>
             </footer>
           </article>
 
           <article class="testimonial-card" aria-label="Bewertung von Renate K.">
             <div class="stars mb-3" aria-label="5 von 5 Sternen">★★★★★</div>
-            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[15px]">"Ich lebe allein und bin auf Hilfe angewiesen. Haushaltspartner ist wie ein Familienersatz für mich geworden. Ehrlich, zuverlässig und immer da, wenn ich sie brauche."</p></blockquote>
+            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[17px]">"Ich lebe allein und bin auf Hilfe angewiesen. Haushaltspartner ist wie ein Familienersatz für mich geworden. Ehrlich, zuverlässig und immer da, wenn ich sie brauche."</p></blockquote>
             <footer class="flex items-center gap-3">
-              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">R</div>
-              <div><p class="text-[#1b4332] font-700 text-[14px]">Renate K.</p><p class="text-[#4a7c63] text-[13px]">Hannover-Linden</p></div>
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">R</div>
+              <div><p class="text-[#1b4332] font-bold text-[16px]">Renate K.</p><p class="text-[#3b5748] text-[15px]"><span class="ganz">Hannover-Linden</span></p></div>
             </footer>
           </article>
 
           <article class="testimonial-card" aria-label="Bewertung von Manfred S.">
             <div class="stars mb-3" aria-label="5 von 5 Sternen">★★★★★</div>
-            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[15px]">"Als mein Vater mit Pflegegrad 3 nach Hause kam, wussten wir nicht wohin. Haushaltspartner hat sofort geholfen und die komplette Haushaltshilfe organisiert. Sehr professionell und menschlich."</p></blockquote>
+            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[17px]">"Als mein Vater mit Pflegegrad 3 nach Hause kam, wussten wir nicht wohin. Haushaltspartner hat sofort geholfen und die komplette Haushaltshilfe organisiert. Sehr professionell und menschlich."</p></blockquote>
             <footer class="flex items-center gap-3">
-              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">M</div>
-              <div><p class="text-[#1b4332] font-700 text-[14px]">Manfred S.</p><p class="text-[#4a7c63] text-[13px]">Empelde</p></div>
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">M</div>
+              <div><p class="text-[#1b4332] font-bold text-[16px]">Manfred S.</p><p class="text-[#3b5748] text-[15px]">Empelde</p></div>
             </footer>
           </article>
 
           <article class="testimonial-card" style="border-top:3px solid #40916c;" aria-label="Bewertung von Petra L.">
             <div class="stars mb-3" aria-label="5 von 5 Sternen">★★★★★</div>
-            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[15px]">"Die Alltagshilfe von Haushaltspartner ist ein Segen. Jede Woche Begleitung zum Arzt, Einkaufen und ein offenes Ohr. Ich fühle mich nicht mehr allein – das ist unbezahlbar."</p></blockquote>
+            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[17px]">"Die Alltagshilfe von Haushaltspartner ist ein Segen. Jede Woche Begleitung zum Arzt, Einkaufen und ein offenes Ohr. Ich fühle mich nicht mehr allein – das ist unbezahlbar."</p></blockquote>
             <footer class="flex items-center gap-3">
-              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">P</div>
-              <div><p class="text-[#1b4332] font-700 text-[14px]">Petra L.</p><p class="text-[#4a7c63] text-[13px]">Hannover-Ricklingen</p></div>
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">P</div>
+              <div><p class="text-[#1b4332] font-bold text-[16px]">Petra L.</p><p class="text-[#3b5748] text-[15px]"><span class="ganz">Hannover-Ricklingen</span></p></div>
             </footer>
           </article>
 
           <article class="testimonial-card" aria-label="Bewertung von Gisela W.">
             <div class="stars mb-3" aria-label="5 von 5 Sternen">★★★★★</div>
-            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[15px]">"Nach meinem Sturz war ich auf Unterstützung angewiesen. Die Haushaltshilfe kam sofort, hat alles übernommen und die Abrechnung mit der Pflegekasse war kein Problem. Sehr empfehlenswert!"</p></blockquote>
+            <blockquote><p class="text-[#2a5c3f] leading-relaxed mb-5 text-[17px]">"Nach meinem Sturz war ich auf Unterstützung angewiesen. Die Haushaltshilfe kam sofort, hat alles übernommen und die Abrechnung mit der Pflegekasse war kein Problem. Sehr empfehlenswert!"</p></blockquote>
             <footer class="flex items-center gap-3">
-              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:16px;">G</div>
-              <div><p class="text-[#1b4332] font-700 text-[14px]">Gisela W.</p><p class="text-[#4a7c63] text-[13px]">Wennigsen</p></div>
+              <div style="width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#2d6a4f,#52b788);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:18px;">G</div>
+              <div><p class="text-[#1b4332] font-bold text-[16px]">Gisela W.</p><p class="text-[#3b5748] text-[15px]">Wennigsen</p></div>
             </footer>
           </article>
 
@@ -1681,81 +1580,56 @@
      FAQ
 ═══════════════════════════════════════════════ -->
 <section id="faq" class="bg-white py-20 lg:py-28">
-  <div class="max-w-3xl mx-auto px-5 lg:px-8">
-    <div class="text-center mb-12">
-      <span class="section-label">Häufige Fragen</span>
-      <h2 class="section-headline mt-1">Das fragen unsere Kunden</h2>
-    </div>
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="faq-raster">
 
-    <div id="faq-list" style="border-top:1px solid #d1fae5;">
-
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was ist der Entlastungsbetrag nach §45b SGB XI?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu <strong class="text-[#1b4332]">393&nbsp;€ pro Quartal</strong>, umgerechnet 131&nbsp;€ im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen.</p>
+      <div class="faq-seite">
+        <h2 class="section-headline">Häufige Fragen zur Haushaltshilfe</h2>
+        <p class="vorspann mt-4 mb-8">Ihre Frage ist nicht dabei? Rufen Sie uns an, wir nehmen uns Zeit für Sie.</p>
+        <div class="faq-knoepfe">
+          <a href="tel:+4951092638603" class="btn-gold justify-center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg> 05109 2638603</a>
+          <a href="faq" class="btn-outline-green justify-center">Alle Fragen ansehen</a>
         </div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Ab welchem Pflegegrad habe ich Anspruch auf den Entlastungsbetrag?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei Ihrer Pflegekasse genügt – wir unterstützen Sie dabei gerne.</p>
-        </div>
+      <div id="faq-list" class="faq-liste">
+      <div class="faq-item active">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="true">Kommt immer die gleiche Person?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer open"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja, wir sorgen dafür, dass hauptsächlich immer die gleiche Person zu Ihnen kommt. So entsteht Vertrauen, und Sie müssen nicht jedes Mal alles neu erklären. Nur im Krankheitsfall oder bei Urlaub lernen Sie eine Ersatzperson kennen.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Rechnen Sie direkt mit der Pflegekasse ab?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Ja. Haushaltspartner rechnet als anerkannter §45b-Anbieter <strong class="text-[#1b4332]">direkt mit Ihrer Pflegekasse</strong> ab – ob AOK, TK, BARMER, Knappschaft oder eine andere Kasse. Sie müssen nichts vorstrecken. Wir übernehmen die gesamte Abrechnung.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was ist der Entlastungsbetrag nach §45b SGB XI?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu <strong class="text-[#1b4332]">393&nbsp;€ pro Quartal</strong>, umgerechnet 131&nbsp;€ im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Was passiert, wenn ich den Entlastungsbetrag in einem Monat nicht aufbrauche?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag gilt ab 2027 jeweils für ein Quartal. Innerhalb des Quartals können Sie ihn frei einteilen, danach verfällt der Rest. Guthaben aus 2026 ist noch bis zum 30. Juni 2027 nutzbar.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Ab welchem Pflegegrad habe ich Anspruch auf den Entlastungsbetrag?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei Ihrer Pflegekasse genügt – wir unterstützen Sie dabei gerne.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Ich habe noch keinen Pflegegrad – kann ich trotzdem Ihre Hilfe in Anspruch nehmen?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Ja, unsere Leistungen können auch <strong class="text-[#1b4332]">ohne Pflegegrad</strong> gebucht werden. Wenn Sie möglicherweise Anspruch auf einen Pflegegrad haben, beraten wir Sie gern und unterstützen beim Antragsprozess.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Rechnen Sie direkt mit der Pflegekasse ab?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja. Haushaltspartner rechnet als anerkannter <span class="ganz">§45b-Anbieter</span> <strong class="text-[#1b4332]">direkt mit Ihrer Pflegekasse</strong> ab – ob AOK, TK, BARMER, Knappschaft oder eine andere Kasse. Sie müssen nichts vorstrecken. Wir übernehmen die gesamte Abrechnung.</p></div></div>
       </div>
 
-      <div class="faq-item" style="border-bottom:1px solid #d1fae5;">
-        <button class="faq-question" aria-expanded="false">
-          Wie schnell kann der erste Einsatz stattfinden?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Nach einem ersten Telefonat und der Klärung Ihrer Situation können wir in der Regel <strong class="text-[#1b4332]">sehr kurzfristig starten</strong>. Rufen Sie uns an unter <a href="tel:+4951092638603" class="text-[#40916c] font-700 underline">05109 2638603</a> – wir melden uns schnell zurück.</p>
-        </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was passiert, wenn ich den Entlastungsbetrag in einem Monat nicht aufbrauche?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Der Entlastungsbetrag gilt ab 2027 jeweils für ein Quartal. Innerhalb des Quartals können Sie ihn frei einteilen, danach verfällt der Rest. Guthaben aus 2026 ist noch bis zum 30. Juni 2027 nutzbar.</p></div></div>
       </div>
 
-    </div>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Ich habe noch keinen Pflegegrad – kann ich trotzdem Ihre Hilfe in Anspruch nehmen?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Ja, unsere Leistungen können auch <strong class="text-[#1b4332]">ohne Pflegegrad</strong> gebucht werden. Wenn Sie möglicherweise Anspruch auf einen Pflegegrad haben, beraten wir Sie gern und unterstützen beim Antragsprozess.</p></div></div>
+      </div>
 
-    <div class="text-center mt-10">
-      <a href="faq" class="btn-gold">
-        Alle Fragen ansehen
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-      </a>
+      <div class="faq-item">
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Wie schnell kann der erste Einsatz stattfinden?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[18px] leading-relaxed">Nach einem ersten Telefonat und der Klärung Ihrer Situation können wir in der Regel <strong class="text-[#1b4332]">sehr kurzfristig starten</strong>. Rufen Sie uns an unter <a href="tel:+4951092638603" class="text-[#40916c] font-bold underline">05109 2638603</a> – wir melden uns schnell zurück.</p></div></div>
+      </div>
+
+      </div>
+
     </div>
   </div>
 </section>
@@ -1766,12 +1640,7 @@
 ═══════════════════════════════════════════════ -->
 <!-- overflow-hidden sitzt bewusst am Deko-Container statt an der Section,
      damit die Fortschrittsleiste im Formular position:sticky nutzen kann -->
-<section id="kontakt" class="relative bg-[#1b4332] py-20 lg:py-28">
-  <!-- BG decor -->
-  <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
-    <div style="position:absolute;bottom:-20%;left:-5%;width:600px;height:600px;background:radial-gradient(circle,rgba(64,145,108,0.15) 0%,transparent 70%);"></div>
-    <div style="position:absolute;top:-10%;right:-10%;width:400px;height:400px;background:radial-gradient(circle,rgba(135,57,244,0.06) 0%,transparent 70%);"></div>
-  </div>
+<section id="kontakt" class="grund-dunkel welle-oben relative bg-[#1b4332] py-20 lg:py-28" style="--davor:#fff;">
 
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-start">
@@ -1782,12 +1651,12 @@
         <h2 class="section-headline section-headline-light mt-1 mb-5">
           Jetzt kostenlos &amp;<br>unverbindlich anfragen
         </h2>
-        <p class="text-[#b7e4c7] leading-relaxed mb-8 text-[16px]">
+        <p class="text-[#b7e4c7] leading-relaxed mb-8 text-[18px]">
           Lassen Sie sich persönlich beraten. Wir melden uns innerhalb von <strong class="text-white">24 Stunden</strong> bei Ihnen und besprechen gemeinsam, wie wir Ihnen helfen können.
         </p>
 
         <!-- Phone CTA -->
-        <a href="tel:+4951092638603" class="btn-gold text-lg px-8 py-4 mb-8 w-full lg:w-auto justify-center lg:justify-start">
+        <a href="tel:+4951092638603" class="btn-gold text-[20px] px-8 py-4 mb-8 w-full lg:w-auto justify-center lg:justify-start">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
           </svg>
@@ -1797,21 +1666,21 @@
         <!-- Oder -->
         <div class="flex items-center gap-4 my-6">
           <div class="flex-1 h-px bg-white/20"></div>
-          <span class="text-[#95d5b2] text-sm font-600">oder schreiben Sie uns</span>
+          <span class="text-[#95d5b2] text-base font-semibold">oder schreiben Sie uns</span>
           <div class="flex-1 h-px bg-white/20"></div>
         </div>
 
         <!-- Trust items -->
         <ul class="space-y-3 mt-6">
-          <li class="flex items-center gap-3 text-[#b7e4c7] text-[15px]">
+          <li class="flex items-center gap-3 text-[#b7e4c7] text-[17px]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             100% kostenlos &amp; unverbindlich
           </li>
-          <li class="flex items-center gap-3 text-[#b7e4c7] text-[15px]">
+          <li class="flex items-center gap-3 text-[#b7e4c7] text-[17px]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             Antwort innerhalb von 24 Stunden
           </li>
-          <li class="flex items-center gap-3 text-[#b7e4c7] text-[15px]">
+          <li class="flex items-center gap-3 text-[#b7e4c7] text-[17px]">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#52b788" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
             Persönliche Beratung zu Pflegegrad &amp; Kosten
           </li>
@@ -1824,7 +1693,7 @@
           method="POST"
           action="https://api.web3forms.com/submit"
           novalidate
-          style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:clamp(20px,4vw,36px) clamp(16px,4vw,32px);"
+          style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:30px;padding:clamp(20px,4vw,36px) clamp(16px,4vw,32px);"
           aria-label="Kontaktformular"
         >
           <input type="hidden" name="access_key" value="772dbae4-50a9-4d2f-9bd0-a1497bd5879a">
@@ -1834,7 +1703,7 @@
 
           <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off">
 
-          <h3 class="text-white font-800 text-xl mb-4" style="letter-spacing:-0.02em;">Ihre Anfrage</h3>
+          <h3 class="text-white font-extrabold text-2xl mb-4" style="letter-spacing:-0.02em;">Ihre Anfrage</h3>
 
           <!-- Fortschrittsleiste -->
           <div id="form-progress" class="form-progress">
@@ -1852,36 +1721,35 @@
 
           <div class="grid sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label for="vorname" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">Vorname</label>
+              <label for="vorname" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5">Vorname</label>
               <input type="text" id="vorname" name="vorname" class="form-input" placeholder="Maria" required autocomplete="given-name">
             </div>
             <div>
-              <label for="nachname" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">Nachname</label>
+              <label for="nachname" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5">Nachname</label>
               <input type="text" id="nachname" name="nachname" class="form-input" placeholder="Müller" required autocomplete="family-name">
             </div>
           </div>
 
           <div class="grid sm:grid-cols-2 gap-4 mb-4">
             <div>
-              <label for="telefon" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">Telefon</label>
+              <label for="telefon" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5">Telefon</label>
               <input type="tel" id="telefon" name="telefon" class="form-input" placeholder="0511 000 000" autocomplete="tel">
             </div>
             <div>
-              <label for="email" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">E-Mail</label>
+              <label for="email" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5"><span class="ganz">E-Mail</span></label>
               <input type="email" id="email" name="email" class="form-input" placeholder="maria@email.de" required autocomplete="email">
             </div>
           </div>
 
           <!-- align-items:end hält Ort und Pflegegrad auf einer Linie, auch wenn das
-               Pflegegrad-Label auf zwei Zeilen umbricht (Inline-Style, weil die
-               Tailwind-Klasse items-end nicht im kompilierten CSS enthalten ist) -->
+               Pflegegrad-Label auf zwei Zeilen umbricht -->
           <div class="grid sm:grid-cols-2 gap-4 mb-4" style="align-items:end;">
             <div>
-              <label for="ort" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">Ort</label>
+              <label for="ort" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5">Ort</label>
               <input type="text" id="ort" name="ort" class="form-input" placeholder="z.B. Hannover, Ronnenberg..." autocomplete="address-level2">
             </div>
             <div>
-              <label for="pflegegrad-auswahl" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">Pflegegrad (falls vorhanden)</label>
+              <label for="pflegegrad-auswahl" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5">Pflegegrad (falls vorhanden)</label>
               <select id="pflegegrad-auswahl" name="pflegegrad" class="form-input" style="appearance:none;-webkit-appearance:none;cursor:pointer;">
                 <option value="">Bitte wählen...</option>
                 <option>Pflegegrad 1</option>
@@ -1895,7 +1763,7 @@
           </div>
 
           <div class="mb-6">
-            <label for="nachricht" class="block text-[#95d5b2] text-[13px] font-600 mb-1.5 uppercase tracking-widest">Wie können wir helfen?</label>
+            <label for="nachricht" class="block text-[#95d5b2] text-[15px] font-semibold mb-1.5">Wie können wir helfen?</label>
             <textarea id="nachricht" name="nachricht" class="form-input" style="min-height:170px;" placeholder="Beschreiben Sie kurz, wobei Sie Unterstützung benötigen..."></textarea>
           </div>
 
@@ -1903,16 +1771,16 @@
           <div class="mb-5">
             <label for="datenschutz" class="privacy-check-wrap" style="display:flex;align-items:flex-start;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid transparent;cursor:pointer;transition:border-color 0.2s,background-color 0.2s;">
               <input type="checkbox" id="datenschutz" name="datenschutz" required style="margin-top:3px;width:16px;height:16px;flex-shrink:0;accent-color:#8739f4;cursor:pointer;">
-              <span class="text-[#74c69d] text-[13px] leading-relaxed">
+              <span class="text-[#74c69d] text-[15px] leading-relaxed">
                 Ich habe die <a href="datenschutz" class="underline hover:text-white transition-colors">Datenschutzerklärung</a> gelesen und bin mit der Verarbeitung meiner Daten einverstanden. *
               </span>
             </label>
-            <p id="datenschutz-error" style="display:none;color:#ff8787;font-size:12px;margin-top:5px;padding-left:12px;">Bitte stimmen Sie der Datenschutzerklärung zu, um fortzufahren.</p>
+            <p id="datenschutz-error" style="display:none;color:#ff8787;font-size:15px;margin-top:5px;padding-left:12px;">Bitte stimmen Sie der Datenschutzerklärung zu, um fortzufahren.</p>
           </div>
 
           <button
             type="submit"
-            class="w-full btn-gold text-[16px] py-4 justify-center"
+            class="w-full btn-gold text-[18px] py-4 justify-center"
             style="border:none;cursor:pointer;font-family:inherit;"
           >
             Jetzt kostenlos anfragen
@@ -1934,14 +1802,14 @@
 
       <!-- Logo + tagline -->
       <div>
-        <img
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp"
           src="Brand_Assets/haushaltspartner-logo-hell.png"
           alt="Haushaltspartner Logo"
           class="w-auto mb-4"
           style="height:44px;"
           loading="lazy"
         >
-        <p class="text-[14px] leading-relaxed text-[#52b788]">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">
           Professionelle Haushaltshilfe &amp; Alltagshilfe<br>
           in Hannover &amp; Region Hannover.
         </p>
@@ -1949,8 +1817,8 @@
 
       <!-- Links -->
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -1962,8 +1830,8 @@
 
       <!-- Contact -->
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li>
             <a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
@@ -1977,15 +1845,13 @@
             </a>
           </li>
           <li class="flex items-center gap-2">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Wilhelm-Busch-Straße 6, 30167 Hannover
-          </li>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
 
     <!-- Bottom bar -->
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -2055,24 +1921,16 @@
     btn.addEventListener('click', function() {
       const item = this.closest('.faq-item');
       const answer = item.querySelector('.faq-answer');
-      const isOpen = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(i => {
-        i.classList.remove('active');
-        i.querySelector('.faq-answer').classList.remove('open');
-        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-      });
-      if (!isOpen) {
-        item.classList.add('active');
-        answer.classList.add('open');
-        this.setAttribute('aria-expanded', 'true');
-      }
+      const offen = item.classList.toggle('active');
+      answer.classList.toggle('open', offen);
+      this.setAttribute('aria-expanded', String(offen));
     });
   });
 
   // Navbar scroll effect
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    if (window.scrollY > 10) {
+    if (window.scrollY > 60) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
@@ -2162,16 +2020,16 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
         <div>
-          <p style="color:#1b4332;font-weight:800;font-size:16px;letter-spacing:-0.02em;margin:0 0 6px;">${d.label}</p>
-          <p style="color:#4a7c63;font-size:14px;line-height:1.65;margin:0 0 12px;">${d.text}</p>
+          <p style="color:#1b4332;font-weight:800;font-size:18px;letter-spacing:-0.02em;margin:0 0 6px;">${d.label}</p>
+          <p style="color:#3b5748;font-size:16px;line-height:1.65;margin:0 0 12px;">${d.text}</p>
           <ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;">
-            ${d.services.map(s => `<li style="display:flex;align-items:center;gap:8px;font-size:13px;color:#4a7c63;font-weight:500;">
+            ${d.services.map(s => `<li style="display:flex;align-items:center;gap:8px;font-size:15px;color:#3b5748;font-weight:500;">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>${s}</li>`).join('')}
           </ul>
         </div>
       </div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid #e8f5ec;">
-        <p style="font-size:13px;color:#4a7c63;margin:0;">
+        <p style="font-size:15px;color:#3b5748;margin:0;">
           <strong style="color:#1b4332;">393&nbsp;€/Quartal</strong> Entlastungsbetrag (§&nbsp;45b SGB&nbsp;XI) ab Pflegegrad&nbsp;2, bei Pflegegrad&nbsp;1 nur mit Übergangsregel. Restbeträge verfallen am Quartalsende.
         </p>
       </div>`;
@@ -2345,8 +2203,8 @@
   aria-label="Cookie-Hinweis"
 >
   <p style="color:#b7e4c7;font-size:14px;line-height:1.5;margin:0;flex:1;min-width:200px;">
-    Diese Website verwendet <strong style="color:#fff;">keine Tracking-Cookies</strong>.
-    Technisch notwendige Daten (z.&nbsp;B. Server-Logs) werden zur Bereitstellung des Dienstes verarbeitet.
+    Diese Website verwendet <strong style="color:#fff;">keine <span class="ganz">Tracking-Cookies</span></strong>.
+    Technisch notwendige Daten (z.&nbsp;B. <span class="ganz">Server-Logs</span>) werden zur Bereitstellung des Dienstes verarbeitet.
     <a href="datenschutz" style="color:#74c69d;text-decoration:underline;margin-left:4px;">Datenschutzerklärung</a>
   </p>
   <div style="display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap;">

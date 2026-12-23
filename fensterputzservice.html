@@ -89,40 +89,42 @@
     .nav-dropdown-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
   </style>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
       </a>
       <div class="hidden lg:flex items-center gap-8">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="leistungen" class="nav-dropdown-item">Alle Leistungen</a>
             <a href="fensterputzservice" class="nav-dropdown-item">Fensterputzservice</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
@@ -132,13 +134,13 @@
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
           </div>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
         <a href="/#kontakt" class="btn-gold text-sm py-2.5 px-5">Kostenlos anfragen</a>
       </div>
       <button id="menu-toggle" class="lg:hidden text-white p-2 -mr-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menü öffnen" aria-expanded="false">
@@ -148,26 +150,26 @@
     </div>
     <div id="mobile-menu" class="lg:hidden border-t border-white/10 py-4">
       <div class="flex flex-col gap-1">
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
           <a href="/#kontakt" class="btn-gold text-sm py-3 text-center">Kostenlos anfragen</a>
         </div>
       </div>
@@ -176,29 +178,34 @@
 </nav>
 
 <!-- PAGE HERO -->
-<section class="bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="position:relative;">
+<section class="grund-dunkel seitenkopf welle-unten bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="--danach:#fff;position:relative;">
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <div style="position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(64,145,108,0.15) 0%,transparent 70%);"></div>
   </div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-sm font-600 transition-colors mb-8">
+    <a href="/" class="zurueck items-center gap-2 text-[#95d5b2] hover:text-white text-base font-semibold transition-colors mb-8">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
-    <div class="max-w-3xl">
+    <div class="hero-raster">
+      <div>
       <span class="section-label" style="color:#95d5b2;">Haushaltshilfe Hannover</span>
-      <h1 style="font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.08;letter-spacing:-0.04em;color:#fff;" class="mt-2 mb-5">
+      <h1 class="seiten-titel mt-2 mb-5">
         Fensterputzservice Hannover –<br><span style="color:#74c69d;">blitzsauber &amp; zuverlässig</span>
       </h1>
-      <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8 max-w-2xl">
+      <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-8 max-w-2xl">
         Saubere Fenster für mehr Licht und ein besseres Wohnklima – unsere <strong class="text-white">professionellen Fensterputzer in Hannover</strong> arbeiten gründlich, pünktlich und streifenfrei. Innen und außen, inklusive Rahmen und Fensterbänke.
       </p>
       <div class="flex flex-col sm:flex-row gap-3">
         <a href="/#kontakt" class="btn-gold justify-center sm:justify-start">Jetzt anfragen</a>
-        <a href="tel:+4951092638603" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);transition:background 0.2s;" class="justify-center sm:justify-start">
+        <a href="tel:+4951092638603" class="btn-hell justify-center sm:justify-start">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
           05109 2638603
         </a>
+      </div>
+    </div>
+      <div class="bild bild-tropfen">
+        <img src="Fotos/web/haushaltshilfe-hannover-oberflaechen-1200.webp" alt="Reinigung im Haushalt durch Haushaltspartner in Hannover" style="object-position:45% 60%;" srcset="Fotos/web/haushaltshilfe-hannover-oberflaechen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-oberflaechen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-oberflaechen-1200.webp 1200w" sizes="(min-width:1024px) 653px, 379px" width="1200" height="791" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -213,34 +220,34 @@
       <div>
         <span class="section-label">Unser Leistungsumfang</span>
         <h2 class="section-headline mt-1 mb-6">Was unser Fensterputzservice beinhaltet</h2>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-4">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-4">
           Unser <strong class="text-[#1b4332]">Fensterputzservice in Hannover</strong> kümmert sich um alles, was mit Ihren Fenstern zu tun hat. Wir reinigen Innen- und Außenseiten professionell und gründlich – für klare Scheiben ohne Schlieren und Streifen.
         </p>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-6">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-6">
           Egal ob kleine Wohnung oder große Immobilie – wir arbeiten zuverlässig, pünktlich und nach Ihren Wünschen. Regelmäßige Termine oder einmalige Reinigung – beides ist möglich.
         </p>
         <ul class="space-y-3 mb-6">
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Innen- und Außenseiten aller Fenster
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Alle Fenstergrößen – von kleinen Kippfenstern bis zu großen Panoramafronten
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Reinigung der Rahmen und Dichtungen
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Fensterbänke innen und außen abwischen
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Streifenfreies Ergebnis – professionelle Reinigungsmittel und Technik
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Regelmäßige oder einmalige Reinigung möglich
           </li>
@@ -252,15 +259,15 @@
           <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center mb-4 border border-[#d8f3dc]">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           </div>
-          <h3 style="font-size:17px;font-weight:700;color:#1b4332;margin-bottom:8px;">Innen &amp; Außen</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Wir reinigen beide Seiten Ihrer Fenster – von innen bequem erreichbar und von außen mit professionellen Hilfsmitteln auch bei schwer zugänglichen Stellen.</p>
+          <h3 style="font-size:18px;font-weight:700;color:#1b4332;margin-bottom:8px;">Innen &amp; Außen</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Wir reinigen beide Seiten Ihrer Fenster – von innen bequem erreichbar und von außen mit professionellen Hilfsmitteln auch bei schwer zugänglichen Stellen.</p>
         </div>
         <div style="background:#f0faf2;border-radius:16px;padding:32px;border:1px solid #d8f3dc;">
           <div class="w-12 h-12 rounded-xl bg-white flex items-center justify-center mb-4 border border-[#d8f3dc]">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <h3 style="font-size:17px;font-weight:700;color:#1b4332;margin-bottom:8px;">Flexible Terminplanung</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Ob einmalig vor dem Frühling, regelmäßig alle 4 Wochen oder nach Ihrem individuellen Wunsch – wir richten uns nach Ihrem Zeitplan.</p>
+          <h3 style="font-size:18px;font-weight:700;color:#1b4332;margin-bottom:8px;">Flexible Terminplanung</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">Ob einmalig vor dem Frühling, regelmäßig alle 4 Wochen oder nach Ihrem individuellen Wunsch – wir richten uns nach Ihrem Zeitplan.</p>
         </div>
       </div>
     </div>
@@ -270,33 +277,33 @@
 
 
 <!-- ÜBER PFLEGEKASSE FINANZIERBAR -->
-<section class="bg-[#f0faf2] py-20 lg:py-28">
+<section class="grund-mint bg-[#f0faf2] py-20 lg:py-28">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
 
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
       <div>
         <span class="section-label">Pflegekasse &amp; Entlastungsbetrag</span>
         <h2 class="section-headline mt-1 mb-4">Fensterputzservice über die Pflegekasse finanzieren</h2>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-4">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-4">
           Als nach <strong class="text-[#1b4332]">§&nbsp;45b SGB&nbsp;XI</strong> zugelassener Anbieter können wir unseren Fensterputzservice direkt über den <strong class="text-[#1b4332]">Entlastungsbetrag der Pflegekasse</strong> abrechnen. Das bedeutet: Wenn Sie mindestens Pflegegrad&nbsp;2 haben, entstehen für Sie oft gar keine Eigenkosten.
         </p>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-6">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-6">
           Der Entlastungsbetrag beträgt <strong class="text-[#1b4332]">393&nbsp;€ pro Quartal</strong> und lässt sich innerhalb des Quartals frei einteilen. Viele unserer Kunden nutzen ihn gezielt für Fensterreinigung, Haushaltsreinigung und Alltagshilfe.
         </p>
         <ul class="space-y-3 mb-8">
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             393&nbsp;€ pro Quartal über §&nbsp;45b SGB&nbsp;XI
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Für Pflegegrad 2 bis 5, bei Pflegegrad&nbsp;1 mit Übergangsregel
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Wir rechnen direkt mit Ihrer Pflegekasse ab
           </li>
-          <li class="flex items-start gap-3 text-[#4a7c63] text-[15px]">
+          <li class="flex items-start gap-3 text-[#3b5748] text-[17px]">
             <svg class="flex-shrink-0 mt-0.5" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
             Auch ohne Pflegegrad als Privatleistung buchbar
           </li>
@@ -304,22 +311,22 @@
         <a href="entlastungsbetrag" class="btn-outline-green">Mehr zum Entlastungsbetrag</a>
       </div>
 
-      <div class="grid grid-cols-2 gap-4">
+      <div class="grid grid-cols-2 gap-4 zahlen">
         <div style="background:#1b4332;color:#fff;padding:28px;border-radius:14px;text-align:center;">
           <p style="font-size:44px;font-weight:900;line-height:1;">393<span style="color:#74c69d;font-size:28px;">€</span></p>
-          <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#95d5b2;margin-top:8px;">Entlastungsbetrag/Quartal</p>
+          <p style="font-size:15px;font-weight:700;color:#95d5b2;margin-top:8px;">Entlastungsbetrag pro Quartal</p>
         </div>
         <div style="background:#f7fdf9;color:#1b4332;padding:28px;border-radius:14px;text-align:center;border:1px solid #d8f3dc;">
           <p style="font-size:44px;font-weight:900;line-height:1;color:#1b4332;">§45b</p>
-          <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#40916c;margin-top:8px;">SGB XI zugelassen</p>
+          <p style="font-size:15px;font-weight:700;color:#40916c;margin-top:8px;">SGB XI zugelassen</p>
         </div>
         <div style="background:#2d6a4f;color:#fff;padding:28px;border-radius:14px;text-align:center;">
-          <p style="font-size:44px;font-weight:900;line-height:1;">2–5</p>
-          <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#95d5b2;margin-top:8px;">Pflegegrade</p>
+          <p style="font-size:44px;font-weight:900;line-height:1;"><span class="ganz">2–5</span></p>
+          <p style="font-size:15px;font-weight:700;color:#95d5b2;margin-top:8px;">Pflegegrade</p>
         </div>
         <div style="background:#8739f4;color:#fff;padding:28px;border-radius:14px;text-align:center;">
           <p style="font-size:44px;font-weight:900;line-height:1;">0<span style="font-size:24px;">€</span></p>
-          <p style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;opacity:0.85;margin-top:8px;">Eigenkosten möglich</p>
+          <p style="font-size:15px;font-weight:700;opacity:0.85;margin-top:8px;">Eigenkosten möglich</p>
         </div>
       </div>
     </div>
@@ -335,7 +342,7 @@
     <div class="text-center mb-14">
       <span class="section-label">Warum Haushaltspartner</span>
       <h2 class="section-headline mt-1">Ihr Fensterputzservice in Hannover – mit echtem Mehrwert</h2>
-      <p class="text-[#4a7c63] text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#3b5748] text-[20px] mt-4 max-w-2xl mx-auto leading-relaxed">
         Wir sind nicht irgendein Reinigungsservice. Wir kennen unsere Kunden persönlich und sind Teil ihres Alltags.
       </p>
     </div>
@@ -346,8 +353,8 @@
         <div style="width:48px;height:48px;background:#1b4332;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#74c69d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <h3 style="font-size:19px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:12px;">Zuverlässig &amp; pünktlich</h3>
-        <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+        <h3 style="font-size:21px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:12px;">Zuverlässig &amp; pünktlich</h3>
+        <p class="text-[#3b5748] text-[17px] leading-relaxed">
           Wir halten Termine ein und erscheinen pünktlich. Unsere Kunden können sich auf uns verlassen – bei jedem Einsatz, ob Fensterputzen, Haushaltsreinigung oder Alltagsbegleitung.
         </p>
       </div>
@@ -356,8 +363,8 @@
         <div style="width:48px;height:48px;background:#2d6a4f;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#74c69d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-        <h3 style="font-size:19px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:12px;">Gründlich &amp; professionell</h3>
-        <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+        <h3 style="font-size:21px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:12px;">Gründlich &amp; professionell</h3>
+        <p class="text-[#3b5748] text-[17px] leading-relaxed">
           Wir nutzen professionelle Reinigungsmittel und Werkzeuge. Das Ergebnis ist streifenfreie Sauberkeit – auch bei hartnäckigen Verschmutzungen oder schwer zugänglichen Stellen.
         </p>
       </div>
@@ -366,8 +373,8 @@
         <div style="width:48px;height:48px;background:#40916c;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
         </div>
-        <h3 style="font-size:19px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:12px;">Faire Preise &amp; Transparenz</h3>
-        <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+        <h3 style="font-size:21px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:12px;">Faire Preise &amp; Transparenz</h3>
+        <p class="text-[#3b5748] text-[17px] leading-relaxed">
           Keine versteckten Kosten, keine Überraschungen. Wir beraten Sie vorab transparent über alle Kosten und Finanzierungsmöglichkeiten – auch über die Pflegekasse.
         </p>
       </div>
@@ -379,18 +386,18 @@
 
 
 <!-- CTA SECTION -->
-<section class="bg-[#1b4332] py-16 lg:py-20">
+<section class="grund-dunkel welle-oben bg-[#1b4332] py-16 lg:py-20" style="--davor:#fff;">
   <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
     <span class="section-label" style="color:#95d5b2;">Jetzt starten</span>
-    <h2 style="font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#fff;" class="mt-2 mb-4">
+    <h2 class="section-headline mt-2 mb-4" style="color:#fff;">
       Fensterputzservice in Hannover anfragen
     </h2>
-    <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8">
+    <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-8">
       Kostenlose Beratung, schnelle Rückmeldung. Wir erklären Ihnen alle Finanzierungsmöglichkeiten – auch über die Pflegekasse.
     </p>
     <div class="flex flex-col sm:flex-row gap-3 justify-center">
       <a href="/#kontakt" class="btn-gold justify-center">Jetzt kostenlos anfragen</a>
-      <a href="tel:+4951092638603" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);transition:background 0.2s;justify-content:center;">
+      <a href="tel:+4951092638603" class="btn-hell">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         05109 2638603
       </a>
@@ -404,12 +411,12 @@
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
       <div>
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
-        <p class="text-[14px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -419,15 +426,15 @@
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a></li>
           <li><a href="mailto:info@haushaltspartner.de" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@haushaltspartner.de</a></li>
-          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wilhelm-Busch-Straße 6, 30167 Hannover</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -441,7 +448,7 @@
 <script>
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
   });
   const menuToggle = document.getElementById('menu-toggle');
   const mobileMenu = document.getElementById('mobile-menu');

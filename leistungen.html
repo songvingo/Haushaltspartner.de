@@ -85,40 +85,42 @@
   }
   </script>
   <style id="reform-banner-css">
-    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:background .2s ease, visibility .25s; }
     .reform-banner:hover { background:#b7e4c7; }
     .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
     .reform-banner strong { font-weight:800; }
     .reform-banner-more { display:none; }
-    .scrolled .reform-banner { height:0; visibility:hidden; }
+    .scrolled .reform-banner { visibility:hidden; }
     body { padding-top:42px; }
     @media (min-width:768px) { .reform-banner-more { display:inline; } }
     @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
   </style>
+  <link rel="preload" href="Fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="design.css">
 </head>
 <body>
 
 <!-- NAVIGATION -->
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
   <a href="blog/pflegereform-2027" class="reform-banner">
-    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <span class="reform-neu">Neu</span><span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
   </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
       </a>
       <div class="hidden lg:flex items-center gap-8">
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="leistungen" class="nav-dropdown-item">Alle Leistungen</a>
             <a href="fensterputzservice" class="nav-dropdown-item">Fensterputzservice</a>
           </div>
         </div>
         <div class="nav-dropdown">
-          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
@@ -128,13 +130,13 @@
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
           </div>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-semibold transition-colors">Kontakt</a>
       </div>
       <div class="hidden lg:flex items-center gap-4">
-        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
         <a href="/#kontakt" class="btn-gold text-sm py-2.5 px-5">Kostenlos anfragen</a>
       </div>
       <button id="menu-toggle" class="lg:hidden text-white p-2 -mr-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menü öffnen" aria-expanded="false">
@@ -144,26 +146,26 @@
     </div>
     <div id="mobile-menu" class="lg:hidden border-t border-white/10 py-4">
       <div class="flex flex-col gap-1">
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
-          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
         </div>
-        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-semibold py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
-          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
-          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
-          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
-          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
-          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
-          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
         </div>
-        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
-        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
-        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
-        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-semibold py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
         <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
-          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-bold text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
           <a href="/#kontakt" class="btn-gold text-sm py-3 text-center">Kostenlos anfragen</a>
         </div>
       </div>
@@ -172,35 +174,35 @@
 </nav>
 
 <!-- PAGE HERO -->
-<section class="bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="position:relative;">
+<section class="grund-dunkel seitenkopf welle-unten bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="--danach:#fff;position:relative;">
   <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
     <div style="position:absolute;top:0;right:0;width:50%;height:100%;background:radial-gradient(ellipse at 80% 50%,rgba(64,145,108,0.15) 0%,transparent 70%);"></div>
   </div>
   <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10">
-    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-sm font-600 transition-colors mb-8">
+    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-base font-semibold transition-colors mb-8">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
       Zurück zur Startseite
     </a>
     <div class="grid lg:grid-cols-2 gap-10 items-center">
       <div>
         <span class="section-label" style="color:#95d5b2;">Unsere Leistungen</span>
-        <h1 style="font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.08;letter-spacing:-0.04em;color:#fff;" class="mt-2 mb-5">
+        <h1 class="seiten-titel mt-2 mb-5">
           Haushaltshilfe &amp;<br>Alltagshilfe in<br><span style="color:#74c69d;">Hannover</span>
         </h1>
-        <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8 max-w-lg">
+        <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-8 max-w-lg">
           Wir übernehmen die Aufgaben, die Ihnen schwerfallen – damit Sie sich auf das konzentrieren können, was wirklich zählt. Professionelle <strong class="text-white">Haushaltshilfe</strong> und <strong class="text-white">Alltagshilfe</strong> in Hannover, abrechenbar über Ihre Pflegekasse.
         </p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href="/#kontakt" class="btn-gold justify-center sm:justify-start">Kostenlos anfragen</a>
-          <a href="tel:+4951092638603" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);transition:background 0.2s;" class="justify-center sm:justify-start">
+          <a href="tel:+4951092638603" class="btn-hell justify-center sm:justify-start">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
             05109 2638603
           </a>
         </div>
       </div>
-      <div class="hidden lg:block">
-        <div style="border-radius:16px;overflow:hidden;box-shadow:0 24px 64px rgba(0,0,0,0.35);aspect-ratio:4/3;">
-          <img src="Fotos/Haushaltshilfe%20Haushaltspartner%20Alltagshilfe%205.webp" alt="Haushaltshilfe und Alltagshilfe in Hannover – Haushaltspartner" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="eager">
+      <div>
+        <div class="bild bild-blatt">
+          <img src="Fotos/web/haushaltshilfe-hannover-oberflaechen-1200.webp" alt="Haushaltshilfe und Alltagshilfe in Hannover – Haushaltspartner" style="object-position:center center;" loading="eager" srcset="Fotos/web/haushaltshilfe-hannover-oberflaechen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-oberflaechen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-oberflaechen-1200.webp 1200w" sizes="(min-width:1024px) 660px, (min-width:640px) 740px, 285px" width="1200" height="791" fetchpriority="high">
         </div>
       </div>
     </div>
@@ -215,7 +217,7 @@
     <div class="text-center mb-16">
       <span class="section-label">Was wir für Sie tun</span>
       <h2 class="section-headline mt-1">Unsere Leistungen im Überblick</h2>
-      <p class="text-[#4a7c63] text-lg mt-4 max-w-2xl mx-auto leading-relaxed">
+      <p class="text-[#3b5748] text-[20px] mt-4 max-w-2xl mx-auto leading-relaxed">
         Von der Haushaltsreinigung bis zur persönlichen Begleitung – wir bieten umfassende <strong>Alltagshilfe und Haushaltshilfe in Hannover</strong>, individuell auf Ihre Bedürfnisse abgestimmt.
       </p>
     </div>
@@ -224,22 +226,22 @@
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
       <div>
         <h2 class="section-headline mb-4">Haushaltsreinigung &amp; Hausarbeit in Hannover</h2>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-4">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-4">
           Ein sauberes Zuhause ist mehr als Ästhetik – es bedeutet Lebensqualität und Wohlbefinden. Unsere professionelle <strong class="text-[#1b4332]">Haushaltshilfe in Hannover</strong> kümmert sich um alle anfallenden Reinigungsarbeiten: von der Küche und dem Bad über Wohn- und Schlafräume bis hin zu Fensterputzen und Treppenreinigung.
         </p>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-6">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-6">
           Wir arbeiten nach Ihren Wünschen und Ihrem Rhythmus. Ob regelmäßige wöchentliche Reinigung oder bedarfsweise Unterstützung – wir passen uns an Ihren Alltag an.
         </p>
         <ul class="space-y-2 mb-6">
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Zimmer, Küche, Bad &amp; WC</li>
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Wäsche waschen, trocknen, bügeln</li>
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Fensterputzen &amp; Bodenreinigung</li>
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Müll entsorgen &amp; Ordnung halten</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Zimmer, Küche, Bad &amp; WC</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Wäsche waschen, trocknen, bügeln</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Fensterputzen &amp; Bodenreinigung</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Müll entsorgen &amp; Ordnung halten</li>
         </ul>
       </div>
       <div>
-        <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(27,67,50,0.12);aspect-ratio:4/3;">
-          <img src="Fotos/Haushaltshilfe%20Haushaltspartner%20Alltagshilfe%20Hannover%20Mitarbeiter%20putzen.webp" alt="Haushaltsreinigung und Haushaltshilfe in Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+        <div class="bild bild-bogen">
+          <img src="Fotos/Haushaltshilfe%20Haushaltspartner%20Alltagshilfe%20Hannover%20Mitarbeiter%20putzen.webp" alt="Haushaltsreinigung und Haushaltshilfe in Hannover" style="object-position:center center;" loading="lazy" srcset="Fotos/web/haushaltshilfe-hannover-reinigung-480.webp 480w, Fotos/web/haushaltshilfe-hannover-reinigung-800.webp 800w, Fotos/web/haushaltshilfe-hannover-reinigung-1200.webp 1200w" sizes="(min-width:1024px) 906px, (min-width:640px) 1016px, 391px" width="1200" height="800">
         </div>
       </div>
     </div>
@@ -248,22 +250,22 @@
     <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center mb-20">
       <div class="lg:order-2">
         <h2 class="section-headline mb-4">Alltagshilfe &amp; persönliche Begleitung in Hannover</h2>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-4">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-4">
           <strong class="text-[#1b4332]">Alltagshilfe in Hannover</strong> bedeutet für uns mehr als nur praktische Unterstützung – es geht um echte menschliche Begleitung. Wir helfen Ihnen dabei, Ihren Alltag selbstbestimmt und würdevoll zu gestalten, auch wenn körperliche Einschränkungen oder ein Pflegegrad den Alltag erschweren.
         </p>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-6">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-6">
           Unsere Alltagsbegleiterinnen sind zuverlässige Ansprechpartnerinnen – für praktische Hilfe und für das tägliche Miteinander.
         </p>
         <ul class="space-y-2 mb-6">
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unterstützung bei der Körperpflege</li>
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hilfe beim An- und Ausziehen</li>
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobilisierung &amp; Sturzprävention</li>
-          <li class="flex items-center gap-3 text-[#4a7c63] text-[15px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Begleitung zu Freizeit &amp; Terminen</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unterstützung bei der Körperpflege</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hilfe beim An- und Ausziehen</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Mobilisierung &amp; Sturzprävention</li>
+          <li class="flex items-center gap-3 text-[#3b5748] text-[17px]"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#40916c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Begleitung zu Freizeit &amp; Terminen</li>
         </ul>
       </div>
       <div class="lg:order-1">
-        <div style="border-radius:16px;overflow:hidden;box-shadow:0 20px 60px rgba(27,67,50,0.12);aspect-ratio:4/3;">
-          <img src="Fotos/Haushaltshilfe-Haushaltspartner-Alltagshilfe-Hannover-Mitarbeiter%20Kunde.webp" alt="Alltagshilfe in Hannover – persönliche Begleitung" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+        <div class="bild bild-blatt gespiegelt">
+          <img src="Fotos/Haushaltshilfe-Haushaltspartner-Alltagshilfe-Hannover-Mitarbeiter%20Kunde.webp" alt="Alltagshilfe in Hannover – persönliche Begleitung" style="object-position:center center;" loading="lazy" srcset="Fotos/web/haushaltshilfe-hannover-begleitung-480.webp 480w, Fotos/web/haushaltshilfe-hannover-begleitung-800.webp 800w, Fotos/web/haushaltshilfe-hannover-begleitung-1200.webp 1200w" sizes="(min-width:1024px) 653px, (min-width:640px) 732px, 281px" width="1200" height="799">
         </div>
       </div>
     </div>
@@ -276,14 +278,14 @@
 
       <div class="service-detail-card">
         <div style="height:200px;overflow:hidden;">
-          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20kochen.webp" alt="Kochen und Mahlzeiten – Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20kochen.webp" alt="Kochen und Mahlzeiten – Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy" srcset="Fotos/web/haushaltshilfe-hannover-kochen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-kochen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-kochen-1200.webp 1200w" sizes="(min-width:640px) 390px, 260px" width="1200" height="798">
         </div>
         <div class="p-6">
           <div class="w-10 h-10 rounded-xl bg-[#f0faf2] flex items-center justify-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
           </div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Kochen &amp; Mahlzeiten</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Kochen &amp; Mahlzeiten</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Gesunde, frisch zubereitete Mahlzeiten nach Ihren Wünschen und Vorlieben – im eigenen Zuhause in Hannover. Wir planen, kochen und helfen beim Essen.
           </p>
         </div>
@@ -291,14 +293,14 @@
 
       <div class="service-detail-card">
         <div style="height:200px;overflow:hidden;">
-          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Einkaufen.webp" alt="Einkaufen und Besorgungen – Alltagshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Einkaufen.webp" alt="Einkaufen und Besorgungen – Alltagshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy" srcset="Fotos/web/haushaltshilfe-hannover-einkaufen-480.webp 480w, Fotos/web/haushaltshilfe-hannover-einkaufen-800.webp 800w, Fotos/web/haushaltshilfe-hannover-einkaufen-1200.webp 1200w" sizes="(min-width:640px) 390px, 260px" width="1200" height="798">
         </div>
         <div class="p-6">
           <div class="w-10 h-10 rounded-xl bg-[#f0faf2] flex items-center justify-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
           </div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Einkaufen &amp; Besorgungen</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Einkaufen &amp; Besorgungen</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Supermarkt, Apotheke, Bäcker – wir erledigen Ihre Einkäufe und Besorgungen in Hannover zuverlässig für Sie oder begleiten Sie dabei.
           </p>
         </div>
@@ -306,14 +308,14 @@
 
       <div class="service-detail-card">
         <div style="height:200px;overflow:hidden;">
-          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Arztbesuche.webp" alt="Terminbegleitung Arzt – Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+          <img src="Fotos/web/alltagshilfe-hannover-terminbegleitung-1200.webp" alt="Terminbegleitung Arzt – Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy" srcset="Fotos/web/alltagshilfe-hannover-terminbegleitung-480.webp 480w, Fotos/web/alltagshilfe-hannover-terminbegleitung-800.webp 800w, Fotos/web/alltagshilfe-hannover-terminbegleitung-1200.webp 1200w" sizes="(min-width:640px) 390px, 260px" width="1200" height="798">
         </div>
         <div class="p-6">
           <div class="w-10 h-10 rounded-xl bg-[#f0faf2] flex items-center justify-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
           </div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Terminbegleitung &amp; Arztbesuche</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Terminbegleitung &amp; Arztbesuche</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Wir begleiten Sie sicher zu Arzt, Behörde und allen wichtigen Terminen in Hannover und der Region – zuverlässig und pünktlich.
           </p>
         </div>
@@ -321,14 +323,14 @@
 
       <div class="service-detail-card">
         <div style="height:200px;overflow:hidden;">
-          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Gesellschaft.webp" alt="Gesellschaft und Gespräche – Alltagshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+          <img src="Fotos/web/haushaltshilfe-hannover-gesellschaft-1200.webp" alt="Gesellschaft und Gespräche – Alltagshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy" srcset="Fotos/web/haushaltshilfe-hannover-gesellschaft-480.webp 480w, Fotos/web/haushaltshilfe-hannover-gesellschaft-800.webp 800w, Fotos/web/haushaltshilfe-hannover-gesellschaft-1200.webp 1200w" sizes="(min-width:640px) 390px, 260px" width="1200" height="800">
         </div>
         <div class="p-6">
           <div class="w-10 h-10 rounded-xl bg-[#f0faf2] flex items-center justify-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Gesellschaft &amp; Gespräche</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Gesellschaft &amp; Gespräche</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Einsamkeit ist ein unterschätztes Problem. Wir nehmen uns Zeit für echte Gespräche, gemeinsame Aktivitäten und aufmerksames Zuhören – in Hannover mit Herzlichkeit.
           </p>
         </div>
@@ -336,14 +338,14 @@
 
       <div class="service-detail-card">
         <div style="height:200px;overflow:hidden;">
-          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Begleitung.webp" alt="Spaziergänge und Aktivitäten – Alltagshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+          <img src="Fotos/Alltagshilfe%20Haushaltshilfe%20Hannover%20Begleitung.webp" alt="Spaziergänge und Aktivitäten – Alltagshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy" srcset="Fotos/web/alltagshilfe-hannover-spaziergang-480.webp 480w, Fotos/web/alltagshilfe-hannover-spaziergang-800.webp 800w, Fotos/web/alltagshilfe-hannover-spaziergang-1200.webp 1200w" sizes="(min-width:640px) 390px, 260px" width="1200" height="798">
         </div>
         <div class="p-6">
           <div class="w-10 h-10 rounded-xl bg-[#f0faf2] flex items-center justify-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           </div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Spaziergänge &amp; Aktivitäten</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Spaziergänge &amp; Aktivitäten</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Frische Luft und Bewegung sind wichtig für Körper und Geist. Wir begleiten Sie zu Spaziergängen und Freizeitaktivitäten in Hannover und der Region.
           </p>
         </div>
@@ -351,14 +353,14 @@
 
       <div class="service-detail-card">
         <div style="height:200px;overflow:hidden;">
-          <img src="Fotos/Haushaltshilfe%20Haushaltspartner%20H%C3%A4nde%20Kopie.jpg" alt="Sonstiges – Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy">
+          <img src="Fotos/web/alltagshilfe-hannover-haende-1200.webp" alt="Sonstiges – Haushaltshilfe Hannover" style="width:100%;height:100%;object-fit:cover;object-position:center center;display:block;" loading="lazy" srcset="Fotos/web/alltagshilfe-hannover-haende-480.webp 480w, Fotos/web/alltagshilfe-hannover-haende-800.webp 800w, Fotos/web/alltagshilfe-hannover-haende-1200.webp 1200w" sizes="(min-width:640px) 390px, 260px" width="1200" height="784">
         </div>
         <div class="p-6">
           <div class="w-10 h-10 rounded-xl bg-[#f0faf2] flex items-center justify-center mb-4">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2d6a4f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
           </div>
-          <h3 class="text-[#1b4332] font-800 text-lg mb-2" style="letter-spacing:-0.02em;">Sonstiges</h3>
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">
+          <h3 class="text-[#1b4332] font-extrabold text-[20px] mb-2" style="letter-spacing:-0.02em;">Sonstiges</h3>
+          <p class="text-[#3b5748] text-[17px] leading-relaxed">
             Haben Sie einen besonderen Wunsch, der hier nicht aufgeführt ist? Sprechen Sie uns einfach an – wir finden gemeinsam eine Lösung, die zu Ihrem Alltag passt.
           </p>
         </div>
@@ -370,36 +372,36 @@
 
 
 <!-- PFLEGEGRAD CTA BANNER -->
-<section class="bg-[#f0faf2] py-16 lg:py-20">
+<section class="grund-mint bg-[#f0faf2] py-16 lg:py-20">
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid lg:grid-cols-2 gap-10 items-center">
       <div>
         <span class="section-label">Pflegekasse & Entlastungsbetrag</span>
         <h2 class="section-headline mt-1 mb-4">Haushaltshilfe in Hannover über die Pflegekasse finanzieren</h2>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-4">
-          Menschen mit <strong class="text-[#1b4332]">Pflegegrad 2–5</strong> können unsere Haushaltshilfe und Alltagshilfe in Hannover über den <strong class="text-[#1b4332]">Entlastungsbetrag von bis zu 393&nbsp;€ pro Quartal</strong> (§&nbsp;45b SGB&nbsp;XI) finanzieren. Bei bestehendem Pflegegrad&nbsp;1 gilt eine Übergangsregel bis Mitte 2028. Wir helfen Ihnen bei der kompletten Abwicklung mit Ihrer Pflegekasse.
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-4">
+          Menschen mit <strong class="text-[#1b4332]">Pflegegrad <span class="ganz">2–5</span></strong> können unsere Haushaltshilfe und Alltagshilfe in Hannover über den <strong class="text-[#1b4332]">Entlastungsbetrag von bis zu 393&nbsp;€ pro Quartal</strong> (§&nbsp;45b SGB&nbsp;XI) finanzieren. Bei bestehendem Pflegegrad&nbsp;1 gilt eine Übergangsregel bis Mitte 2028. Wir helfen Ihnen bei der kompletten Abwicklung mit Ihrer Pflegekasse.
         </p>
-        <p class="text-[#4a7c63] text-[16px] leading-relaxed mb-6">
+        <p class="text-[#3b5748] text-[18px] leading-relaxed mb-6">
           Restbeträge verfallen am Ende des Quartals. Sprechen Sie uns an – wir prüfen Ihren Anspruch kostenlos.
         </p>
         <a href="/#kontakt" class="btn-gold">Jetzt kostenlos beraten lassen</a>
       </div>
-      <div class="grid grid-cols-2 gap-4">
-        <div style="background:#1b4332;color:#fff;padding:24px;border-radius:12px;text-align:center;">
+      <div class="grid grid-cols-2 gap-4 zahlen">
+        <div style="background:#1b4332;color:#fff;padding:24px;border-radius:26px;text-align:center;">
           <p style="font-size:40px;font-weight:900;line-height:1;">393<span style="color:#74c69d;">€</span></p>
-          <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#95d5b2;margin-top:8px;">Entlastungsbetrag pro Quartal</p>
+          <p style="font-size:15px;font-weight:600;color:#95d5b2;margin-top:8px;">Entlastungsbetrag pro Quartal</p>
         </div>
-        <div style="background:#8739f4;color:#fff;padding:24px;border-radius:12px;text-align:center;">
+        <div style="background:#8739f4;color:#fff;padding:24px;border-radius:26px;text-align:center;">
           <p style="font-size:40px;font-weight:900;line-height:1;">5<span style="font-size:24px;">★</span></p>
-          <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;opacity:0.85;margin-top:8px;">Kundenbewertung</p>
+          <p style="font-size:15px;font-weight:600;opacity:0.85;margin-top:8px;">Kundenbewertung</p>
         </div>
-        <div style="background:#2d6a4f;color:#fff;padding:24px;border-radius:12px;text-align:center;">
+        <div style="background:#2d6a4f;color:#fff;padding:24px;border-radius:26px;text-align:center;">
           <p style="font-size:40px;font-weight:900;line-height:1;">300<span style="color:#74c69d;">+</span></p>
-          <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#95d5b2;margin-top:8px;">Zufriedene Kunden</p>
+          <p style="font-size:15px;font-weight:600;color:#95d5b2;margin-top:8px;">Zufriedene Kunden</p>
         </div>
-        <div style="background:#f7fdf9;color:#1b4332;padding:24px;border-radius:12px;text-align:center;border:1px solid #d8f3dc;">
+        <div style="background:#f7fdf9;color:#1b4332;padding:24px;border-radius:26px;text-align:center;border:1px solid #d8f3dc;">
           <p style="font-size:40px;font-weight:900;line-height:1;color:#1b4332;">3<span style="color:#40916c;">+</span></p>
-          <p style="font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:#40916c;margin-top:8px;">Jahre Erfahrung</p>
+          <p style="font-size:15px;font-weight:600;color:#40916c;margin-top:8px;">Jahre Erfahrung</p>
         </div>
       </div>
     </div>
@@ -408,7 +410,7 @@
 
 
 <!-- FAQ -->
-<section class="bg-white py-20 lg:py-28">
+<section class="bg-[#f0faf2] grund-mint py-20 lg:py-28">
   <div class="max-w-3xl mx-auto px-5 lg:px-8">
 
     <div class="text-center mb-14">
@@ -416,66 +418,36 @@
       <h2 class="section-headline mt-1">Häufige Fragen zur Haushaltshilfe &amp; Alltagshilfe in Hannover</h2>
     </div>
 
-    <div>
+    <div class="faq-liste">
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          Was kostet eine Haushaltshilfe in Hannover?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Die Kosten für unsere Haushaltshilfe und Alltagshilfe in Hannover richten sich nach dem Umfang und der Häufigkeit der Leistungen. Menschen mit Pflegegrad 2–5 können bis zu 393&nbsp;€ pro Quartal über den Entlastungsbetrag ihrer Pflegekasse nutzen – so entstehen für viele Kunden gar keine oder nur geringe Eigenkosten. Kontaktieren Sie uns für ein kostenloses und unverbindliches Beratungsgespräch.</p>
-        </div>
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Was kostet eine Haushaltshilfe in Hannover?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[17px] leading-relaxed">Die Kosten für unsere Haushaltshilfe und Alltagshilfe in Hannover richten sich nach dem Umfang und der Häufigkeit der Leistungen. Menschen mit Pflegegrad <span class="ganz">2–5</span> können bis zu 393&nbsp;€ pro Quartal über den Entlastungsbetrag ihrer Pflegekasse nutzen – so entstehen für viele Kunden gar keine oder nur geringe Eigenkosten. Kontaktieren Sie uns für ein kostenloses und unverbindliches Beratungsgespräch.</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          Kann ich die Haushaltshilfe über den Pflegegrad-Entlastungsbetrag finanzieren?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Ja! Als anerkannter Anbieter nach §&nbsp;45a SGB&nbsp;XI können unsere Leistungen direkt über den Entlastungsbetrag von bis zu 393&nbsp;€ pro Quartal abgerechnet werden. Dieser steht allen Personen mit Pflegegrad 2–5 zu, bei bestehendem Pflegegrad&nbsp;1 übergangsweise bis zum 30.&nbsp;Juni 2028. Restbeträge verfallen am Quartalsende. Wir übernehmen die komplette Abwicklung mit Ihrer Pflegekasse für Sie.</p>
-        </div>
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false"><span>Kann ich die Haushaltshilfe über den <span class="ganz">Pflegegrad-Entlastungsbetrag</span> finanzieren?</span><span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[17px] leading-relaxed">Ja! Als anerkannter Anbieter nach §&nbsp;45a SGB&nbsp;XI können unsere Leistungen direkt über den Entlastungsbetrag von bis zu 393&nbsp;€ pro Quartal abgerechnet werden. Dieser steht allen Personen mit Pflegegrad <span class="ganz">2–5</span> zu, bei bestehendem Pflegegrad&nbsp;1 übergangsweise bis zum 30.&nbsp;Juni 2028. Restbeträge verfallen am Quartalsende. Wir übernehmen die komplette Abwicklung mit Ihrer Pflegekasse für Sie.</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          Wie schnell kann ich mit einer Haushaltshilfe in Hannover beginnen?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Nach Ihrem ersten Kontakt melden wir uns innerhalb von 24 Stunden bei Ihnen. Im persönlichen Beratungsgespräch klären wir Ihren Bedarf und die Finanzierungsmöglichkeiten. In der Regel kann die Haushaltshilfe in Hannover innerhalb weniger Tage beginnen – je nach Verfügbarkeit und Ihrem Wunschtermin.</p>
-        </div>
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Wie schnell kann ich mit einer Haushaltshilfe in Hannover beginnen?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[17px] leading-relaxed">Nach Ihrem ersten Kontakt melden wir uns innerhalb von 24 Stunden bei Ihnen. Im persönlichen Beratungsgespräch klären wir Ihren Bedarf und die Finanzierungsmöglichkeiten. In der Regel kann die Haushaltshilfe in Hannover innerhalb weniger Tage beginnen – je nach Verfügbarkeit und Ihrem Wunschtermin.</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          In welchen Stadtteilen bieten Sie Haushaltshilfe in Hannover an?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Wir bieten Haushaltshilfe und Alltagshilfe in Hannover und der gesamten Region an – mit Schwerpunkt auf Ronnenberg. Unsere Einsatzgebiete umfassen Hannover Mitte, Südstadt, Linden, Ricklingen, Empelde, Weetzen, Benthe, Gehrden, Springe, Barsinghausen, Wennigsen, Pattensen und viele weitere Orte. Fragen Sie uns einfach, ob wir auch in Ihrer Nähe tätig sind.</p>
-        </div>
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">In welchen Stadtteilen bieten Sie Haushaltshilfe in Hannover an?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[17px] leading-relaxed">Wir bieten Haushaltshilfe und Alltagshilfe in Hannover und der gesamten Region an – mit Schwerpunkt auf Ronnenberg. Unsere Einsatzgebiete umfassen Hannover Mitte, Südstadt, Linden, Ricklingen, Empelde, Weetzen, Benthe, Gehrden, Springe, Barsinghausen, Wennigsen, Pattensen und viele weitere Orte. Fragen Sie uns einfach, ob wir auch in Ihrer Nähe tätig sind.</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          Brauche ich zwingend einen Pflegegrad für Ihre Leistungen?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Nein, Sie benötigen keinen Pflegegrad, um unsere Haushaltshilfe oder Alltagshilfe in Hannover in Anspruch zu nehmen. Unsere Leistungen können auch privat gebucht werden. Mit einem Pflegegrad haben Sie jedoch den Vorteil, die Kosten über den Entlastungsbetrag der Pflegekasse zu finanzieren. Wir helfen Ihnen auch dabei, einen Pflegegrad zu beantragen, falls dieser noch nicht vorliegt.</p>
-        </div>
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Brauche ich zwingend einen Pflegegrad für Ihre Leistungen?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[17px] leading-relaxed">Nein, Sie benötigen keinen Pflegegrad, um unsere Haushaltshilfe oder Alltagshilfe in Hannover in Anspruch zu nehmen. Unsere Leistungen können auch privat gebucht werden. Mit einem Pflegegrad haben Sie jedoch den Vorteil, die Kosten über den Entlastungsbetrag der Pflegekasse zu finanzieren. Wir helfen Ihnen auch dabei, einen Pflegegrad zu beantragen, falls dieser noch nicht vorliegt.</p></div></div>
       </div>
 
       <div class="faq-item">
-        <button class="faq-question" aria-expanded="false">
-          Bleibt meine Haushaltshilfe immer dieselbe Person?
-          <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-        </button>
-        <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[15px] leading-relaxed">Ja, das ist uns sehr wichtig. Wir setzen auf eine feste Bezugsperson, damit Sie Vertrauen aufbauen können. Ihre Haushaltshilfe in Hannover lernt Ihre Gewohnheiten, Vorlieben und Bedürfnisse kennen – für eine persönliche und verlässliche Unterstützung, die wirklich zu Ihnen passt.</p>
-        </div>
+          <h3 class="faq-kopf"><button type="button" class="faq-question" aria-expanded="false">Kommt immer die gleiche Person?<span class="faq-plus" aria-hidden="true"></span></button></h3>
+        <div class="faq-answer"><div class="faq-inhalt"><p class="text-[#3b5748] text-[17px] leading-relaxed">Ja, wir sorgen dafür, dass hauptsächlich immer die gleiche Person zu Ihnen kommt. Ihre Haushaltshilfe in Hannover lernt Ihre Gewohnheiten, Vorlieben und Bedürfnisse kennen, und Sie können Vertrauen aufbauen. Nur im Krankheitsfall oder bei Urlaub lernen Sie eine Ersatzperson kennen.</p></div></div>
       </div>
 
     </div>
@@ -484,18 +456,18 @@
 
 
 <!-- CTA SECTION -->
-<section class="bg-[#1b4332] py-16 lg:py-20">
+<section class="grund-dunkel welle-oben bg-[#1b4332] py-16 lg:py-20" style="--davor:#fff;">
   <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
     <span class="section-label" style="color:#95d5b2;">Jetzt starten</span>
-    <h2 style="font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#fff;" class="mt-2 mb-4">
+    <h2 class="section-headline mt-2 mb-4" style="color:#fff;">
       Haushaltshilfe &amp; Alltagshilfe<br>in Hannover anfragen
     </h2>
-    <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8">
+    <p class="text-[#b7e4c7] text-[20px] leading-relaxed mb-8">
       Kostenlose Erstberatung, schnelle Rückmeldung innerhalb von 24 Stunden. Wir freuen uns auf Ihren Anruf oder Ihre Nachricht.
     </p>
     <div class="flex flex-col sm:flex-row gap-3 justify-center">
       <a href="/#kontakt" class="btn-gold justify-center">Jetzt kostenlos anfragen</a>
-      <a href="tel:+4951092638603" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);transition:background 0.2s;justify-content:center;">
+      <a href="tel:+4951092638603" class="btn-hell">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
         05109 2638603
       </a>
@@ -509,12 +481,12 @@
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
       <div>
-        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
-        <p class="text-[14px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
+        <img width="480" height="120" srcset="Brand_Assets/haushaltspartner-logo-hell.webp" src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
+        <p class="text-[17px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Menü</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
           <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
           <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
@@ -524,15 +496,15 @@
         </ul>
       </div>
       <div>
-        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
-        <ul class="space-y-2.5 text-[14px]">
+        <p class="fuss-titel">Kontakt</p>
+        <ul class="space-y-2.5 text-[17px]">
           <li><a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a></li>
           <li><a href="mailto:info@haushaltspartner.de" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@haushaltspartner.de</a></li>
-          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wilhelm-Busch-Straße 6, 30167 Hannover</li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span><span class="ganz">Wilhelm-Busch-Straße</span> 6, 30167 Hannover</span></li>
         </ul>
       </div>
     </div>
-    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[16px]">
       <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
       <div class="flex gap-6">
         <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
@@ -547,7 +519,7 @@
   // Navbar scroll
   const navbar = document.getElementById('navbar');
   window.addEventListener('scroll', () => {
-    navbar.classList.toggle('scrolled', window.scrollY > 20);
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
   });
   // Mobile menu
   const menuToggle = document.getElementById('menu-toggle');
@@ -565,17 +537,9 @@
     btn.addEventListener('click', () => {
       const item = btn.closest('.faq-item');
       const answer = item.querySelector('.faq-answer');
-      const isOpen = item.classList.contains('active');
-      document.querySelectorAll('.faq-item').forEach(i => {
-        i.classList.remove('active');
-        i.querySelector('.faq-answer').classList.remove('open');
-        i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
-      });
-      if (!isOpen) {
-        item.classList.add('active');
-        answer.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-      }
+      const offen = item.classList.toggle('active');
+      answer.classList.toggle('open', offen);
+      btn.setAttribute('aria-expanded', String(offen));
     });
   });
   // ── Nav Dropdowns ──
