@@ -99,6 +99,7 @@
     .uwr-result { background:#1b4332;color:#fff;padding:28px 22px; }
     @media (min-width:640px) { .uwr-inputs,.uwr-result { padding:38px 36px; } }
     .uwr-field { border:0;padding:0;margin:0 0 32px;min-width:0; }
+    .uwr-field-service { margin-bottom:0; }
     .uwr-field legend,.uwr-label { display:block;font-size:18px;font-weight:700;color:#1b4332;margin-bottom:12px;padding:0; }
     .uwr-hint { font-size:15px;color:#3b5748;line-height:1.5;margin-top:10px; }
     .uwr-grades { display:grid;grid-template-columns:repeat(4,1fr);gap:10px; }
@@ -135,6 +136,41 @@
     .uwr-advice { max-width:680px;margin:24px auto 0;font-size:18px;line-height:1.6;text-align:center;color:#2d4a3e; }
     .uwr-advice a { color:#1b4332;font-weight:700;text-decoration:underline;text-underline-offset:3px; }
     .uwr-advice a:hover { color:#40916c; }
+    /* Handy: kompakt, damit Eingabe und Ergebnis möglichst auf einen Bildschirm passen */
+    @media (max-width:639px) {
+      #rechner { padding-top:44px;padding-bottom:48px; }
+      #rechner .text-center.mb-10 { margin-bottom:20px; }
+      .uwr-inputs,.uwr-result { padding:18px; }
+      .uwr-field { margin-bottom:18px; }
+      .uwr-field-service { display:grid;grid-template-columns:1fr clamp(108px,30vw,130px);column-gap:12px;align-items:center;margin-bottom:0; }
+      .uwr-field legend,.uwr-label { font-size:16px;line-height:1.3;margin-bottom:8px; }
+      .uwr-field-service .uwr-label { margin-bottom:0; }
+      .uwr-hint { font-size:14px;line-height:1.4;margin-top:6px; }
+      .uwr-field-service .uwr-hint { grid-column:1 / -1;margin-top:8px; }
+      .uwr-grades { gap:8px; }
+      .uwr-grades span { height:44px;font-size:19px; }
+      .uwr-amount-row { display:flex;align-items:baseline;justify-content:space-between;gap:12px; }
+      .uwr-amount { font-size:26px;line-height:1.2;letter-spacing:-0.02em; }
+      .uwr-amount-hours { font-size:16px;margin:0; }
+      .uwr-range-ends { font-size:14px;line-height:1.3; }
+      .uwr-money input { height:44px;font-size:17px;padding:0 32px 0 12px; }
+      .uwr-money span { right:12px; }
+      .uwr-result-lbl { font-size:16px;line-height:1.3; }
+      .uwr-result-num { font-size:36px;letter-spacing:-0.02em;margin:0; }
+      .uwr-result-sub { font-size:16px;line-height:1.35; }
+      .uwr-lines { margin-top:12px; }
+      .uwr-lines div { padding:8px 0;font-size:16px;line-height:1.35; }
+      .uwr-hours { margin-top:8px;padding:12px 14px 13px; }
+      .uwr-hours-lbl { font-size:15px;line-height:1.3; }
+      .uwr-hours-num { font-size:24px;letter-spacing:-0.02em;margin:0 0 2px; }
+      .uwr-hours-sub { font-size:15px;line-height:1.4; }
+      .uwr-note { margin-top:10px;padding:10px 12px;font-size:15px;line-height:1.4; }
+      .uwr-advice { margin-top:18px;font-size:16px;line-height:1.5; }
+    }
+    @media (max-width:359px) {
+      .uwr-field-service { display:block; }
+      .uwr-field-service .uwr-label { margin-bottom:8px; }
+    }
     .uwr-table { width:100%;min-width:820px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums; }
     .uwr-table th { background:#1b4332;color:#fff;font-weight:700;font-size:15px;padding:13px 12px;text-align:right;vertical-align:bottom; }
     .uwr-table td { padding:14px 12px;text-align:right;border-bottom:1px solid #e8f5ec;color:#2d4a3e;white-space:nowrap; }
@@ -356,18 +392,20 @@
             <label><input type="radio" name="uwr-pg" value="4"><span>4</span></label>
             <label><input type="radio" name="uwr-pg" value="5"><span>5</span></label>
           </div>
-          <p class="uwr-hint">Bei Pflegegrad&nbsp;1 gibt es keinen Umwandlungsanspruch.</p>
+          <p class="uwr-hint">Bei Pflegegrad&nbsp;1 ist keine Umwandlung möglich.</p>
         </fieldset>
 
         <div class="uwr-field">
           <label for="uwr-amount" class="uwr-label">2. Gewünschte Alltagshilfe im Monat</label>
-          <output id="uwr-amount-out" for="uwr-amount" class="uwr-amount">318,40&nbsp;€</output>
-          <p class="uwr-amount-hours" id="uwr-amount-hours">ca. 7,3&nbsp;Stunden</p>
+          <div class="uwr-amount-row">
+            <output id="uwr-amount-out" for="uwr-amount" class="uwr-amount">318,40&nbsp;€</output>
+            <p class="uwr-amount-hours" id="uwr-amount-hours">ca. 7,3&nbsp;Stunden</p>
+          </div>
           <input type="range" id="uwr-amount" min="0" max="100" step="1" value="100">
           <div class="uwr-range-ends"><span>0&nbsp;€</span><span id="uwr-max">max. 318,40&nbsp;€</span></div>
         </div>
 
-        <div class="uwr-field" style="margin-bottom:0;">
+        <div class="uwr-field uwr-field-service">
           <label for="uwr-service" class="uwr-label">3. Kosten für Ihren Pflegedienst im Monat</label>
           <div class="uwr-money"><input type="text" id="uwr-service" inputmode="decimal" placeholder="0" autocomplete="off" aria-describedby="uwr-service-hint"><span aria-hidden="true">€</span></div>
           <p class="uwr-hint" id="uwr-service-hint">Nur ausfüllen, wenn ein Pflegedienst über die Pflegesachleistung abrechnet. Sonst leer lassen.</p>
