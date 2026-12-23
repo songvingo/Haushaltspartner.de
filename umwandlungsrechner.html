@@ -132,6 +132,9 @@
     .uwr-hours-sub[hidden] { display:none; }
     .uwr-note { margin-top:14px;padding:13px 15px;border-radius:10px;background:rgba(255,255,255,0.1);font-size:16px;line-height:1.5; }
     .uwr-note[hidden] { display:none; }
+    .uwr-advice { max-width:680px;margin:24px auto 0;font-size:18px;line-height:1.6;text-align:center;color:#2d4a3e; }
+    .uwr-advice a { color:#1b4332;font-weight:700;text-decoration:underline;text-underline-offset:3px; }
+    .uwr-advice a:hover { color:#40916c; }
     .uwr-table { width:100%;min-width:820px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums; }
     .uwr-table th { background:#1b4332;color:#fff;font-weight:700;font-size:15px;padding:13px 12px;text-align:right;vertical-align:bottom; }
     .uwr-table td { padding:14px 12px;text-align:right;border-bottom:1px solid #e8f5ec;color:#2d4a3e;white-space:nowrap; }
@@ -388,7 +391,8 @@
         <p class="uwr-note" id="uwr-note"></p>
       </div>
     </div>
-    <p style="font-size:15px;color:#3b5748;margin-top:16px;text-align:center;line-height:1.6;">Beträge pro Monat nach SGB&nbsp;XI, gültig 2026 und 2027. Unverbindliche Berechnung, kleine Rundungsunterschiede sind möglich. Die Stunden sind Richtwerte, gerechnet mit 40&nbsp;€ pro Stunde und 5,50&nbsp;€ Anfahrtspauschale je Einsatz bei Einsätzen von 1,5&nbsp;Stunden. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+    <p class="uwr-advice">Die Stunden sind Richtwerte. Wie viele es bei Ihnen genau sind, erklären wir Ihnen gern am Telefon unter <a href="tel:+4951092638603">05109&nbsp;2638603</a> oder in einem <a href="/#kontakt">kostenlosen Beratungstermin</a>.</p>
+    <p style="font-size:15px;color:#3b5748;margin-top:12px;text-align:center;line-height:1.6;">Beträge pro Monat nach SGB&nbsp;XI, gültig 2026 und 2027. Unverbindliche Berechnung, kleine Rundungsunterschiede sind möglich. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
   </div>
 </section>
 
@@ -517,11 +521,9 @@
     4: { s: 185900, g: 80000 },
     5: { s: 229900, g: 99000 }
   };
-  // Preise in Cent. Die Anfahrt fällt je Einsatz an und wird auf dessen Stunden verteilt.
-  // Bei Preisänderung auch die Spalte „Extrastunden“ in der Tabelle und den Hinweis
-  // unter dem Rechner anpassen.
-  var STUNDENSATZ = 4000, ANFAHRT = 550, STUNDEN_JE_EINSATZ = 1.5;
-  var CENT_JE_STUNDE = STUNDENSATZ + ANFAHRT / STUNDEN_JE_EINSATZ;
+  // Richtwert für die Stunden: 3 Stunden je 131 € (Entlastungsbetrag), wie in der App.
+  // Bei Änderung auch die Spalte „Extrastunden“ in der Tabelle anpassen.
+  var CENT_JE_STUNDE = 13100 / 3;
   var $ = function (id) { return document.getElementById(id); };
   var range = $('uwr-amount'), service = $('uwr-service');
   var share = 1; // gewählter Anteil am möglichen Höchstbetrag
