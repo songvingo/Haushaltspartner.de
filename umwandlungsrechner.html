@@ -123,13 +123,20 @@
     .uwr-lines dt { color:#d8f3dc; }
     .uwr-lines dd { margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums; }
     .uwr-lines .uwr-total dt,.uwr-lines .uwr-total dd { color:#fff;font-weight:800; }
+    .uwr-amount-hours { font-size:17px;font-weight:600;color:#2d6a4f;margin:2px 0 6px;font-variant-numeric:tabular-nums; }
+    .uwr-hours { margin-top:14px;padding:18px 20px 20px;border-radius:12px;background:#d8f3dc;color:#1b4332; }
+    .uwr-hours-lbl { font-size:17px;font-weight:700;color:#2d6a4f; }
+    .uwr-hours-num { font-size:clamp(28px,5vw,34px);font-weight:900;letter-spacing:-0.03em;line-height:1.2;margin:2px 0 6px;font-variant-numeric:tabular-nums; }
+    .uwr-hours-sub { font-size:17px;line-height:1.5; }
+    .uwr-hours-sub strong { white-space:nowrap; }
+    .uwr-hours-sub[hidden] { display:none; }
     .uwr-note { margin-top:14px;padding:13px 15px;border-radius:10px;background:rgba(255,255,255,0.1);font-size:16px;line-height:1.5; }
     .uwr-note[hidden] { display:none; }
-    .uwr-table { width:100%;min-width:700px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums; }
+    .uwr-table { width:100%;min-width:820px;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums; }
     .uwr-table th { background:#1b4332;color:#fff;font-weight:700;font-size:15px;padding:13px 12px;text-align:right;vertical-align:bottom; }
     .uwr-table td { padding:14px 12px;text-align:right;border-bottom:1px solid #e8f5ec;color:#2d4a3e;white-space:nowrap; }
     .uwr-table th:first-child,.uwr-table td:first-child { text-align:left; }
-    .uwr-table td:first-child,.uwr-table td:nth-child(3),.uwr-table td:last-child { font-weight:800;color:#1b4332; }
+    .uwr-table td:first-child,.uwr-table td:nth-child(3),.uwr-table td:nth-child(4),.uwr-table td:last-child { font-weight:800;color:#1b4332; }
     .uwr-table tr:last-child td { border-bottom:0; }
     .uwr-example { background:#f7fdf9;border:1px solid #d8f3dc;border-radius:16px;padding:28px 26px; }
     .uwr-example h3 { font-size:21px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:10px; }
@@ -352,6 +359,7 @@
         <div class="uwr-field">
           <label for="uwr-amount" class="uwr-label">2. Gewünschte Alltagshilfe im Monat</label>
           <output id="uwr-amount-out" for="uwr-amount" class="uwr-amount">318,40&nbsp;€</output>
+          <p class="uwr-amount-hours" id="uwr-amount-hours">ca. 7,3&nbsp;Stunden</p>
           <input type="range" id="uwr-amount" min="0" max="100" step="1" value="100">
           <div class="uwr-range-ends"><span>0&nbsp;€</span><span id="uwr-max">max. 318,40&nbsp;€</span></div>
         </div>
@@ -372,10 +380,15 @@
           <div><dt>Kürzung beim Pflegegeld</dt><dd id="uwr-cut">− 138,80&nbsp;€</dd></div>
           <div class="uwr-total"><dt>Mehr Leistung insgesamt</dt><dd id="uwr-gain">+ 179,60&nbsp;€</dd></div>
         </dl>
+        <div class="uwr-hours">
+          <p class="uwr-hours-lbl">Ihre Extrastunden im Monat</p>
+          <p class="uwr-hours-num" id="uwr-hours">ca. 7,3&nbsp;Stunden</p>
+          <p class="uwr-hours-sub" id="uwr-hours-sub">Jede Stunde kostet Sie nur <strong id="uwr-per-hour">ca. 19,00&nbsp;€</strong> von Ihrem Pflegegeld.</p>
+        </div>
         <p class="uwr-note" id="uwr-note"></p>
       </div>
     </div>
-    <p style="font-size:15px;color:#3b5748;margin-top:16px;text-align:center;line-height:1.6;">Beträge pro Monat nach SGB&nbsp;XI, gültig 2026 und 2027. Unverbindliche Berechnung, kleine Rundungsunterschiede sind möglich. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+    <p style="font-size:15px;color:#3b5748;margin-top:16px;text-align:center;line-height:1.6;">Beträge pro Monat nach SGB&nbsp;XI, gültig 2026 und 2027. Unverbindliche Berechnung, kleine Rundungsunterschiede sind möglich. Die Stunden sind Richtwerte: 131&nbsp;€ entsprechen bei uns rund 3&nbsp;Stunden Alltagshilfe, Fahrtkosten inklusive. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
   </div>
 </section>
 
@@ -399,16 +412,16 @@
     <div class="text-center mb-10">
       <span class="section-label">Übersicht</span>
       <h2 class="section-headline mt-1">Volle Umwandlung je Pflegegrad</h2>
-      <p class="text-[#3b5748] text-[20px] mt-4 max-w-2xl mx-auto leading-relaxed">So sieht es aus, wenn Sie die vollen 40&nbsp;% nutzen und kein Pflegedienst abrechnet. Alle Beträge pro Monat.</p>
+      <p class="text-[#3b5748] text-[20px] mt-4 max-w-2xl mx-auto leading-relaxed">So sieht es aus, wenn Sie die vollen 40&nbsp;% nutzen und kein Pflegedienst abrechnet. Alle Angaben pro Monat.</p>
     </div>
     <div style="background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 24px rgba(27,67,50,0.08);border:1px solid #e8f5ec;overflow-x:auto;-webkit-overflow-scrolling:touch;">
       <table class="uwr-table">
-        <thead><tr><th>Pflegegrad</th><th>Pflegesachleistung</th><th>Davon 40&nbsp;% für Alltagshilfe</th><th>Pflegegeld bisher</th><th>Kürzung</th><th>Pflegegeld danach</th></tr></thead>
+        <thead><tr><th>Pflegegrad</th><th>Pflegesachleistung</th><th>Davon 40&nbsp;% für Alltagshilfe</th><th>Extrastunden</th><th>Pflegegeld bisher</th><th>Kürzung</th><th>Pflegegeld danach</th></tr></thead>
         <tbody>
-          <tr><td>2</td><td>796&nbsp;€</td><td>318,40&nbsp;€</td><td>347&nbsp;€</td><td>− 138,80&nbsp;€</td><td>208,20&nbsp;€</td></tr>
-          <tr><td>3</td><td>1.497&nbsp;€</td><td>598,80&nbsp;€</td><td>599&nbsp;€</td><td>− 239,60&nbsp;€</td><td>359,40&nbsp;€</td></tr>
-          <tr><td>4</td><td>1.859&nbsp;€</td><td>743,60&nbsp;€</td><td>800&nbsp;€</td><td>− 320,00&nbsp;€</td><td>480,00&nbsp;€</td></tr>
-          <tr><td>5</td><td>2.299&nbsp;€</td><td>919,60&nbsp;€</td><td>990&nbsp;€</td><td>− 396,00&nbsp;€</td><td>594,00&nbsp;€</td></tr>
+          <tr><td>2</td><td>796&nbsp;€</td><td>318,40&nbsp;€</td><td>ca. 7,3</td><td>347&nbsp;€</td><td>− 138,80&nbsp;€</td><td>208,20&nbsp;€</td></tr>
+          <tr><td>3</td><td>1.497&nbsp;€</td><td>598,80&nbsp;€</td><td>ca. 13,7</td><td>599&nbsp;€</td><td>− 239,60&nbsp;€</td><td>359,40&nbsp;€</td></tr>
+          <tr><td>4</td><td>1.859&nbsp;€</td><td>743,60&nbsp;€</td><td>ca. 17</td><td>800&nbsp;€</td><td>− 320,00&nbsp;€</td><td>480,00&nbsp;€</td></tr>
+          <tr><td>5</td><td>2.299&nbsp;€</td><td>919,60&nbsp;€</td><td>ca. 21,1</td><td>990&nbsp;€</td><td>− 396,00&nbsp;€</td><td>594,00&nbsp;€</td></tr>
         </tbody>
       </table>
     </div>
@@ -504,12 +517,21 @@
     4: { s: 185900, g: 80000 },
     5: { s: 229900, g: 99000 }
   };
+  // Richtwert für die Stunden: 131 € = 3 Stunden, Fahrtkosten inklusive.
+  // Derselbe Satz wie in der Haushaltspartner-App – bei Preisänderung beide anpassen,
+  // dazu die Spalte „Extrastunden“ in der Tabelle und den Hinweis unter dem Rechner.
+  var CENT_JE_STUNDE = 13100 / 3;
   var $ = function (id) { return document.getElementById(id); };
   var range = $('uwr-amount'), service = $('uwr-service');
   var share = 1; // gewählter Anteil am möglichen Höchstbetrag
 
   function eur(cent) {
     return (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€';
+  }
+  function stunden(cent) {
+    var h = Math.round(cent / CENT_JE_STUNDE * 10) / 10;
+    if (!h) return '0\u00a0Stunden';
+    return 'ca. ' + h.toLocaleString('de-DE') + '\u00a0' + (h === 1 ? 'Stunde' : 'Stunden');
   }
   function parse(v) {
     v = v.replace(/[^\d.,]/g, '');
@@ -536,13 +558,20 @@
     var cut = before - after;
 
     $('uwr-amount-out').textContent = eur(help);
-    range.setAttribute('aria-valuetext', eur(help));
+    $('uwr-amount-hours').textContent = stunden(help);
+    range.setAttribute('aria-valuetext', eur(help) + ', ' + stunden(help));
     $('uwr-max').textContent = 'max. ' + eur(max);
     $('uwr-after').textContent = eur(after);
     $('uwr-before').textContent = eur(before);
     $('uwr-help').textContent = eur(help);
     $('uwr-cut').textContent = (cut ? '− ' : '') + eur(cut);
     $('uwr-gain').textContent = (help - cut ? '+ ' : '') + eur(help - cut);
+
+    // Kürzung je Stunde: hängt nur vom Pflegegrad ab, auf 10 Cent gerundet
+    var perHour = Math.round(CENT_JE_STUNDE * d.g / d.s / 10) * 10;
+    $('uwr-hours').textContent = stunden(help);
+    $('uwr-per-hour').textContent = 'ca. ' + eur(perHour);
+    $('uwr-hours-sub').hidden = !help;
 
     var note = '';
     if (max === 0) note = 'Ihr Pflegedienst schöpft die Pflegesachleistung bereits aus. Für eine Umwandlung bleibt nichts übrig.';
