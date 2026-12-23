@@ -47,10 +47,25 @@
     .city-card { display:block;background:#fff;border:1px solid #d1fae5;border-radius:12px;padding:18px 20px;text-decoration:none;transition:box-shadow 0.2s,transform 0.15s,border-color 0.2s; }
     .city-card:hover { box-shadow:0 8px 24px rgba(27,67,50,0.12);transform:translateY(-2px);border-color:#95d5b2; }
   </style>
+  <style id="reform-banner-css">
+    .reform-banner { display:flex; align-items:center; justify-content:center; gap:8px; height:42px; padding:0 16px; overflow:hidden; background:#d8f3dc; color:#1b4332; font-size:14px; font-weight:600; line-height:1.2; text-decoration:none; white-space:nowrap; transition:height .25s ease, background .2s ease; }
+    .reform-banner:hover { background:#b7e4c7; }
+    .reform-banner:focus-visible { outline:2px solid #1b4332; outline-offset:-4px; }
+    .reform-banner strong { font-weight:800; }
+    .reform-banner-more { display:none; }
+    .scrolled .reform-banner { height:0; visibility:hidden; }
+    body { padding-top:42px; }
+    @media (min-width:768px) { .reform-banner-more { display:inline; } }
+    @media (prefers-reduced-motion:reduce) { .reform-banner { transition:none; } }
+  </style>
 </head>
 <body>
 
 <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
+  <a href="blog/pflegereform-2027" class="reform-banner">
+    <span><strong>Pflegereform 2027:</strong> Das ändert sich<span class="reform-banner-more"> bei Entlastungsbetrag und Verhinderungspflege</span></span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
   <div class="max-w-7xl mx-auto px-5 lg:px-8">
     <div class="flex items-center justify-between h-[70px]">
       <a href="/" aria-label="Haushaltspartner – Startseite">
