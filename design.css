@@ -201,6 +201,18 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
   .hero-raster > .bild-blatt { max-width: 500px; }
 }
 
+/* Handy und Tablet: Bild steht über dem Text. Die Reihenfolge im Code bleibt (Überschrift zuerst).
+   Die Bildgröße richtet sich nach der Bildschirmhöhe, damit die Überschrift ohne Scrollen sichtbar ist. */
+@media (max-width: 1023px) {
+  .bild-oben, .hero-raster > .bild { order: -1; }
+  .hero-raster { gap: 34px; }
+  .hero-raster > .bild { max-width: clamp(210px, 37vh, 330px); }
+  .seitenkopf > .py-16, .seitenkopf > .pt-10 { padding-top: 22px; }
+  .seitenkopf a[href="/"].mb-8 { margin-bottom: 18px; }
+  .seitenkopf .bild-oben .bild { max-width: clamp(240px, 43vh, 440px); margin-inline: auto; }
+  .start-hero > .pt-14 { padding-top: 26px; }
+}
+
 /* ── Startseite: Einstieg ── */
 /* unten weiß auslaufend, dort schließt die Krankenkassen-Leiste an */
 .start-hero {
@@ -227,12 +239,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 .hero-badge-kasse { border-radius: 999px; padding: 10px 22px 10px 10px; }
 .hero-badge-kasse .hbk-icon { width: 44px; height: 44px; border-radius: 50%; }
 .hero-badge-kasse .hbk-text { font-size: 17px; }
+@media (max-width: 1023px) {
+  .start-bild { max-width: clamp(224px, 38vh, 400px); aspect-ratio: 1.16; border-radius: 50% 50% 34px 34px / 58% 58% 34px 34px; }
+}
 @media (max-width: 640px) {
-  .start-bild { max-width: 340px; }
-  .start-bild .hero-badge-kasse { left: -8px; padding: 7px 16px 7px 7px; }
+  .start-bild .hero-badge-kasse { top: -2%; left: -14px; padding: 6px 14px 6px 6px; }
   .hero-badge-kasse .hbk-icon { width: 34px; height: 34px; }
   .hero-badge-kasse .hbk-text { font-size: 15px; }
-  .start-ort { bottom: 18px; padding: 11px 18px; font-size: 16px; }
+  .start-ort { right: -14px; bottom: -8px; padding: 10px 17px; font-size: 16px; }
 }
 
 /* ── Startseite: 3 Schritte ── */
@@ -304,6 +318,30 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 .stat-number { font-size: clamp(52px, 7vw, 76px); font-weight: 850; letter-spacing: -0.03em; }
 .region-chip { font-size: 17px; font-weight: 650; padding: 9px 18px; }
+/* Ortsnamen am Handy: immer zwei gleich breite Spalten, am Tablet vier */
+@media (max-width: 1023px) {
+  .orte-raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .orte-raster > a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 4px;
+    font-size: clamp(13px, 4.05vw, 17px);
+    line-height: 1.2;
+    text-align: center;
+    white-space: nowrap;
+  }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .orte-raster { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .orte-raster > a { font-size: 16px; }
+  .grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sm\:grid-cols-3 > .city-card { padding-left: 12px; padding-right: 12px; }
+}
+@media (min-width: 640px) and (max-width: 759px) {
+  .grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 .zitat { font-size: clamp(20px, 2.3vw, 27px); font-weight: 600; line-height: 1.45; color: #fff; }
 .testimonial-card { border-radius: 30px 30px 30px 6px; padding: 32px; border-color: transparent; box-shadow: 0 10px 34px rgba(27,67,50,0.1); }
 #testimonial-viewport { padding: 6px 0 40px; margin-bottom: -26px; }
