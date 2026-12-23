@@ -131,9 +131,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
     radial-gradient(58% 90% at 4% 92%, rgba(82,183,136,0.42) 0%, rgba(82,183,136,0) 70%),
     #1b4332;
 }
-.grund-mittel {
-  background: linear-gradient(100deg, #1b4332 0%, #2d6a4f 60%, #357a5b 100%);
-}
 
 /* ── Wellen zwischen den Abschnitten ── */
 .welle-unten, .welle-oben { position: relative; }
@@ -316,7 +313,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 @media (min-width: 1024px) {
   .vorteile-raster { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: 88px; align-items: center; }
 }
-.stat-number { font-size: clamp(52px, 7vw, 76px); font-weight: 850; letter-spacing: -0.03em; }
 .region-chip { font-size: 17px; font-weight: 650; padding: 9px 18px; }
 /* Ortsnamen am Handy: immer zwei gleich breite Spalten, am Tablet vier */
 @media (max-width: 1023px) {
