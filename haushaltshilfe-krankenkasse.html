@@ -33,7 +33,7 @@
       {"@type": "Question", "name": "Was kostet mich die Haushaltshilfe der Krankenkasse?",
        "acceptedAnswer": {"@type": "Answer", "text": "Volljährige zahlen eine gesetzliche Zuzahlung von zehn Prozent der Kosten pro Kalendertag, mindestens f\u00fcnf und h\u00f6chstens zehn Euro t\u00e4glich. Bei einer Haushaltshilfe nach \u00a724h SGB V wegen Schwangerschaft oder Entbindung entf\u00e4llt die Zuzahlung."}},
       {"@type": "Question", "name": "Was ist der Unterschied zwischen Krankenkasse und Pflegekasse?",
-       "acceptedAnswer": {"@type": "Answer", "text": "Die Krankenkasse zahlt nach \u00a738 SGB V vor\u00fcbergehend bei einem akuten Anlass wie Operation, schwerer Krankheit oder Geburt, und zwar ohne Pflegegrad. Die Pflegekasse zahlt nach \u00a745b SGB XI dauerhaft, setzt daf\u00fcr aber einen anerkannten Pflegegrad 1 bis 5 voraus."}},
+       "acceptedAnswer": {"@type": "Answer", "text": "Die Krankenkasse zahlt nach \u00a738 SGB V vor\u00fcbergehend bei einem akuten Anlass wie Operation, schwerer Krankheit oder Geburt, und zwar ohne Pflegegrad. Die Pflegekasse zahlt nach \u00a745b SGB XI dauerhaft, setzt dafür aber einen anerkannten Pflegegrad 2 bis 5 voraus."}},
       {"@type": "Question", "name": "Bietet Haushaltspartner eine Haushaltshilfe nach \u00a738 SGB V an?",
        "acceptedAnswer": {"@type": "Answer", "text": "Nein. Haushaltspartner ist ein nach \u00a745b SGB XI anerkannter Anbieter und rechnet \u00fcber die Pflegekasse ab. F\u00fcr eine Haushaltshilfe nach \u00a738 SGB V nennt Ihnen Ihre Krankenkasse zugelassene Leistungserbringer. Wenn ein Pflegegrad vorliegt oder absehbar ist, k\u00f6nnen wir hingegen sofort unterst\u00fctzen."}}
     ]
@@ -84,6 +84,7 @@
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
+            <a href="umwandlungsrechner" class="nav-dropdown-item">Umwandlungsrechner</a>
             <a href="pflegegrad-check" class="nav-dropdown-item">Pflegegrad-Check</a>
             <a href="formulare" class="nav-dropdown-item">Formulare</a>
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
@@ -114,6 +115,7 @@
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
           <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
           <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
           <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
           <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
           <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
@@ -210,7 +212,7 @@
           <tr style="border-bottom:1px solid #d1fae5;background:#f7fdfa;">
             <td style="padding:12px 14px;font-weight:700;color:#1b4332;">Pflegegrad n&ouml;tig?</td>
             <td style="padding:12px 14px;color:#2d4a3e;">Nein</td>
-            <td style="padding:12px 14px;color:#2d4a3e;">Ja, Pflegegrad 1 bis 5</td>
+            <td style="padding:12px 14px;color:#2d4a3e;">Ja, Pflegegrad 2 bis 5 (Pflegegrad&nbsp;1 nur übergangsweise)</td>
           </tr>
           <tr style="border-bottom:1px solid #d1fae5;">
             <td style="padding:12px 14px;font-weight:700;color:#1b4332;">Anlass</td>
@@ -225,7 +227,7 @@
           <tr style="border-bottom:1px solid #d1fae5;">
             <td style="padding:12px 14px;font-weight:700;color:#1b4332;">Umfang</td>
             <td style="padding:12px 14px;color:#2d4a3e;">Nach Bewilligung der Kasse</td>
-            <td style="padding:12px 14px;color:#2d4a3e;">Bis zu 131 &euro; im Monat</td>
+            <td style="padding:12px 14px;color:#2d4a3e;">Bis zu 393&nbsp;€ pro Quartal</td>
           </tr>
           <tr style="background:#f7fdfa;">
             <td style="padding:12px 14px;font-weight:700;color:#1b4332;">Rechnet Haushaltspartner ab?</td>

@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Umwandlungsrechner § 45a: Pflegegeld berechnen | Haushaltspartner</title>
+  <meta name="description" content="40 % der Pflegesachleistung für Alltagshilfe nutzen: Der Rechner zeigt je Pflegegrad, wie stark das Pflegegeld gekürzt wird und wie viel Ihnen bleibt.">
+  <link rel="canonical" href="https://haushaltspartner.de/umwandlungsrechner">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Umwandlungsrechner § 45a: Pflegegeld berechnen | Haushaltspartner">
+  <meta property="og:description" content="40 % der Pflegesachleistung für Alltagshilfe nutzen: Der Rechner zeigt je Pflegegrad, wie stark das Pflegegeld gekürzt wird und wie viel Ihnen bleibt.">
+  <meta property="og:url" content="https://haushaltspartner.de/umwandlungsrechner">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="tailwind.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Roboto, sans-serif; background: #fff; color: #1a2e23; -webkit-font-smoothing: antialiased; }
+    #navbar { transition: background 0.3s ease, box-shadow 0.3s ease; }
+    #navbar.scrolled { background: #1b4332 !important; box-shadow: 0 2px 24px rgba(0,0,0,0.25); }
+    .btn-gold { display:inline-flex;align-items:center;gap:8px;background:#8739f4;color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;transition:background 0.2s ease,transform 0.15s ease;letter-spacing:-0.01em; }
+    .btn-gold:hover { background:#6b25c5;transform:translateY(-1px); }
+    .btn-outline-green { display:inline-flex;align-items:center;gap:8px;background:transparent;color:#1b4332;font-weight:700;padding:13px 28px;border-radius:6px;border:2px solid #2d6a4f;text-decoration:none;transition:background 0.2s,transform 0.15s;letter-spacing:-0.01em; }
+    .btn-outline-green:hover { background:#f0faf2;transform:translateY(-1px); }
+    .section-label { display:inline-block;font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:#40916c;margin-bottom:12px; }
+    .section-headline { font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#1b4332; }
+    footer { font-weight: 500; }
+    footer a { transition: color 0.2s; }
+    footer a:hover { color: #95d5b2; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #f0faf2; }
+    ::-webkit-scrollbar-thumb { background: #40916c; border-radius: 3px; }
+    #mobile-menu { display: none; }
+    #mobile-menu.open { display: block; }
+    @keyframes wa-wiggle {
+      0%       { transform: rotate(0deg); }
+      2%       { transform: rotate(-15deg); }
+      4%       { transform: rotate(15deg); }
+      6%       { transform: rotate(-10deg); }
+      8%       { transform: rotate(10deg); }
+      10%      { transform: rotate(-5deg); }
+      12%      { transform: rotate(5deg); }
+      14%,100% { transform: rotate(0deg); }
+    }
+    @keyframes wa-intro {
+      0%, 55% { width: 155px; border-radius: 28px; }
+      100%    { width: 56px;  border-radius: 50%; }
+    }
+    @keyframes wa-text-out {
+      0%, 40%   { opacity: 1; max-width: 90px; margin-left: 6px; }
+      90%, 100% { opacity: 0; max-width: 0;    margin-left: 0; }
+    }
+    .wa-float {
+      width: 56px; height: 56px; border-radius: 50%; overflow: hidden;
+      animation: wa-intro 2.5s ease-in-out both, wa-wiggle 5s ease-in-out 6s infinite;
+    }
+    .wa-float:hover { animation-play-state: paused; }
+    .wa-float-text {
+      color: white; font-weight: 700; font-size: 14px; white-space: nowrap; overflow: hidden;
+      animation: wa-text-out 2.5s ease-in-out forwards;
+    }
+      /* ── Nav Dropdown ── */
+    .nav-dropdown { position: relative; }
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1b4332;
+      border-radius: 10px;
+      padding: 6px;
+      min-width: 210px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      border: 1px solid rgba(255,255,255,0.12);
+      z-index: 200;
+    }
+    .nav-dropdown-menu.open { display: block; }
+    .nav-dropdown-item {
+      display: block;
+      padding: 10px 14px;
+      color: #95d5b2;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 6px;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+    .nav-dropdown-item:hover { background: rgba(255,255,255,0.1); color: #fff; }
+  
+    /* ── Umwandlungsrechner ── */
+    .uwr-card { display:grid;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 4px 24px rgba(27,67,50,0.1);border:1px solid #d8f3dc; }
+    @media (min-width:900px) { .uwr-card { grid-template-columns:1.1fr 1fr; } }
+    .uwr-inputs { padding:28px 22px; }
+    .uwr-result { background:#1b4332;color:#fff;padding:28px 22px; }
+    @media (min-width:640px) { .uwr-inputs,.uwr-result { padding:38px 36px; } }
+    .uwr-field { border:0;padding:0;margin:0 0 32px;min-width:0; }
+    .uwr-field legend,.uwr-label { display:block;font-size:16px;font-weight:700;color:#1b4332;margin-bottom:12px;padding:0; }
+    .uwr-hint { font-size:13px;color:#4a7c63;line-height:1.5;margin-top:10px; }
+    .uwr-grades { display:grid;grid-template-columns:repeat(4,1fr);gap:10px; }
+    .uwr-grades input { position:absolute;opacity:0;width:1px;height:1px; }
+    .uwr-grades label { position:relative;cursor:pointer; }
+    .uwr-grades span { display:flex;align-items:center;justify-content:center;height:54px;border:2px solid #d8f3dc;border-radius:10px;font-size:20px;font-weight:800;color:#1b4332;transition:background 0.15s,border-color 0.15s; }
+    .uwr-grades label:hover span { border-color:#74c69d; }
+    .uwr-grades input:checked + span { background:#1b4332;border-color:#1b4332;color:#fff; }
+    .uwr-grades input:focus-visible + span,.uwr-money input:focus-visible,#uwr-amount:focus-visible { outline:3px solid #8739f4;outline-offset:2px; }
+    .uwr-amount { display:block;font-size:30px;font-weight:900;letter-spacing:-0.03em;color:#1b4332;font-variant-numeric:tabular-nums; }
+    #uwr-amount { width:100%;height:32px;accent-color:#2d6a4f;cursor:pointer;display:block; }
+    #uwr-amount:disabled { cursor:not-allowed;opacity:0.5; }
+    .uwr-range-ends { display:flex;justify-content:space-between;font-size:13px;color:#4a7c63; }
+    .uwr-money { position:relative;max-width:220px; }
+    .uwr-money input { width:100%;height:50px;border:2px solid #d8f3dc;border-radius:10px;padding:0 38px 0 14px;font-size:17px;font-weight:600;color:#1b4332;font-family:inherit;background:#fff; }
+    .uwr-money span { position:absolute;right:15px;top:50%;transform:translateY(-50%);color:#4a7c63;font-weight:700; }
+    .uwr-result-lbl { font-size:15px;font-weight:700;color:#95d5b2; }
+    .uwr-result-num { font-size:clamp(42px,8vw,58px);font-weight:900;letter-spacing:-0.04em;line-height:1.1;margin:6px 0;font-variant-numeric:tabular-nums; }
+    .uwr-result-sub { font-size:15px;color:#b7e4c7; }
+    .uwr-lines { margin:28px 0 0; }
+    .uwr-lines div { display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-top:1px solid rgba(255,255,255,0.16);font-size:15px; }
+    .uwr-lines dt { color:#d8f3dc; }
+    .uwr-lines dd { margin:0;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums; }
+    .uwr-lines .uwr-total dt,.uwr-lines .uwr-total dd { color:#fff;font-weight:800; }
+    .uwr-note { margin-top:14px;padding:13px 15px;border-radius:10px;background:rgba(255,255,255,0.1);font-size:14px;line-height:1.5; }
+    .uwr-note[hidden] { display:none; }
+    .uwr-table { width:100%;min-width:700px;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums; }
+    .uwr-table th { background:#1b4332;color:#fff;font-weight:700;font-size:13.5px;padding:13px 12px;text-align:right;vertical-align:bottom; }
+    .uwr-table td { padding:14px 12px;text-align:right;border-bottom:1px solid #e8f5ec;color:#2d4a3e;white-space:nowrap; }
+    .uwr-table th:first-child,.uwr-table td:first-child { text-align:left; }
+    .uwr-table td:first-child,.uwr-table td:nth-child(3),.uwr-table td:last-child { font-weight:800;color:#1b4332; }
+    .uwr-table tr:last-child td { border-bottom:0; }
+    .uwr-example { background:#f7fdf9;border:1px solid #d8f3dc;border-radius:16px;padding:28px 26px; }
+    .uwr-example h3 { font-size:19px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin-bottom:10px; }
+    .uwr-example p { font-size:15px;line-height:1.65;color:#4a7c63;margin-bottom:14px; }
+    .uwr-example ul { list-style:none;padding:0;margin:0; }
+    .uwr-example li { display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid #d8f3dc;font-size:14.5px;color:#2d4a3e; }
+    .uwr-example li strong { white-space:nowrap;color:#1b4332; }
+    .uwr-text p,.uwr-text li { font-size:16.5px;line-height:1.75;color:#3d6350; }
+    .uwr-text p { margin-bottom:1rem; }
+    .uwr-text h3 { font-size:20px;font-weight:800;color:#1b4332;letter-spacing:-0.02em;margin:2rem 0 0.6rem; }
+    .uwr-text ul { padding-left:1.3rem;list-style:disc;margin-top:1.25rem; }
+    .uwr-text li { margin-bottom:0.7rem; }
+    .uwr-text strong { color:#1b4332; }
+    .uwr-text a { color:#2d6a4f;font-weight:700;text-decoration:underline; }
+  </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://haushaltspartner.de/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Umwandlungsrechner"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Wird der Entlastungsbetrag durch die Umwandlung gekürzt?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Entlastungsbetrag und Umwandlungsanspruch sind voneinander unabhängig. Sie können beides nebeneinander nutzen."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Muss ich die vollen 40 % umwandeln?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Sie wandeln nur so viel um, wie Sie brauchen. Das Pflegegeld sinkt nur im selben Verhältnis."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was ist, wenn ich gar kein Pflegegeld bekomme?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dann gibt es auch nichts zu kürzen. Entscheidend ist nur, dass Ihr Pflegedienst die Pflegesachleistung nicht vollständig verbraucht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich mir den umgewandelten Betrag auszahlen lassen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Er ist an anerkannte Angebote zur Unterstützung im Alltag gebunden. Die Kasse erstattet nur nachgewiesene Kosten."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Gilt der Umwandlungsanspruch auch bei Pflegegrad 1?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein, er beginnt ab Pflegegrad 2."
+      }
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-[#1b4332]" role="navigation" aria-label="Hauptnavigation">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="flex items-center justify-between h-[70px]">
+      <a href="/" aria-label="Haushaltspartner – Startseite">
+        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner – Haushaltshilfe & Alltagshilfe Hannover" class="w-auto" style="height:44px;">
+      </a>
+      <div class="hidden lg:flex items-center gap-8">
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Leistungen<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="nav-dropdown-menu">
+            <a href="leistungen" class="nav-dropdown-item">Alle Leistungen</a>
+            <a href="fensterputzservice" class="nav-dropdown-item">Fensterputzservice</a>
+          </div>
+        </div>
+        <div class="nav-dropdown">
+          <button class="nav-dropdown-toggle text-[#95d5b2] hover:text-white text-sm font-600 transition-colors flex items-center gap-1" style="background:none;border:none;cursor:pointer;font-family:inherit;padding:0;" aria-expanded="false">Pflegekasse<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.7;margin-top:1px;"><polyline points="6 9 12 15 18 9"/></svg></button>
+          <div class="nav-dropdown-menu">
+            <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
+            <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
+            <a href="umwandlungsrechner" class="nav-dropdown-item">Umwandlungsrechner</a>
+            <a href="pflegegrad-check" class="nav-dropdown-item">Pflegegrad-Check</a>
+            <a href="formulare" class="nav-dropdown-item">Formulare</a>
+            <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
+          </div>
+        </div>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white text-sm font-600 transition-colors">Kontakt</a>
+      </div>
+      <div class="hidden lg:flex items-center gap-4">
+        <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm hover:text-[#95d5b2] transition-colors"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+        <a href="/#kontakt" class="btn-gold text-sm py-2.5 px-5">Kostenlos anfragen</a>
+      </div>
+      <button id="menu-toggle" class="lg:hidden text-white p-2 -mr-2 rounded-md hover:bg-white/10 transition-colors" aria-label="Menü öffnen" aria-expanded="false">
+        <svg id="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <svg id="menu-icon-close" class="hidden" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="lg:hidden border-t border-white/10 py-4">
+      <div class="flex flex-col gap-1">
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Leistungen<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mobile-acc-content" style="display:none;padding-left:10px;">
+          <a href="leistungen" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Alle Leistungen</a>
+          <a href="fensterputzservice" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Fensterputzservice</a>
+        </div>
+        <button class="mobile-acc-toggle text-[#95d5b2] text-sm font-600 py-3 px-3 rounded-md transition-colors w-full text-left flex items-center justify-between hover:text-white hover:bg-white/5" style="background:none;border:none;cursor:pointer;font-family:inherit;">Pflegekasse<svg class="mobile-acc-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="transition:transform 0.2s;flex-shrink:0;"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="mobile-acc-content" style="display:none;padding-left:10px;">
+          <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
+          <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
+          <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
+          <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
+          <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
+        </div>
+        <a href="ueber-uns" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Über uns</a>
+        <a href="karriere" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Karriere</a>
+        <a href="blog" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Blog</a>
+        <a href="/#kontakt" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-3 px-3 rounded-md transition-colors mobile-nav-link">Kontakt</a>
+        <div class="pt-3 border-t border-white/10 mt-1 flex flex-col gap-3">
+          <a href="tel:+4951092638603" class="flex items-center gap-2 text-white font-700 text-sm"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a>
+          <a href="/#kontakt" class="btn-gold text-sm py-3 text-center">Kostenlos anfragen</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+
+<!-- PAGE HERO -->
+<section class="bg-[#1b4332] pt-[70px] pb-16 lg:pb-20 overflow-hidden" style="position:relative;">
+  <div class="relative max-w-7xl mx-auto px-5 lg:px-8 pt-10">
+    <a href="/" class="inline-flex items-center gap-2 text-[#95d5b2] hover:text-white text-sm font-600 transition-colors mb-8">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      Zurück zur Startseite
+    </a>
+    <div class="max-w-3xl">
+      <span class="section-label" style="color:#95d5b2;">Umwandlungsanspruch · §&nbsp;45a SGB&nbsp;XI</span>
+      <h1 style="font-size:clamp(30px,5vw,56px);font-weight:900;line-height:1.08;letter-spacing:-0.04em;color:#fff;" class="mt-2 mb-5">
+        Mehr Alltagshilfe:<br><span style="color:#74c69d;">Wie viel Pflegegeld bleibt?</span>
+      </h1>
+      <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8 max-w-2xl">
+        Ab Pflegegrad&nbsp;2 können Sie bis zu <strong class="text-white">40&nbsp;% der Pflegesachleistung</strong> für Haushaltshilfe und Alltagsbegleitung nutzen. Dafür sinkt Ihr Pflegegeld. Der Rechner zeigt Ihnen sofort, um wie viel.
+      </p>
+      <a href="#rechner" class="btn-gold">Zum Rechner</a>
+    </div>
+  </div>
+</section>
+
+<!-- RECHNER -->
+<section id="rechner" class="bg-[#f0faf2] py-16 lg:py-24" style="scroll-margin-top:60px;">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="section-label">Rechner</span>
+      <h2 class="section-headline mt-1">Ihr Pflegegeld nach der Umwandlung</h2>
+    </div>
+
+    <div class="uwr-card">
+      <div class="uwr-inputs">
+        <fieldset class="uwr-field">
+          <legend>1. Ihr Pflegegrad</legend>
+          <div class="uwr-grades">
+            <label><input type="radio" name="uwr-pg" value="2" checked><span>2</span></label>
+            <label><input type="radio" name="uwr-pg" value="3"><span>3</span></label>
+            <label><input type="radio" name="uwr-pg" value="4"><span>4</span></label>
+            <label><input type="radio" name="uwr-pg" value="5"><span>5</span></label>
+          </div>
+          <p class="uwr-hint">Bei Pflegegrad&nbsp;1 gibt es keinen Umwandlungsanspruch.</p>
+        </fieldset>
+
+        <div class="uwr-field">
+          <label for="uwr-amount" class="uwr-label">2. Gewünschte Alltagshilfe im Monat</label>
+          <output id="uwr-amount-out" for="uwr-amount" class="uwr-amount">318,40&nbsp;€</output>
+          <input type="range" id="uwr-amount" min="0" max="100" step="1" value="100">
+          <div class="uwr-range-ends"><span>0&nbsp;€</span><span id="uwr-max">max. 318,40&nbsp;€</span></div>
+        </div>
+
+        <div class="uwr-field" style="margin-bottom:0;">
+          <label for="uwr-service" class="uwr-label">3. Kosten für Ihren Pflegedienst im Monat</label>
+          <div class="uwr-money"><input type="text" id="uwr-service" inputmode="decimal" placeholder="0" autocomplete="off" aria-describedby="uwr-service-hint"><span aria-hidden="true">€</span></div>
+          <p class="uwr-hint" id="uwr-service-hint">Nur ausfüllen, wenn ein Pflegedienst über die Pflegesachleistung abrechnet. Sonst leer lassen.</p>
+        </div>
+      </div>
+
+      <div class="uwr-result" aria-live="polite">
+        <p class="uwr-result-lbl">Pflegegeld, das Ihnen bleibt</p>
+        <p class="uwr-result-num" id="uwr-after">208,20&nbsp;€</p>
+        <p class="uwr-result-sub">im Monat, statt bisher <span id="uwr-before">347,00&nbsp;€</span></p>
+        <dl class="uwr-lines">
+          <div><dt>Alltagshilfe, die Sie erhalten</dt><dd id="uwr-help">318,40&nbsp;€</dd></div>
+          <div><dt>Kürzung beim Pflegegeld</dt><dd id="uwr-cut">− 138,80&nbsp;€</dd></div>
+          <div class="uwr-total"><dt>Mehr Leistung insgesamt</dt><dd id="uwr-gain">+ 179,60&nbsp;€</dd></div>
+        </dl>
+        <p class="uwr-note" id="uwr-note"></p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#4a7c63;margin-top:16px;text-align:center;line-height:1.6;">Beträge pro Monat nach SGB&nbsp;XI, gültig 2026 und 2027. Unverbindliche Berechnung, kleine Rundungsunterschiede sind möglich. Ihre Eingaben bleiben auf Ihrem Gerät.</p>
+  </div>
+</section>
+
+<!-- ERKLÄRUNG -->
+<section class="bg-white py-16 lg:py-24">
+  <div class="max-w-3xl mx-auto px-5 lg:px-8 uwr-text">
+    <span class="section-label">So funktioniert es</span>
+    <h2 class="section-headline mt-1 mb-6">Was ist der Umwandlungsanspruch?</h2>
+    <p>Ab Pflegegrad&nbsp;2 stellt die Pflegekasse jeden Monat einen Betrag für einen ambulanten Pflegedienst bereit, die sogenannte <strong>Pflegesachleistung</strong>. Viele Familien brauchen aber keinen Pflegedienst, sondern Hilfe im Haushalt oder Begleitung im Alltag.</p>
+    <p>Genau dafür gibt es den Umwandlungsanspruch: Bis zu <strong>40&nbsp;%</strong> der Pflegesachleistung dürfen Sie für anerkannte Angebote zur Unterstützung im Alltag verwenden, solange Sie diesen Teil nicht für einen Pflegedienst brauchen.</p>
+
+    <h3>Warum wird das Pflegegeld gekürzt?</h3>
+    <p>Pflegegeld und Pflegesachleistung hängen zusammen. Nutzen Sie einen Teil der Sachleistung, sinkt das Pflegegeld um denselben Prozentsatz. Wer die vollen 40&nbsp;% umwandelt, erhält also noch 60&nbsp;% seines Pflegegeldes.</p>
+    <p>Unterm Strich ist die Leistung trotzdem höher: Für jeden Euro Alltagshilfe verzichten Sie je nach Pflegegrad auf etwa 40 bis 44&nbsp;Cent Pflegegeld. Das Pflegegeld ist dafür frei verfügbar, die umgewandelte Leistung nur für Alltagshilfe.</p>
+  </div>
+</section>
+
+<!-- TABELLE -->
+<section class="bg-[#f0faf2] py-16 lg:py-24">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="section-label">Übersicht</span>
+      <h2 class="section-headline mt-1">Volle Umwandlung je Pflegegrad</h2>
+      <p class="text-[#4a7c63] text-lg mt-4 max-w-2xl mx-auto leading-relaxed">So sieht es aus, wenn Sie die vollen 40&nbsp;% nutzen und kein Pflegedienst abrechnet. Alle Beträge pro Monat.</p>
+    </div>
+    <div style="background:#fff;border-radius:16px;padding:12px;box-shadow:0 4px 24px rgba(27,67,50,0.08);border:1px solid #e8f5ec;overflow-x:auto;-webkit-overflow-scrolling:touch;">
+      <table class="uwr-table">
+        <thead><tr><th>Pflegegrad</th><th>Pflegesach&shy;leistung</th><th>Davon 40&nbsp;% für Alltagshilfe</th><th>Pflegegeld bisher</th><th>Kürzung</th><th>Pflegegeld danach</th></tr></thead>
+        <tbody>
+          <tr><td>2</td><td>796&nbsp;€</td><td>318,40&nbsp;€</td><td>347&nbsp;€</td><td>− 138,80&nbsp;€</td><td>208,20&nbsp;€</td></tr>
+          <tr><td>3</td><td>1.497&nbsp;€</td><td>598,80&nbsp;€</td><td>599&nbsp;€</td><td>− 239,60&nbsp;€</td><td>359,40&nbsp;€</td></tr>
+          <tr><td>4</td><td>1.859&nbsp;€</td><td>743,60&nbsp;€</td><td>800&nbsp;€</td><td>− 320,00&nbsp;€</td><td>480,00&nbsp;€</td></tr>
+          <tr><td>5</td><td>2.299&nbsp;€</td><td>919,60&nbsp;€</td><td>990&nbsp;€</td><td>− 396,00&nbsp;€</td><td>594,00&nbsp;€</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- BEISPIELE -->
+<section class="bg-white py-16 lg:py-24">
+  <div class="max-w-5xl mx-auto px-5 lg:px-8">
+    <div class="text-center mb-10">
+      <span class="section-label">Rechenbeispiele</span>
+      <h2 class="section-headline mt-1">So rechnet die Pflegekasse</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      <div class="uwr-example">
+        <h3>Pflegegrad 3, nur Pflegegeld</h3>
+        <p>Eine Tochter pflegt ihre Mutter. Die Familie möchte im Monat Alltagshilfe für 300&nbsp;€ nutzen.</p>
+        <ul>
+          <li><span>Anteil an der Sachleistung (300 von 1.497&nbsp;€)</span><strong>20,04&nbsp;%</strong></li>
+          <li><span>Kürzung (20,04&nbsp;% von 599&nbsp;€)</span><strong>− 120,04&nbsp;€</strong></li>
+          <li><span>Pflegegeld danach</span><strong>478,96&nbsp;€</strong></li>
+        </ul>
+      </div>
+      <div class="uwr-example">
+        <h3>Pflegegrad 3 mit Pflegedienst</h3>
+        <p>Ein Pflegedienst nutzt bereits die Hälfte der Sachleistung (748,50&nbsp;€). Dazu kommt Alltagshilfe für 299,40&nbsp;€.</p>
+        <ul>
+          <li><span>Genutzte Sachleistung (50&nbsp;% + 20&nbsp;%)</span><strong>70&nbsp;%</strong></li>
+          <li><span>Pflegegeld vorher (50&nbsp;% von 599&nbsp;€)</span><strong>299,50&nbsp;€</strong></li>
+          <li><span>Pflegegeld danach (30&nbsp;% von 599&nbsp;€)</span><strong>179,70&nbsp;€</strong></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GUT ZU WISSEN -->
+<section class="bg-[#f0faf2] py-16 lg:py-24">
+  <div class="max-w-3xl mx-auto px-5 lg:px-8 uwr-text">
+    <span class="section-label">Gut zu wissen</span>
+    <h2 class="section-headline mt-1 mb-6">Erst den Entlastungsbetrag nutzen</h2>
+    <p>Der <a href="entlastungsbetrag">Entlastungsbetrag</a> von bis zu 393&nbsp;€ pro Quartal (131&nbsp;€ im Monat) kürzt Ihr Pflegegeld nicht. Deshalb lohnt es sich meist, ihn zuerst auszuschöpfen und nur den zusätzlichen Bedarf umzuwandeln. Beides ist gleichzeitig möglich.</p>
+    <ul>
+      <li><strong>Kein Antrag vorab:</strong> Die Umwandlung müssen Sie nicht vorher beantragen. Die Pflegekasse erstattet die Kosten gegen Rechnung.</li>
+      <li><strong>Pflegedienst zuerst:</strong> Rechnet ein Pflegedienst ab, wird sein Anteil vorrangig abgezogen. Umwandeln lässt sich nur, was übrig bleibt.</li>
+      <li><strong>Verrechnung:</strong> Wurde für den Monat schon zu viel Pflegegeld überwiesen, zieht die Kasse den Unterschied von der Erstattung ab.</li>
+      <li><strong>Monat für Monat:</strong> Die 40&nbsp;% gelten je Kalendermonat und lassen sich nicht ansparen.</li>
+      <li><strong>Beratungsbesuch:</strong> Der regelmäßige Beratungsbesuch, den Sie vom Pflegegeld kennen, ist auch bei der Umwandlung Pflicht.</li>
+      <li><strong>Pflegereform 2027:</strong> Der Umwandlungsanspruch sollte entfallen, bleibt aber erhalten. Mehr dazu in unserem Beitrag zur <a href="blog/pflegereform-2027">Pflegereform 2027</a>.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="bg-white py-16 lg:py-24">
+  <div class="max-w-3xl mx-auto px-5 lg:px-8 uwr-text">
+    <span class="section-label">Häufige Fragen</span>
+    <h2 class="section-headline mt-1 mb-6">Fragen zur Umwandlung</h2>
+    <h3>Wird der Entlastungsbetrag durch die Umwandlung gekürzt?</h3>
+    <p>Nein. Entlastungsbetrag und Umwandlungsanspruch sind voneinander unabhängig. Sie können beides nebeneinander nutzen.</p>
+    <h3>Muss ich die vollen 40&nbsp;% umwandeln?</h3>
+    <p>Nein. Sie wandeln nur so viel um, wie Sie brauchen. Das Pflegegeld sinkt nur im selben Verhältnis.</p>
+    <h3>Was ist, wenn ich gar kein Pflegegeld bekomme?</h3>
+    <p>Dann gibt es auch nichts zu kürzen. Entscheidend ist nur, dass Ihr Pflegedienst die Pflegesachleistung nicht vollständig verbraucht.</p>
+    <h3>Kann ich mir den umgewandelten Betrag auszahlen lassen?</h3>
+    <p>Nein. Er ist an anerkannte Angebote zur Unterstützung im Alltag gebunden. Die Kasse erstattet nur nachgewiesene Kosten.</p>
+    <h3>Gilt der Umwandlungsanspruch auch bei Pflegegrad&nbsp;1?</h3>
+    <p>Nein, er beginnt ab Pflegegrad&nbsp;2.</p>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="bg-[#1b4332] py-16 lg:py-20">
+  <div class="max-w-3xl mx-auto px-5 lg:px-8 text-center">
+    <span class="section-label" style="color:#95d5b2;">Persönliche Beratung</span>
+    <h2 style="font-size:clamp(26px,3.5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-0.03em;color:#fff;" class="mt-2 mb-4">Lohnt sich die Umwandlung für Sie?</h2>
+    <p class="text-[#b7e4c7] text-lg leading-relaxed mb-8">Wir rechnen es gemeinsam durch und besprechen, wie die Abrechnung mit Ihrer Pflegekasse läuft. Kostenlos und unverbindlich.</p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="/#kontakt" class="btn-gold justify-center">Jetzt kostenlos beraten lassen</a>
+      <a href="tel:+4951092638603" style="display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.1);color:#fff;font-weight:700;padding:14px 28px;border-radius:6px;text-decoration:none;border:2px solid rgba(255,255,255,0.2);justify-content:center;">05109 2638603</a>
+    </div>
+  </div>
+</section>
+
+<script>
+// Umwandlungsrechner – rechnet nur im Browser, es werden keine Daten übertragen.
+(function () {
+  'use strict';
+  // Beträge in Cent: Pflegesachleistung (§ 36) und Pflegegeld (§ 37)
+  var DATA = {
+    2: { s: 79600,  g: 34700 },
+    3: { s: 149700, g: 59900 },
+    4: { s: 185900, g: 80000 },
+    5: { s: 229900, g: 99000 }
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var range = $('uwr-amount'), service = $('uwr-service');
+  var share = 1; // gewählter Anteil am möglichen Höchstbetrag
+
+  function eur(cent) {
+    return (cent / 100).toLocaleString('de-DE', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '\u00a0€';
+  }
+  function parse(v) {
+    v = v.replace(/[^\d.,]/g, '');
+    if (v.indexOf(',') > -1) v = v.replace(/\./g, '').replace(',', '.');
+    else if (/^\d{1,3}(\.\d{3})+$/.test(v)) v = v.replace(/\./g, '');
+    var n = parseFloat(v);
+    return isNaN(n) ? 0 : Math.round(n * 100);
+  }
+  function update(fromRange) {
+    var d = DATA[document.querySelector('input[name="uwr-pg"]:checked').value];
+    var entered = parse(service.value);
+    var used = Math.min(entered, d.s);
+    var limit = Math.round(d.s * 0.4);
+    var max = Math.min(limit, d.s - used);
+
+    if (fromRange && max > 0) share = range.value / range.max;
+    range.max = Math.max(max, 1);
+    range.disabled = max === 0;
+    var help = Math.round(max * share);
+    range.value = help;
+
+    var before = Math.round(d.g * (1 - used / d.s));
+    var after = Math.round(d.g * (1 - (used + help) / d.s));
+    var cut = before - after;
+
+    $('uwr-amount-out').textContent = eur(help);
+    range.setAttribute('aria-valuetext', eur(help));
+    $('uwr-max').textContent = 'max. ' + eur(max);
+    $('uwr-after').textContent = eur(after);
+    $('uwr-before').textContent = eur(before);
+    $('uwr-help').textContent = eur(help);
+    $('uwr-cut').textContent = (cut ? '− ' : '') + eur(cut);
+    $('uwr-gain').textContent = (help - cut ? '+ ' : '') + eur(help - cut);
+
+    var note = '';
+    if (max === 0) note = 'Ihr Pflegedienst schöpft die Pflegesachleistung bereits aus. Für eine Umwandlung bleibt nichts übrig.';
+    else if (max < limit) note = 'Weil Ihr Pflegedienst schon einen Teil nutzt, sind weniger als 40 % umwandelbar.';
+    $('uwr-note').textContent = note;
+    $('uwr-note').hidden = !note;
+  }
+  document.querySelectorAll('input[name="uwr-pg"]').forEach(function (r) {
+    r.addEventListener('change', function () { update(false); });
+  });
+  range.addEventListener('input', function () { update(true); });
+  service.addEventListener('input', function () { update(false); });
+  update(false);
+})();
+</script>
+
+<!-- FOOTER -->
+<footer class="bg-[#0d2318] text-[#74c69d] pt-12 pb-28 lg:pb-12">
+  <div class="max-w-7xl mx-auto px-5 lg:px-8">
+    <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-white/10">
+      <div>
+        <img src="Brand_Assets/haushaltspartner-logo-hell.png" alt="Haushaltspartner Logo" class="w-auto mb-4" style="height:44px;" loading="lazy">
+        <p class="text-[14px] leading-relaxed text-[#52b788]">Professionelle Haushaltshilfe &amp; Alltagshilfe<br>in Hannover &amp; Region Hannover.</p>
+      </div>
+      <div>
+        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Menü</h4>
+        <ul class="space-y-2.5 text-[14px]">
+          <li><a href="leistungen" class="hover:text-white transition-colors">Leistungen</a></li>
+          <li><a href="ueber-uns" class="hover:text-white transition-colors">Über uns</a></li>
+          <li><a href="karriere" class="hover:text-white transition-colors">Karriere</a></li>
+          <li><a href="blog" class="hover:text-white transition-colors">Blog</a></li>
+          <li><a href="faq" class="hover:text-white transition-colors">FAQ</a></li>
+          <li><a href="/#kontakt" class="hover:text-white transition-colors">Kontakt</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-white font-700 text-[13px] uppercase tracking-widest mb-4">Kontakt</h4>
+        <ul class="space-y-2.5 text-[14px]">
+          <li><a href="tel:+4951092638603" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>05109 2638603</a></li>
+          <li><a href="mailto:info@haushaltspartner.de" class="hover:text-white transition-colors flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>info@haushaltspartner.de</a></li>
+          <li class="flex items-center gap-2"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Wilhelm-Busch-Straße 6, 30167 Hannover</li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px]">
+      <p class="text-[#40916c]">&copy; 2026 Haushaltspartner. Alle Rechte vorbehalten.</p>
+      <div class="flex gap-6">
+        <a href="impressum" class="hover:text-white transition-colors">Impressum</a>
+        <a href="datenschutz" class="hover:text-white transition-colors">Datenschutz</a>
+        <a href="agb" class="hover:text-white transition-colors">AGB</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 20);
+  });
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+  menuToggle.addEventListener('click', () => {
+    const isOpen = mobileMenu.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', isOpen);
+    iconOpen.classList.toggle('hidden', isOpen);
+    iconClose.classList.toggle('hidden', !isOpen);
+  });
+  // ── Nav Dropdowns ──
+  document.querySelectorAll('.nav-dropdown-toggle').forEach(toggle => {
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const menu = this.nextElementSibling;
+      const isOpen = menu.classList.contains('open');
+      document.querySelectorAll('.nav-dropdown-menu').forEach(m => m.classList.remove('open'));
+      if (!isOpen) menu.classList.add('open');
+      this.setAttribute('aria-expanded', !isOpen);
+    });
+  });
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.nav-dropdown-menu').forEach(m => m.classList.remove('open'));
+  });
+
+  // ── Mobile Akkordeon ──
+  document.querySelectorAll('.mobile-acc-toggle').forEach(toggle => {
+    toggle.addEventListener('click', function() {
+      const content = this.nextElementSibling;
+      const chevron = this.querySelector('.mobile-acc-chevron');
+      const isOpen = content.style.display === 'block';
+      // Schließe alle anderen
+      document.querySelectorAll('.mobile-acc-content').forEach(c => c.style.display = 'none');
+      document.querySelectorAll('.mobile-acc-chevron').forEach(c => c.style.transform = '');
+      // Toggle dieses
+      if (!isOpen) {
+        content.style.display = 'block';
+        chevron.style.transform = 'rotate(180deg)';
+      }
+    });
+  });
+  // Sub-links schließen das Menü
+  document.querySelectorAll('.mobile-sub-link').forEach(link => {
+    link.addEventListener('click', () => {
+      mobileMenu.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      iconOpen.classList.remove('hidden');
+      iconClose.classList.add('hidden');
+    });
+  });
+</script>
+
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/4915569451192" target="_blank" rel="noopener noreferrer"
+   aria-label="Kontakt via WhatsApp"
+   id="wa-float"
+   style="position:fixed;bottom:24px;right:24px;z-index:9999;align-items:center;justify-content:center;background:#25D366;box-shadow:0 4px 16px rgba(0,0,0,0.25);transition:transform 0.2s,box-shadow 0.2s;"
+   class="hidden lg:flex wa-float"
+   onmouseover="this.style.transform='scale(1.1)';this.style.boxShadow='0 6px 20px rgba(0,0,0,0.35)';"
+   onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 16px rgba(0,0,0,0.25)';">
+  <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="white" style="flex-shrink:0;">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+  <span class="wa-float-text">WhatsApp</span>
+</a>
+<script>
+  setTimeout(function() {
+    var el  = document.getElementById("wa-float");
+    var txt = el ? el.querySelector(".wa-float-text") : null;
+    if (!el || !txt) return;
+    el.style.width = "56px";
+    el.style.borderRadius = "50%";
+    el.style.transition = "width 0.35s ease, border-radius 0.35s ease";
+    el.style.animation = "wa-wiggle 5s ease-in-out infinite";
+    txt.style.opacity = "0";
+    txt.style.maxWidth = "0";
+    txt.style.marginLeft = "0";
+    txt.style.animation = "none";
+    txt.style.transition = "opacity 0.25s ease, max-width 0.35s ease, margin-left 0.35s ease";
+    el.addEventListener("mouseenter", function() {
+      el.style.width = "155px";
+      el.style.borderRadius = "28px";
+      el.style.animationPlayState = "paused";
+      txt.style.opacity = "1";
+      txt.style.maxWidth = "90px";
+      txt.style.marginLeft = "6px";
+    });
+    el.addEventListener("mouseleave", function() {
+      el.style.width = "56px";
+      el.style.borderRadius = "50%";
+      el.style.animationPlayState = "running";
+      txt.style.opacity = "0";
+      txt.style.maxWidth = "0";
+      txt.style.marginLeft = "0";
+    });
+  }, 2600);
+</script>
+
+</body>
+</html>

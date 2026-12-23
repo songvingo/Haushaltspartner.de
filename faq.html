@@ -19,12 +19,12 @@
       {
         "@type": "Question",
         "name": "Was ist der Entlastungsbetrag nach §45b SGB XI?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von 131 Euro pro Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu 393 Euro pro Quartal, umgerechnet 131 Euro im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen."}
       },
       {
         "@type": "Question",
         "name": "Ab welchem Pflegegrad habe ich Anspruch auf den Entlastungsbetrag?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Alle Personen mit einem anerkannten Pflegegrad 1 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne."}
       },
       {
         "@type": "Question",
@@ -39,7 +39,7 @@
       {
         "@type": "Question",
         "name": "Was passiert, wenn ich den Entlastungsbetrag in einem Monat nicht aufbrauche?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Nicht genutzte Monatsbeträge werden automatisch übertragen. Nicht verbrauchte Beträge aus dem Vorjahr können noch bis zum 30. Juni des Folgejahres eingesetzt werden. Danach verfallen sie unwiederbringlich."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Der Entlastungsbetrag gilt ab 2027 jeweils für ein Quartal. Innerhalb des Quartals können Sie ihn frei einteilen, danach verfällt der Rest. Guthaben aus 2026 ist noch bis zum 30. Juni 2027 nutzbar."}
       },
       {
         "@type": "Question",
@@ -84,7 +84,7 @@
       {
         "@type": "Question",
         "name": "Wie viel Budget steht für Verhinderungspflege zur Verfügung?",
-        "acceptedAnswer": {"@type": "Answer", "text": "Seit dem 1. Juli 2025 stehen Verhinderungspflege und Kurzzeitpflege als gemeinsames Jahresbudget von bis zu 3.539 Euro zur Verfügung. Das Budget ist frei zwischen beiden Leistungen aufteilbar, eine separate Umwidmung ist nicht mehr nötig. Voraussetzung ist Pflegegrad 2 bis 5."}
+        "acceptedAnswer": {"@type": "Answer", "text": "Verhinderungs- und Kurzzeitpflege teilen sich ein Jahresbudget von bis zu 3.539 Euro. Für die Verhinderungspflege sind davon ab 2027 je nach Pflegegrad höchstens 1.100 (Pflegegrad 2), 1.650 (3), 2.375 (4) oder 3.000 Euro (5) nutzbar. Für die Kurzzeitpflege steht der volle Betrag bereit. Voraussetzung ist Pflegegrad 2 bis 5."}
       },
       {
         "@type": "Question",
@@ -161,6 +161,7 @@
           <div class="nav-dropdown-menu">
             <a href="entlastungsbetrag" class="nav-dropdown-item">Entlastungsbetrag</a>
             <a href="verhinderungspflege" class="nav-dropdown-item">Verhinderungspflege</a>
+            <a href="umwandlungsrechner" class="nav-dropdown-item">Umwandlungsrechner</a>
             <a href="pflegegrad-check" class="nav-dropdown-item">Pflegegrad-Check</a>
             <a href="formulare" class="nav-dropdown-item">Formulare</a>
             <a href="pflege-lexikon" class="nav-dropdown-item">Pflege-Lexikon</a>
@@ -191,6 +192,7 @@
         <div class="mobile-acc-content" style="display:none;padding-left:10px;">
           <a href="entlastungsbetrag" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Entlastungsbetrag</a>
           <a href="verhinderungspflege" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Verhinderungspflege</a>
+          <a href="umwandlungsrechner" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Umwandlungsrechner</a>
           <a href="pflegegrad-check" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflegegrad-Check</a>
           <a href="formulare" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Formulare</a>
           <a href="pflege-lexikon" class="text-[#95d5b2] hover:text-white hover:bg-white/5 text-sm font-600 py-2.5 px-3 rounded-md transition-colors block mobile-sub-link">Pflege-Lexikon</a>
@@ -240,7 +242,7 @@
           <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von <strong class="text-[#1b4332]">131 € pro Monat</strong>. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen.</p>
+          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag ist eine gesetzliche Leistung der Pflegeversicherung in Höhe von bis zu <strong class="text-[#1b4332]">393&nbsp;€ pro Quartal</strong>, umgerechnet 131&nbsp;€ im Monat. Er kann bei anerkannten Anbietern für Alltagshilfe, Haushaltsunterstützung und Betreuungsleistungen eingesetzt werden. Haushaltspartner ist ein nach §45b SGB XI zugelassener Anbieter in Niedersachsen.</p>
         </div>
       </div>
 
@@ -250,7 +252,7 @@
           <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Alle Personen mit einem anerkannten <strong class="text-[#1b4332]">Pflegegrad 1 bis 5</strong>, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne.</p>
+          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Alle Personen mit einem anerkannten Pflegegrad 2 bis 5, die zu Hause leben, haben Anspruch auf den Entlastungsbetrag. Wer am 31. Dezember 2026 bereits Pflegegrad 1 hatte, kann ihn übergangsweise bis zum 30. Juni 2028 nutzen. Ein Antrag bei der eigenen Pflegekasse genügt – wir unterstützen Sie dabei gerne.</p>
         </div>
       </div>
 
@@ -270,7 +272,7 @@
           <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Nicht genutzte Monatsbeträge werden automatisch übertragen. Nicht verbrauchte Beträge aus dem Vorjahr können noch bis zum <strong class="text-[#1b4332]">30. Juni des Folgejahres</strong> eingesetzt werden. Danach verfallen sie unwiederbringlich – es lohnt sich also, das Budget regelmäßig zu nutzen.</p>
+          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Der Entlastungsbetrag gilt ab 2027 jeweils für ein Quartal. Innerhalb des Quartals können Sie ihn frei einteilen, danach verfällt der Rest. Guthaben aus 2026 ist noch bis zum 30. Juni 2027 nutzbar – es lohnt sich also, das Budget regelmäßig zu nutzen.</p>
         </div>
       </div>
 
@@ -388,7 +390,7 @@
           <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="faq-answer">
-          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Seit dem 1.&nbsp;Juli 2025 gibt es ein gemeinsames Jahresbudget von bis zu <strong class="text-[#1b4332]">3.539 €</strong> für Verhinderungs- und Kurzzeitpflege. Sie können es frei zwischen beiden Leistungen aufteilen – eine separate Umwidmung ist nicht mehr nötig. Voraussetzung ist Pflegegrad 2 bis 5.</p>
+          <p class="text-[#4a7c63] text-[16px] leading-relaxed">Verhinderungs- und Kurzzeitpflege teilen sich ein Jahresbudget von bis zu <strong class="text-[#1b4332]">3.539&nbsp;€</strong>. Für die Verhinderungspflege sind davon ab 2027 je nach Pflegegrad höchstens 1.100&nbsp;€ (Pflegegrad&nbsp;2), 1.650&nbsp;€ (3), 2.375&nbsp;€ (4) oder 3.000&nbsp;€ (5) nutzbar. Für die Kurzzeitpflege steht der volle Betrag bereit. Voraussetzung ist Pflegegrad 2 bis 5.</p>
         </div>
       </div>
 

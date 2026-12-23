@@ -48,6 +48,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://haushaltspartner.de/umwandlungsrechner</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://haushaltspartner.de/pflegegrad-check</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -78,51 +84,57 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://haushaltspartner.de/blog/pflegereform-2027</loc>
+    <changefreq>monthly</changefreq>
+    <lastmod>2026-12-23</lastmod>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://haushaltspartner.de/blog/pflegegrad-beantragen</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/pflegehilfsmittel-42-euro</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/pflegegrad-widerspruch</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/haushaltshilfe-anspruch</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/kurzzeitpflege</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/demenz-zu-hause-begleiten</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-08-12</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/entlastungsbetrag-2026</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://haushaltspartner.de/blog/verhinderungspflege-ratgeber</loc>
     <changefreq>monthly</changefreq>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-12-23</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
