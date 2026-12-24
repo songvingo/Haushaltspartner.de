@@ -305,13 +305,21 @@ a:focus-visible, button:focus-visible, summary:focus-visible {
 }
 
 /* ── Startseite: Vorteile, Zahlen, Zitat ── */
-.vorteile-raster { display: grid; gap: 52px; }
-.vorteile-liste { display: grid; gap: 34px 44px; }
-.vorteile-liste .icon-circle { width: 58px; height: 58px; border-radius: 50%; background: linear-gradient(140deg, #d8f3dc, #eadffd); }
-.vorteile-liste > :nth-child(even) .icon-circle { border-radius: 50% 50% 50% 14px; }
-@media (min-width: 640px) { .vorteile-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.vorteile-raster { display: grid; gap: 34px; }
+.vorteile-raster > .bild { width: 100%; max-width: clamp(240px, 37vh, 330px); margin-inline: auto; }
+.vorteile-liste { display: grid; gap: 22px 40px; margin: 28px 0 34px; padding: 0; list-style: none; }
+.vorteil { display: flex; gap: 16px; align-items: center; }
+.vorteil .icon-circle { width: 52px; height: 52px; background: linear-gradient(140deg, #d8f3dc, #eadffd); }
+.vorteil:nth-child(even) .icon-circle { border-radius: 50% 50% 50% 14px; }
+.vorteil h3 { font-size: 20px; font-weight: 800; line-height: 1.25; letter-spacing: -0.02em; color: #1b4332; }
+.vorteil p { margin-top: 3px; font-size: 17px; line-height: 1.4; color: #3b5748; }
+@media (min-width: 640px) {
+  .vorteile-liste { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (min-width: 1024px) {
-  .vorteile-raster { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr); gap: 88px; align-items: center; }
+  .vorteile-raster { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 80px; align-items: center; }
+  .vorteile-raster > .bild { max-width: 420px; }
+  .vorteile-liste { gap: 32px 44px; margin: 36px 0 40px; }
 }
 .region-chip { font-size: 17px; font-weight: 650; padding: 9px 18px; }
 /* Ortsnamen am Handy: immer zwei gleich breite Spalten, am Tablet vier */
